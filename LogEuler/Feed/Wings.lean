@@ -20,7 +20,7 @@ def orientation (b : Bool) : ℝ := if b then -1 else 1
 /-- This single endpoint makes a positive contribution, as does the pair.
 Both orientations are measured in the sign of compression of the shorter side. -/
 def wing (g : Field) (w : Point) (b : Bool) (η H R h : ℝ) : Set Point :=
-  {z | ‖z‖ ≤ R / 2 ∧ ‖z‖ ≤ 1024 * H * √h ∧
+  {z | ‖z‖ ≤ R / ((2:ℕ):ℝ) ∧ ‖z‖ ≤ ((1024:ℕ):ℝ) * H * √h ∧
    η * |mixedHeat h z| < orientation b * g (w + z) * mixedHeat h z ∧
    η * |mixedHeat h z| <
     orientation b * (g (w+z) - g (w + turn b z)) * mixedHeat h z}

@@ -51,7 +51,7 @@ private theorem partial_tile {f : Field} (hf : Integrable f)
   change volume.real (tile j i) • _ ≤ _ at H
   rw [smul_eq_mul, tile_area] at H
   refine le_trans (le_of_eq ?_) H
-  unfold gain
+  simp only [gain, Nat.cast_ofNat]
   field_simp
 
 

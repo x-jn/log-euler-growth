@@ -14,12 +14,12 @@ namespace LogEuler.Plane.Feed
 
 /-- Positive coordinates. The weight diverges at the axes and at infinity. -/
 def depth (x : Point) : ℝ :=
-  1 + (2 * log (1 + x.1) - log x.1) + (2 * log (1 + x.2) - log x.2)
+  1 + (((2:ℕ):ℝ) * log (1 + x.1) - log x.1) + (((2:ℕ):ℝ) * log (1 + x.2) - log x.2)
 
 /-- Relative increments along the longer coordinate, with overlap of the cones. -/
 def Tangent (g : Field) (K : ℝ) : Prop :=
-  (∀ x y h : ℝ, |y| ≤ 2 * |x| → |x| * |g (x+h,y) - g (x,y)| ≤ K * |h|) ∧
-  (∀ x y h : ℝ, |x| ≤ 2 * |y| → |y| * |g (x,y+h) - g (x,y)| ≤ K * |h|)
+  (∀ x y h : ℝ, |y| ≤ ((2:ℕ):ℝ) * |x| → |x| * |g (x+h,y) - g (x,y)| ≤ K * |h|) ∧
+  (∀ x y h : ℝ, |x| ≤ ((2:ℕ):ℝ) * |y| → |y| * |g (x,y+h) - g (x,y)| ≤ K * |h|)
 
 /-- Relative coordinate increments, including the thinner direction. -/
 def Relative (g : Field) (K : ℝ) : Prop :=
@@ -51,4 +51,3 @@ def Continue (m : ℝ → ℝ) : Prop :=
     ∃ E > T, ∃ ψ w, Closed m f E ψ w ∧ ∀ r ∈ Ico 0 T, ψ r = θ r ∧ w r = u r
 
 end LogEuler.Plane.Feed
-

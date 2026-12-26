@@ -56,6 +56,7 @@ theorem wing_child {f : Field} {x w z : Point} {b : Bool} {η G h : ℝ}
   have hd := (depth_bounds hx hy).1
   refine ((foot_displacement hw z).trans (add_le_add hb.2.1 hz.2.1)).trans ?_
   refine le_trans ?_ (mul_le_mul_of_nonneg_left hb.2.2.2 (by positivity : 0 ≤ 1025 * depth x))
+  simp only [Nat.cast_ofNat]
   linarith only [mul_le_mul_of_nonneg_right hd (sqrt_nonneg h)]
 
 end LogEuler.Plane.Feed

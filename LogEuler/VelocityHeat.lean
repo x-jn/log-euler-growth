@@ -12,7 +12,7 @@ namespace LogEuler.Plane
 /-- Rotated gradient of the planar heat kernel for the convention
 `J(x,y) = (-y,x)`. The heat parameter is positive in all integral formulas. -/
 def velocityHeat (h : ℝ) (z : Point) : Point :=
-  (exp (-sq z / (4 * h)) / (8 * π * h ^ 2)) • (z.2, -z.1)
+  (exp (-sq z / (((4:ℕ):ℝ) * h)) / (((8:ℕ):ℝ) * π * h ^ 2)) • (z.2, -z.1)
 
 private theorem heat_factorization (h : ℝ) (k : Point) :
     heatMultiplier h k = exp (-h * k.1 ^ 2) * exp (-h * k.2 ^ 2) := by
@@ -146,7 +146,8 @@ theorem velocityHeat_l1 {h : ℝ} (hh : 0 < h) :
     have hA0 (x : ℝ) : 0 ≤ A x := (exp_pos _).le
     have hBA (x : ℝ) : B x = |x| * A x := by
       rw [show B x = |x * A x| from rfl, abs_mul, abs_of_nonneg (hA0 x)]
-    rw [velocityHeat, norm_smul, Real.norm_of_nonneg (by positivity), he, Prod.norm_def]
+    simp only [velocityHeat, Nat.cast_ofNat]
+    rw [norm_smul, Real.norm_of_nonneg (by positivity), he, Prod.norm_def]
     simp only [norm_neg, Real.norm_eq_abs]
     refine (mul_le_mul_of_nonneg_left (max_le (le_add_of_nonneg_right (abs_nonneg z.1))
       (le_add_of_nonneg_left (abs_nonneg z.2))) (by
@@ -166,4 +167,3 @@ theorem velocityHeat_l1 {h : ℝ} (hh : 0 < h) :
   exact velocityHeat_size hh
 
 end LogEuler.Plane
-

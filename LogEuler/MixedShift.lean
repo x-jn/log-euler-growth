@@ -16,7 +16,7 @@ namespace LogEuler.Plane
 theorem mixedHeat_factor (h : ℝ) (z : Point) :
     mixedHeat h z =
       -(64 * π * h) * ((velocityHeat (2 * h) z).1 * (velocityHeat (2 * h) z).2) := by
-  simp only [mixedHeat, velocityHeat, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
+  simp only [mixedHeat, velocityHeat, Nat.cast_ofNat, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
   have he : exp (-sq z / (4 * h)) = exp (-sq z / (4 * (2 * h))) ^ 2 := by
     rw [pow_two, ← exp_add]
     congr 1
@@ -53,6 +53,7 @@ theorem velocityHeat_double_sup {h : ℝ} (hh : 0 < h) (z : Point) :
   have hx := Real.sqrt_pos_of_pos hh
   rw [velocityHeat, norm_smul, Real.norm_of_nonneg (by positivity),
     show ‖(z.2, -z.1)‖ = ‖z‖ by simp [Prod.norm_def, max_comm]]
+  simp only [Nat.cast_ofNat]
   rw [show (4:ℝ) * (2 * h) = 8 * h by ring]
   calc
     _ = ‖z‖ * exp (-sq z / (8 * h)) / (32 * π * h ^ 2) := by ring

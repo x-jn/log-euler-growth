@@ -16,7 +16,7 @@ def agrees (f : Field) : Prop := ∀ z : Point, 0 ≤ z.1 * z.2 * f z
 
 def content (f : Field) (j : ℕ) : ℝ := (∫ z in square j, f z) / width j ^ 2
 
-def gain : ℝ := exp (-1) * (exp (-2) / (1024 * π))
+def gain : ℝ := exp (-1) * (exp (-((2:ℕ):ℝ)) / (((1024:ℕ):ℝ) * π))
 
 theorem gain_pos : 0 < gain := by unfold gain; positivity
 
@@ -109,7 +109,7 @@ theorem tile_lower {f : Field} (hf : Rapid f) (hs : agrees f)
   change volume.real (tile j i) • _ ≤ _ at H
   rw [smul_eq_mul, tile_area] at H
   refine le_trans (le_of_eq ?_) H
-  unfold gain
+  simp only [gain, Nat.cast_ofNat]
   field_simp
 
 

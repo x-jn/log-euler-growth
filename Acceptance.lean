@@ -250,3 +250,65 @@ example (r : ℕ) (hr : 0 < r) :
 #print axioms LogEuler.Plane.Verified.single_retention
 #print axioms LogEuler.Plane.Verified.single_delivery
 #print axioms LogEuler.Plane.Verified.single_filling
+
+open scoped Topology
+example (B : ℝ) : ∃ f, UnitDatum f ∧ B < slope f := by
+  obtain ⟨_,_,_,_,_,_,h⟩ := amplification
+  obtain ⟨f,hf,hB,_⟩ := h B
+  exact ⟨f,hf,hB⟩
+
+example : UniformComparison (logPower (1/32)) :=
+  (uniform_comparison (p := 1/32) (by norm_num)).1
+
+example : LipEstimate (doublePower 1) (Higher.doubleLevel 1) :=
+  (distortion zero_lt_one).2
+
+example : ¬ IntegrableOn (fun L => (clock (doublePower 1) L)⁻¹) (Ioi 4) :=
+  fun h => (lt_irrefl (1:ℝ)) ((reciprocal_test zero_le_one).2.mp h)
+
+example {f : Field} {θ : History} {u : ℝ → Point → Point} {T r R : ℝ}
+    (h : Closed single f T θ u) (ho : OddOdd f) (ha : ∀ z, |f z| ≤ 1)
+    (hr : 0 < r) (he : r + 4*√π*T ≤ R) :
+    (∫ z in Icc (0:ℝ) r ×ˢ Icc (0:ℝ) r, 1 - θ T z) ≤
+      (∫ z in Icc (0:ℝ) R ×ˢ Icc (0:ℝ) R, 1 - f z) :=
+  moving_box h ho ha ⟨h.1.le, le_rfl⟩ hr he
+
+example {f : Field} {θ : History} {u : ℝ → Point → Point} {T : ℝ}
+    (h : Closed (doublePower 1) f T θ u) :
+    volume {z | (1:ℝ)/2 < |θ T z|} = volume {z | (1:ℝ)/2 < |f z|} :=
+  (conservation ⟨1,zero_le_one,Or.inr rfl⟩ h ⟨h.1.le,le_rfl⟩
+    (p := 2) (by norm_num)).2.2.2 _ (by norm_num)
+
+example {L a R : ℕ → ℝ} (hL : Tendsto L atTop atTop) {A C p : ℝ}
+    (ha : ∀ᶠ i in atTop, |a i| ≤ A * Strip.width (L i))
+    (hR : ∀ᶠ i in atTop, 0 < R i ∧ log (R i) ≤ C * L i) :
+    Tendsto (fun i => L i ^ p * (a i * single (R i / Strip.width (L i)))) atTop (𝓝 0) :=
+  (strip_limit hL (p := p) zero_lt_one zero_lt_one ha hR).1
+
+open LogEuler.Plane.Feed
+
+example {f : Field} {T : ℝ} {θ : History} {u : ℝ → Point → Point}
+    (ht : 0 < T) (ho : OddOdd f) (h : ∀ S ∈ Ioo 0 T, Closed single f S θ u)
+    (G : ℝ → ℝ) (hG : Budget T G)
+    (hc : ∀ t ∈ Ico 0 T, Tangent (θ t) (exp (G t))) :
+    ∃ B b : ℝ, 1 ≤ B ∧ 0 < b ∧ Depleted (θ 0) B b := by
+  obtain ⟨B,b,hB,hb,hd⟩ := single_depletion ht ho h G hG hc
+  exact ⟨B,b,hB,hb,hd 0 ⟨le_rfl,ht⟩⟩
+
+example {f : Field} {T : ℝ} {θ : History} {u : ℝ → Point → Point}
+    (ht : 0 < T) (ho : OddOdd f) (h : ∀ S ∈ Ioo 0 T, Closed single f S θ u)
+    (G : ℝ → ℝ) (hG : Budget T G)
+    (hc : ∀ t ∈ Ico 0 T, Relative (θ t) (exp (G t))) :
+    ∃ E > T, ∃ ψ w, Closed single f E ψ w := by
+  obtain ⟨E,hE,ψ,w,he,_⟩ := single_relative ht ho h G hG hc
+  exact ⟨E,hE,ψ,w,he⟩
+
+example : ∃ c : ℝ, 0 < c ∧
+    ∀ {f : Field} {t : ℝ} {θ : History} {u : ℝ → Point → Point},
+    Closed single f t θ u → OddOdd f → (∀ z, |f z| ≤ 1) →
+    ∀ {X : ℝ → Point}, Characteristic u t X →
+    (∀ s ∈ Icc 0 t, 0 < (X s).1 ∧ 0 < (X s).2) →
+    ∀ {a T : ℝ}, 0 ≤ a → a < t → t ≤ T → T-a ≤ c →
+    Feed.budgetValue 0 c T a (depth (X a)) < Feed.budgetValue 0 c T t (depth (X t)) →
+    ∃ s ∈ Ioo a t, ¬Probe (θ s) (X s) (exp (c / (T-s))) :=
+  single_crossing 1 le_rfl 0

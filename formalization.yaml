@@ -15,7 +15,7 @@ project:
     sharpens transitions and yields a quadratic lower bound for their contribution
     to strain. We prove estimates for signed supply by transported material
     and conditional continuation criteria. The formalization includes heat
-    representations, a limitation of single strips, local well-posedness,
+    representations, a limitation of single strips, local existence and uniqueness,
     conservation, stability, lifespan estimates and global smooth solutions
     for the second family at 0 ≤ p ≤ 1. Finite-time breakdown from one smooth
     datum for the single logarithm remains open here.
@@ -28,7 +28,7 @@ classification:
 sources:
   - title: Sharp time scales for gradient growth in logarithmically enhanced planar Euler equations
     authors: [Jianuo Xu]
-    id: "Hexagon 2612.08266, manuscript included as paper/main.tex"
+    id: "https://hexagonmath.org/2612.08266v1"
     type: paper
     relationship: formalizes
     location: "Sections 1–9 and 12, with the exact correspondence in Section 13"
@@ -330,12 +330,12 @@ alignment:
       lean: LogEuler.Plane.Verified.uniform_comparison
       module: Solution
       status: proved
-      note: "Supremum comparison of two smooth solutions for either family on a common slab, with a constant depending on the reference solution."
+      note: "Supremum comparison of two smooth solutions from UnitDatum data for either family on a common slab, with a constant depending on the reference solution."
     - source: "Section 13, stable_slab"
       lean: LogEuler.Plane.Verified.stable_slab
       module: Solution
       status: proved
-      note: "Stability on a prescribed smooth reference slab under sufficiently small uniform perturbations with bounded initial slopes, including a bound on the velocity Lipschitz error."
+      note: "Stability within the UnitDatum class on a prescribed smooth reference slab under sufficiently small uniform perturbations with bounded initial slopes, including a bound on the velocity Lipschitz error."
     - source: "Section 13, marker_persistence"
       lean: LogEuler.Plane.Verified.marker_persistence
       module: Solution
@@ -395,7 +395,7 @@ alignment:
       lean: LogEuler.Plane.Verified.moving_box
       module: Solution
       status: proved
-      note: "Square deficit comparison at speed four times the square root of pi for bounded odd-odd data at the single logarithm."
+      note: "Square deficit comparison at speed four times the square root of pi for odd-odd data of absolute value at most one at the single logarithm."
     - source: "Section 13, conservation"
       lean: LogEuler.Plane.Verified.conservation
       module: Solution

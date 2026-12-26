@@ -39,7 +39,8 @@ private theorem weighted_product {f : Field} (hf : Rapid f) (ho : OddOdd f) :
 
 private theorem depth_exp {x : Point} (hx : 0 < x.1) (hy : 0 < x.2) :
     exp (depth x) = exp 1 * ((1+x.1)^2 / x.1) * ((1+x.2)^2 / x.2) := by
-  rw [depth, exp_add, exp_add, exp_sub, exp_sub, two_mul, two_mul, exp_add, exp_add,
+  simp only [depth, Nat.cast_ofNat]
+  rw [exp_add, exp_add, exp_sub, exp_sub, two_mul, two_mul, exp_add, exp_add,
     exp_log (by positivity : 0 < 1+x.1), exp_log hx,
     exp_log (by positivity : 0 < 1+x.2), exp_log hy, pow_two, pow_two]
 
@@ -100,8 +101,7 @@ theorem near {f : Field} (ho : OddOdd f) {B b : ℝ} (hB : 1 ≤ B) (hb : 0 < b)
     rw [abs_of_nonpos (by linarith only [hl, hs] : log u ≤ 0)]
     linarith
   have h : s ≤ depth (|x.1|,|x.2|) := by
-    unfold depth
-    dsimp only
+    simp only [depth, Nat.cast_ofNat]
     rcases hx with ha | ha
     · linarith only [hu h₁ ha, side h₁, side h₂, abs_nonneg (log |x.2|)]
     · linarith only [hu h₂ ha, side h₁, side h₂, abs_nonneg (log |x.1|)]

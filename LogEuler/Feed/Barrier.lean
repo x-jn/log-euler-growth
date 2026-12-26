@@ -35,11 +35,11 @@ theorem automatic {x : Point} (hx : 0 < x.1) (hy : 0 < x.2) (f : Field) :
   have hy₀ := log_nonneg (show 1 ≤ 1 + x.2 by linarith)
   have h1 : x.1 ≤ x.2 * exp (depth x) := by
     rw [mul_comm,← div_le_iff₀ hy, ← log_le_iff_le_exp (div_pos hx hy), log_div hx.ne' hy.ne']
-    unfold depth
+    simp only [depth, Nat.cast_ofNat]
     linarith
   have h2 : x.2 ≤ x.1 * exp (depth x) := by
     rw [mul_comm,← div_le_iff₀ hx, ← log_le_iff_le_exp (div_pos hy hx), log_div hy.ne' hx.ne']
-    unfold depth
+    simp only [depth, Nat.cast_ofNat]
     linarith
   exact ⟨fun he => (h1.not_gt he).elim,fun he => (h2.not_gt he).elim⟩
 
@@ -97,4 +97,3 @@ theorem scalar_cross {H D : ℝ → ℝ} {t a T A : ℝ} {n : ℕ} (hA : 1 ≤ A
   exact hl
 
 end LogEuler.Plane.Feed
-

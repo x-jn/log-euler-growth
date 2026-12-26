@@ -19,7 +19,8 @@ theorem velocity_sin {h : ℝ} (hh : 0 < h) (k : Point) :
   have hs (z : Point) : sin (dot k z) • velocityHeat h z =
       (8 * π * h^2)⁻¹ • ((heatMultiplier q z * sin (dot z k)) • (z.2, -z.1)) := by
     have hd : dot k z = dot z k := by unfold dot; ring
-    rw [hd, velocityHeat, heatMultiplier, smul_smul, smul_smul,
+    simp only [velocityHeat, Nat.cast_ofNat]
+    rw [hd, heatMultiplier, smul_smul, smul_smul,
       show -q * sq z = -sq z / (4 * h) by unfold q; ring]
     congr 1
     ring
@@ -27,7 +28,8 @@ theorem velocity_sin {h : ℝ} (hh : 0 < h) (k : Point) :
   rw [integral_smul, show (8 * π * h^2)⁻¹ = (π / (2 * h^2)) * ((2 * π)^2)⁻¹ by
     field_simp; ring, ← smul_smul]
   change (π / (2 * h^2)) • heatVector q k = _
-  rw [heatVector_eq_velocityHeat hq, velocityHeat, smul_smul, heatMultiplier,
+  simp only [heatVector_eq_velocityHeat hq, velocityHeat, Nat.cast_ofNat]
+  rw [smul_smul, heatMultiplier,
     show -sq k / (4 * q) = -h * sq k by unfold q; field_simp]
   congr 1
   unfold q

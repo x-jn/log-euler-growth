@@ -2,7 +2,8 @@
 
 The checks below used the sources in this snapshot on 26 December 2026 UTC.
 Lean is pinned to v4.37.1 and the Mathlib revision is
-`58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`. The development and the
+`58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`. There are 37 applications covering all 35 targets.
+The standalone Challenge imports only Mathlib modules. The development and the
 specification were built separately. All 35 compared results have the
 axiom set `propext`, `Classical.choice`, `Quot.sound`.
 
@@ -10,7 +11,7 @@ axiom set `propext`, `Classical.choice`, `Quot.sound`.
 | --- | --- | --- |
 | `lake --no-build build +Mathlib:olean` | 0 | Locked local cache available |
 | `lake build` | 0 | 7,157 jobs including the library and Solution |
-| `lake build Challenge` | 0 | 5,705 jobs, 35 expected specification placeholders |
+| `lake build Challenge` | 0 | 5,691 jobs, 35 expected specification placeholders |
 | `lake env lean -j1 Acceptance.lean` | 0 | [Applications](Acceptance.lean) and [axioms](verification/axioms.txt) |
 | `scripts/compare private/work/replay --local-exports-on-macos` | 0 | [Comparator report](verification/comparison-result.json) |
 | `lake check --paranoid --from-export private/work/replay/solution.ndjson --json` | 2 | macOS lacks Linux namespaces for bubblewrap |
@@ -29,8 +30,8 @@ of definitions or the analytic extensions in the paper.
 
 | File | Digest |
 | --- | --- |
-| Solution export | `ca9623c1c1f262313c1af25e444e703b16ee041992d9cc3aaebbfb1a9723442a` |
-| Challenge export | `32dc641db8f4caba19de9553001d36a98df3d9ed48dbfcf20c224dcf95fe5bea` |
+| Solution export | `4b3bbf1e36cab862fee54e482e262f5cdfd8ff9cd909f2091f3d763eb9d5d71d` |
+| Challenge export | `6ebe386204a7fd73940463fc6fd0721b98f7499f00eee298f6aabf946bb8d2f1` |
 | [PDF](output/pdf/log-euler-growth.pdf) | `858c0604120ebc10076801fa014f4810c706e3044ee755d20cb3f732513a5097` |
 | [Archive](output/log-euler-growth-tex.zip) | `35df16cf8568840bccde9b238c9263f24f193e6a148f1302481da144f7991ec6` |
 

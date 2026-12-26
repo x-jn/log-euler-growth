@@ -27,7 +27,7 @@ theorem depth_bounds (hx : 0 < x.1) (hy : 0 < x.2) :
   have h2 := h _ hy
   have hn : ‖x‖ = max x.1 x.2 := by
     simp [Prod.norm_def, abs_of_pos hx, abs_of_pos hy]
-  unfold depth
+  simp only [depth, Nat.cast_ofNat]
   rw [hn]
   have h1' := abs_nonneg (log x.1)
   have h2' := abs_nonneg (log x.2)
@@ -79,4 +79,3 @@ theorem freq_bound (hx : 0 < x.1) (hy : 0 < x.2) (hg : 1 ≤ G) :
     exact mul_le_mul h1 h2 (by linarith [log_nonneg (freq_len hx hy hg)]) hn.le
 
 end LogEuler.Plane.Feed
-

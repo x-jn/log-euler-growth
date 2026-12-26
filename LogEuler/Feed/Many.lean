@@ -26,6 +26,7 @@ theorem many {P : ℝ → Prop} (hp : ∀ h, P h → 0 < h) (n : ℕ)
     have hnew : t ∉ S := fun h => hfar t h ⟨by linarith, by linarith⟩
     refine ⟨insert t S, by rw [Finset.card_insert_of_notMem hnew, hcard], ?_, ?_⟩
     · intro r hr h hh hrh
+      simp only [Nat.cast_ofNat]
       have hle := sqrt_le_sqrt hrh.le
       rcases Finset.mem_insert.mp hr with rfl | hrold <;>
         rcases Finset.mem_insert.mp hh with rfl | hhold

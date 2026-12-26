@@ -28,7 +28,7 @@ private theorem outer_freq (hx : 0 < x.1) (hy : 0 < x.2) :
   have h2 := log_le_log hy (show x.2 ≤ 1+x.2 by linarith)
   have h3 := log_nonneg (show 1 ≤ 1+x.1 by linarith)
   have h4 := log_nonneg (show 1 ≤ 1+x.2 by linarith)
-  rw [hr,depth]
+  simp only [hr, depth, Nat.cast_ofNat]
   rcases le_total x.1 x.2 with h|h
   · rw [max_eq_right h,min_eq_left h]
     linarith only [h2,h3]

@@ -38,9 +38,9 @@ def Delivery (m : ℝ → ℝ) : Prop :=
     ∀ k r : ℕ, 0 < r →
       (∀ j < r, square (k+j) ⊆ interiorAt F b) →
       volume (regionAt F a ∩ θ a ⁻¹' Iio v) ≤
-        ENNReal.ofReal (width (k+(r-1)) ^ 2 / 2) →
+        ENNReal.ofReal (width (k+(r-1)) ^ 2 / ((2:ℕ):ℝ)) →
       let g := selection (θ b) v k r
-      Split (θ b) g (u b) ∧ (∀ j < r, v / 2 ≤ content g (k+j)) ∧
-        gain * (v / 2) * ((k:ℝ)+1) * r ≤ ∫ p in mixDomain, mixtureValue g p
+      Split (θ b) g (u b) ∧ (∀ j < r, v / ((2:ℕ):ℝ) ≤ content g (k+j)) ∧
+        gain * (v / ((2:ℕ):ℝ)) * ((k:ℝ)+1) * r ≤ ∫ p in mixDomain, mixtureValue g p
 
 end LogEuler.Plane.Transfer

@@ -136,7 +136,7 @@ theorem singleKernel_radial (z : Point) :
   · have h₁ : z.1 = 0 := by unfold sq at hz; nlinarith [sq_nonneg z.2]
     have h₂ : z.2 = 0 := by unfold sq at hz; nlinarith [sq_nonneg z.1]
     simp [singleKernel, velocityHeat, h₁, h₂]
-  simp only [singleKernel, velocityHeat, smul_smul, integral_smul_const, singleRadial, ite_eq_left hz]
+  simp only [singleKernel, velocityHeat, Nat.cast_ofNat, smul_smul, integral_smul_const, singleRadial, ite_eq_left hz]
 
 theorem singleKernel_odd (z : Point) : singleKernel (-z) = -singleKernel z := by
   rw [singleKernel_radial, singleKernel_radial]

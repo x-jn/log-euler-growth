@@ -1,6 +1,6 @@
 # Sharp time scales for gradient growth in logarithmically enhanced planar Euler equations
 
-**Jianuo Xu** · Hexagon 2612.08266 · [Paper](output/pdf/log-euler-growth.pdf) · [TeX archive](output/log-euler-growth-tex.zip) · [Theorem index](THEOREMS.md) · [Verification](VERIFICATION.md)
+**Jianuo Xu** · [Hexagon 2612.08266v1](https://hexagonmath.org/2612.08266v1) · [Paper](output/pdf/log-euler-growth.pdf) · [TeX archive](output/log-euler-growth-tex.zip) · [Theorem index](THEOREMS.md) · [Verification](VERIFICATION.md)
 
 We study smooth inviscid transport on the plane with the Euler velocity symbol
 multiplied by a positive power p of log(1+r²) or log(1+log(1+r²)).
@@ -15,7 +15,7 @@ per prescribed finite number of scales fills initially empty squares,
 sharpens transitions and yields a quadratic lower bound for their contribution
 to strain. We prove estimates for signed supply by transported material
 and conditional continuation criteria. The formalization includes heat
-representations, a limitation of single strips, local well-posedness,
+representations, a limitation of single strips, local existence and uniqueness,
 conservation, stability, lifespan estimates and global smooth solutions
 for the second family at 0 ≤ p ≤ 1. Finite-time breakdown from one smooth
 datum for the single logarithm remains open here.
@@ -86,12 +86,12 @@ The archive also builds separately with three passes of pdfLaTeX on
 The archive additionally includes a licence and build instructions.
 
 [Solution.lean](Solution.lean) imports the proof library. The separate
-[Challenge.lean](Challenge.lean) and [its imports](Challenge) specify
+[Challenge.lean](Challenge.lean) imports only Mathlib and specifies
 the same mathematical statements for comparison. Its 35 theorem holes
 are confined to that specification. Only `propext`, `Classical.choice`
 and `Quot.sound` are allowed for the proofs.
 [Acceptance.lean](Acceptance.lean) imports the solution and contains
-applications and an axiom check for each target.
+37 direct applications covering all 35 targets, with an axiom check for each.
 
 ## Sources and responsibility
 
