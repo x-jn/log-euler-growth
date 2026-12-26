@@ -1,0 +1,1242 @@
+% Copyright 2026 Jianuo Xu. Licensed under CC BY 4.0.
+\section{Transport beyond the initial coordinate depths}\label{transfer:sec}
+
+Take $m(r)=\log(1+r^2)$ on the whole plane. The paths in
+Section~\ref{train:sec} nearly
+conserve the product of the coordinates on the logarithmic scale.
+We now use a second center of strain on the horizontal symmetry axis.
+This produces a gain in the logarithm of the reciprocal product.
+With a signed preparation we also obtain a gain over both initial
+coordinate depths. We give smooth-solution alternatives throughout
+this section.
+
+Use $H$ in the sense of \eqref{eq:h}, so that for the odd-odd
+solutions considered here
+\[
+ Q(t)=-\partial_1u_1(t,0)=\int_{\R^2}H(w)\theta(t,w)\dd w
+\]
+by \eqref{eq:mixed}. Write
+\[
+ h(x,y)=\log\frac1{|xy|},\qquad
+ h_1(x,y)=\log\frac1{|x|},\qquad h_2(x,y)=\log\frac1{|y|}
+\]
+off the axes. For $0<U<V$ let
+\[
+ \mathcal B(U,V)=\big\{w=(x,y)\in(0,\infty)^2\ \big|\
+       U\le\log(1/|w|)\le V,\quad 1/4<y/x<1/2\big\}.
+\]
+
+\begin{theorem}[Gain in product depth]\label{transfer:thm}
+For all sufficiently large integers $N$ there are odd-odd
+$f_N\in C_c^\infty((-1,1)^2)$, supported away from the axes, and
+times $\mathcal T_N\asymp(\log N)/N$ with the following properties.
+The data satisfy $0\le f_N\le1$ in the first quadrant,
+$\linf{f_N}=1$, $\log(\e+\gradsize(f_N))\le CN$, and
+\[
+                       H_N=\sup_{f_N(w)\ne0}h(w)\asymp N .
+\]
+Either $T_*(f_N)\le\mathcal T_N$, or the smooth solution has an
+interval $I_N\subset[0,\mathcal T_N]$ and a single band
+$\mathcal B_N=\mathcal B(U_N,V_N)$ such that
+\begin{gather}
+ |I_N|\ge c/N,\qquad \inf I_N\ge c(\log N)/N,\qquad
+ U_N\asymp N,\qquad V_N-U_N\asymp N,\label{transfer:scales}\\
+                    \inf_{\mathcal B_N} h\ge H_N+cN .\label{transfer:product}
+\end{gather}
+For every $t\in I_N$,
+\begin{align}
+ |\{w\in\mathcal B_N\mid\theta(t,w)\ne1\}|
+            &\le \e^{-2V_N-cN},\label{transfer:area}\\
+ Q(t)\ \ge\ \int_{\mathcal B_N} H(w)\theta(t,w)\dd w
+            &\ge cN^2 .\label{transfer:strain}
+\end{align}
+Here and below the positive constants are independent of $N$.
+\end{theorem}
+
+The first alternative implies $\limsup_{t\uparrow T_*}\gradsize(\theta(t))=\infty$
+by Proposition~\ref{prop:local}. The proof does not decide which
+alternative occurs. In the second, the gain holds on a whole band
+at once, with an exceptional area exponentially small even relative
+to the innermost unit interval of radial log depths.
+
+\subsection{Two regions and the time scales}
+
+We give the construction at a time called the setup time, taken
+as zero for Theorem~\ref{transfer:thm}. The datum is a sum of two
+odd-odd components, each subsequently transported by the full
+velocity. An exterior component prescribes, to leading order, a
+time-dependent diagonal strain in the small disk containing the
+local component. We will use only its total strain there. This
+allows a change to a signed exterior in Theorem~\ref{transfer:normal}.
+
+Put $\tau=Nt$ and use primes for derivatives in $\tau$. Fix
+\[
+ \kappa=2/\pi,\quad X_0=50,\quad a_0=\e^{-NX_0},\quad
+ a_*=10^{-4},\quad b_N=b_*/\log N,\quad 0<b_*\le10^{-3}.
+\]
+The exact choice of $b_*$ will be made late in the proof. Define
+\begin{equation}\label{transfer:clock}
+ \begin{split}
+ p_0(\tau)&=b_N+a_*\e^{-\tau},\qquad
+ X_p(\tau)=X_0+\int_0^\tau p_0(v)\dd v,\\
+ E(\tau)&=N\exp\left(-\kappa\int_0^\tau X_p(v)\dd v\right).
+ \end{split}
+\end{equation}
+For large fixed $R_c$, small fixed $\rho>0$ and fixed waiting
+time $D>0$, put
+\begin{equation}\label{transfer:times}
+ \begin{gathered}
+ E(T)=R_c/\rho^3,\qquad T_s=T+D,\qquad T_f=T_s+2,\\
+ T_h=T_f+\log N,\qquad \mathcal T_N=T_h/N .
+ \end{gathered}
+\end{equation}
+The equation for $T$ has a unique positive solution for large $N$.
+We have $T\asymp\log N$, $T_s<\log N$. Fix a nonnegative smooth
+$g$ supported compactly in $(0,2)$, with integral one and
+$\linf g\le1$. Set
+\begin{equation}\label{transfer:p}
+ p(\tau)=p_0(\tau)+g(\tau-T_s),\quad
+ X_*(\tau)=X_0+\int_0^\tau p(v)\dd v,\quad X_f=X_*(T_f).
+\end{equation}
+In particular $X_p(T_s)<50.01$, $51<X_f<51.01$ and
+$\int_0^{T_h}p<2$. The displacement by one between $T_s$ and
+$T_f$ will be used only after a thin set of labels has spread
+horizontally relative to the moving center.
+
+We use the following direct consequences of \eqref{eq:globalK},
+\eqref{eq:asymK} and \eqref{eq:hr}. For $0<r=|w|\le1/2$,
+\begin{equation}\label{transfer:kernel}
+ \begin{split}
+ |D^jK(w)|&\le C_j(1+\log(1/r))r^{-1-j}\quad (0\le j\le3),\\
+ K(w)&=-\frac{Jw}{\pi r^2}\log(1/r)+O(r^{-1}),\\
+ H(w)&=\big(\kappa\log(1/r)+O(1)\big)\frac{w_1w_2}{r^4}.
+ \end{split}
+\end{equation}
+The tails of these kernels are integrable. The radial coefficient
+of $H$ is positive at all radii by Section~\ref{sec:strain}.
+
+\subsection{Controlling a profile over a growing interval}
+
+We prove the exterior estimate on $[0,T_h]$ in scaled time. Throughout
+the construction, estimates about an evolution are restricted to
+the interval on which the smooth solution exists. Write $u_e$ for
+the velocity of the transported exterior component, and
+$p_e=N^{-2}\partial_2(u_e)_2(t,0)$.
+
+\begin{lemma}\label{transfer:exterior}
+There are smooth odd-odd exterior data $f_e$ with values in $[0,1]$
+on the first quadrant, with $\log(\e+\gradsize(f_e))\le CN$, for
+which the following holds on any interval from setup on which
+the local component is odd in each coordinate, has support in $|w|\le\e^{-30N}$
+and has amplitude at most one. The exterior support, after reflection
+to the first quadrant, stays in
+\begin{equation}\label{transfer:box}
+ 1/4<X,Y<12,\qquad
+ X=N^{-1}\log(1/x),\qquad Y=N^{-1}\log(1/y).
+\end{equation}
+Uniformly for $0\le\tau\le T_h$,
+\begin{equation}\label{transfer:forcing}
+ p_e=p+O(N^{-1/10}),\qquad
+ Du_e(t,w)=N^2p_e\operatorname{diag}(-1,1)+O(\e^{-N})
+              \quad (|w|\le\e^{-15N}).
+\end{equation}
+\end{lemma}
+
+The comparison needs some care since $T_h$ grows with $N$. We
+first give estimates in the coordinates of \eqref{transfer:box}.
+For a smooth $G(X,Y)$ supported there, extend by zero in the
+logarithmic variables and by odd reflections in physical space.
+Use $u_G$ for its physical velocity. Put $q=\min(X,Y)$,
+$0<\alpha<1/4$, and
+\[
+ \mathcal H=1+\|G\|_{C^{1,\alpha}},\qquad m_G=\sup_v|G(v,v)|,
+\]
+\[
+ B_G=\left(-\frac{(u_G)_1}{N^2x},-\frac{(u_G)_2}{N^2y}\right),
+ \qquad
+ \Pi_G(q)=\frac4\pi\int_0^{\max(q,0)}vG(v,v)\dd v .
+\]
+On the enlarged box $1/8<X,Y<13$ we have
+\begin{align}
+ \linf{B_G-(\Pi_G(q),-\Pi_G(q))}&\le C\mathcal H/N,\label{transfer:value}\\
+ \linf{\nabla B_G}&\le C(m_G+\mathcal H/N),\label{transfer:first}\\
+ [\nabla B_G]_{C^\alpha}&\le C N^\alpha
+              (\linf G+\mathcal H/N).\label{transfer:holder}
+\end{align}
+Here derivatives and the Hölder seminorm are in $X,Y$.
+The proof of \eqref{train:polar}--\eqref{train:ratio} on a fixed
+box gives \eqref{transfer:value}, and the normalized origin strain
+equals $\Pi_G(+\infty)+O(\mathcal H/N)$. Indeed the angular
+replacement costs $C\mathcal H/N$ after normalization. All
+cutoff errors before division by $N^2$ cost $CN\mathcal H$,
+including the curl by the heat formula.
+
+We verify the derivative estimates. Suppose $x\ge y$, fix
+$d=x$ at the observation point, and use normalized physical
+variables $(\xi,\zeta)$ at $(d\xi,d\zeta)$ on
+$3/4<\xi<5/4$, $0<\zeta<2$. From $u_G/(dN)$ subtract the linear
+field at zero of the exterior sources cut off smoothly between
+radii $4d$ and $6d$. This diagonal field contributes constants to
+the ratios. Denote the remainder by $V$. Logarithmic differentiation
+of the ratios cancels a factor $1/N$, so it suffices to bound
+\begin{equation}\label{transfer:entries}
+ \frac{V_1}{\xi},\quad\partial_\xi V_1,\quad
+ \zeta\partial_\zeta V_1,\quad\frac{V_2}{\zeta},\quad
+ \frac{\partial_\xi V_2}{\zeta},\quad\partial_\zeta V_2
+\end{equation}
+by $C(m_G+\mathcal H/N)$ in supremum and by
+$C(\linf G+\mathcal H/N)$ in local $C^\alpha$ in
+$(\log\xi,\log\zeta)$. We need only $|\log\zeta|\le14N$.
+This proves \eqref{transfer:first}--\eqref{transfer:holder} for
+increments below $c/N$ in the scaled box. Larger increments use
+the supremum, and interchanging the two coordinates covers $y\ge x$.
+
+For the exterior Taylor remainder the normalized derivatives up to
+order three cost $C(m_G+\mathcal H/N)$. Indeed on any circle the
+absolute angular mean of the physical scalar is at most this bound,
+by comparison with the diagonal value and integrability of the two
+angular logarithms. For the second derivative the annuli at radii
+$2^j d$ cost at most $C 2^{-j}$ times this bound by
+\eqref{transfer:kernel}, and the third derivative costs a further
+factor $2^{-j}$. Taylor's formula gives the lower orders. The
+second component is odd in $\zeta$, so one obtains both quotients
+by $\zeta$ by averaging a vertical derivative. The same smooth
+bounds apply to local sources separated horizontally from the patch,
+in particular those with absolute horizontal coordinate below $d/2$.
+Use cutoffs even in each coordinate, taking the horizontal transition
+between $d/2$ and $5d/8$ in absolute value.
+
+The remaining scalar $f$ in normalized variables is localized
+where the absolute horizontal coordinate is bounded above and
+away from zero. Its kernel $K_d(v)=dK(dv)/N$ satisfies, on bounded
+disks,
+\[
+ |D^jK_d(v)|\le C_j |v|^{-1-j}L_d(|v|),\qquad
+         L_d(r)=1+N^{-1}\log^+(1/r).
+\]
+We have $|f|\le C m_G+C(\mathcal H/N)(1+|\log|\zeta||)$.
+When a horizontal derivative hits the scalar rather than the
+cutoffs, the resulting function $a$ satisfies
+$\sup_\zeta\|a(\cdot,\zeta)\|_{C^\alpha}\le C\mathcal H/N$.
+Terms differentiated on the cutoffs are separated from the whole
+vertical segment of the patch down to zero and have the preceding
+smooth bounds. These facts bound $V_1,\partial_\xi V_i$ by moving
+the horizontal derivative onto the source. The vertical logarithm
+is uniformly integrable against the translated kernel on bounded
+disks by Hölder with kernel exponent $3/2$. The kernel translation
+cost in $L^1$ at distance $l<1/2$ is at most
+$Cl(1+\log^2(1/l))$ on these disks, by splitting at $2l$.
+This gives the desired Hölder bounds. Use
+$\partial_\zeta V_2=-\partial_\xi V_1$ and vertical averaging for
+$V_2/\zeta$.
+
+For $\partial_\xi V_2/\zeta$, the vertical derivative of
+$(K_d)_2*a$ is bounded by $C\mathcal H/N$. On each annulus
+subtract the source value at the horizontal center, using oddness
+of $\partial_2(K_d)_2$ in the horizontal displacement. The cost
+on radius $r$ is at most $C(\mathcal H/N)r^\alpha L_d(r)$,
+summable on dyadic radii. This argument with smooth inner cutoffs
+also justifies the derivative distributionally. By oddness in
+$\zeta$ this proves the quotient bound and a Lipschitz estimate
+in $\log\zeta$. For horizontal increments use the kernel difference
+between heights $\zeta$ and zero centered at $(\xi,0)$. The part
+within $8\zeta$ has $L^1$ norm $O(\zeta L_d(\zeta))$, so move
+the increment onto $a$. On smooth annuli of radii $r\ge4\zeta$
+the kernel difference and its horizontal derivative have $L^1$
+norms bounded by $C\zeta L_d(r)$ and $C\zeta L_d(r)/r$.
+The derivative here acts on the product with the annular cutoff.
+Both the localized difference and its derivative have zero horizontal
+integral at each fixed vertical coordinate.
+Subtract the horizontally constant source, also when estimating
+the derivative along the increment. At horizontal separation $l$
+the cost on an annulus is at most
+\[
+ C(\mathcal H/N)\zeta L_d(r) r^\alpha\min(1,l/r).
+\]
+Here $L_d(r)\le C$ on the required log box. Summation and division
+by $\zeta$ prove the horizontal estimate.
+
+For the remaining entry use
+$\partial_\zeta V_1=\partial_\xi V_2+N^{-1}\log(1-\Delta)\theta_G$,
+where $\theta_G$ denotes the physical scalar. At height $h=d\zeta$
+the heat formula gives
+\[
+ \log(1-\Delta)\theta_G
+       =2\log(1/h)\theta_G+O(\linf G+\mathcal H/N).
+\]
+Indeed below heat time $h^2$ use the local Lipschitz bound
+$C\mathcal H/(Nh)$ within distance $c h$ and Gaussian tails.
+Above $h^2$ use oddness to bound the heat average by
+$C\linf G h/\sqrt v$ at heat time $v$. Multiplication by $\zeta/N$
+gives the required supremum by comparison with the diagonal,
+using $\zeta(1+|\log\zeta|)\le C$. For normalized separations
+$l<\zeta/16$ localize $\theta_G$ with a smooth cutoff of physical
+radius $h/4$, equal to one through $h/8$. The localized Lipschitz
+constant is $C(\linf G+\mathcal H/N)/h$. For this part the heat
+difference at the two points costs at most this constant times
+$C\min(\sqrt v,dl)$. The complementary heat convolution has
+gradient bounded by $C\linf G v^{-1/2}\exp(-c h^2/v)$ there.
+Integrating and dividing by $N$ bounds the multiplier increment by
+\[
+ C(\linf G+\mathcal H/N)(l/\zeta)(1+N^{-1}\log^+(1/l)).
+\]
+This gives the claimed Hölder estimate after multiplication by
+$\zeta$. For larger separations both heights are $O(l)$ and the
+separate bounds suffice. This proves \eqref{transfer:entries}
+and hence the log-coordinate estimates.
+
+\begin{proof}[Proof of Lemma~\ref{transfer:exterior}]
+Use $s=(X+Y)/2$, $z=(X-Y)/2$. Choose smooth nonnegative shapes
+$w_b,w$ compactly supported in $(6,6.4),(7,7.6)$, respectively,
+each normalized by $(4/\pi)\int r w_i(r)\dd r=1$ and bounded by
+$1/2$. The trace and the reference field are prescribed by
+\begin{equation}\label{transfer:trace}
+ \begin{split}
+ \gamma(v)&=a_*\e^{-v}+g(v-T_s),\qquad
+ f(v,s)=b_Nw_b(s)+\gamma(v)w(s),\\
+ \Pi(v,q)&=\frac4\pi\int_0^{\max(q,0)} r f(v,r)\dd r,\qquad
+ \bar F_\tau+\Pi(\tau,s-|z|)\bar F_z=0 .
+ \end{split}
+\end{equation}
+We have $\int_0^{T_h}\|\Pi_q\|_\infty\dd\tau\le C$.
+As in Lemma~\ref{train:marks}, let $\Psi_{u,v}$ be the flow from
+$v$ to $u$ of the scalar equation $q'=\Pi(\tau,q)$. For $s$ in
+the pulse interval prescribe the initial value $\gamma(v)w(s)$ at
+\[
+ z_0(v,s)=\Psi_{0,v}(s)-s,\qquad
+ \partial_v z_0=-\partial_s\Psi_{0,v}(s)\Pi(v,s),\qquad
+                     \partial_s\Psi_{0,v}(s)\asymp1 .
+\]
+For $0\le v\le T_h$, this is the initial coordinate of the path
+ending at $z=0$ at time $v$, since it has $z\le0$ up to that time.
+The crossing speed $\Pi(v,s)$ is at least $b_N$. Extend the
+formula for $z_0$ smoothly to short fixed intervals past both
+endpoints, using the same scalar equation there, and cut the marks
+off smoothly to zero within these extensions, unchanged near the
+endpoints. In particular the extension to negative $v$ uses the
+smooth formula, with no absolute value in its defining ODE.
+For the base use $b_Nw_b(s)$ times a smooth cutoff equal to one for
+$|z|\le1/4$ and zero for $|z|\ge1/2$. The base diagonal preimages
+are in this plateau because $b_NT_h<1/4$. Extend by zero elsewhere.
+This gives smooth initial values between zero and one whose
+reference transport has the required trace. All labels in the support stay
+strictly inside \eqref{transfer:box} with a fixed margin. Indeed
+the absolute displacement on either side of a crossing is at most
+$\int_0^{T_h}p<1.1$, and the time extensions can be taken short
+enough that $|z|<1.2$ for every marked label.
+
+All initial derivatives in the log coordinates through order two
+cost at most a power of $\log N$. This follows by differentiating
+the scalar flow, using the bounded integrals of the first two
+spatial derivatives of $\Pi$ and the inverse bound $C/b_N$.
+We need a better integrated estimate near diagonal preimages.
+Put $W_b(s)=(4/\pi)\int_0^s r w(r)\dd r$ on the pulse interval.
+The Lipschitz bound on $w$ implies $w(s)\le C\sqrt{W_b(s)}$
+by integration to the left. Thus at the initial point marked
+at $v$ the absolute $z$ derivative is at most
+\[
+ C\frac{|\gamma'(v)|w(s)}{b_N+\gamma(v)W_b(s)}
+       \le C b_N^{-1/2}\frac{|\gamma'(v)|}{\sqrt{\gamma(v)}} .
+\]
+The $s$ derivative costs the same bound plus $C\gamma(v)$ since
+$|\partial_s z_0|\le C$. On the pulse $|g'|\le C\sqrt g$ by
+nonnegativity and bounded second derivative. Off the pulse the
+last quotient is $O(\e^{-v/2})$. The cutoff extensions add at
+most $C b_N^{-1/2}$ near the endpoints. These estimates hold with
+a time tolerance of one on the $N^{-1/4}$ neighborhoods of the
+diagonal preimages at time $\tau$, by the inverse bound and the
+smooth extension of the crossing formula beyond the support of $w$.
+Consequently the initial gradient there is bounded by
+\begin{equation}\label{transfer:diag}
+ \begin{gathered}
+ D_0(\tau)=C\left[b_N+\e^{-\tau}
+  +\sqrt{\log N}\left(\e^{-\tau/2}
+       +\one_{\{\operatorname{dist}(\tau,\{0,T_s,T_f,T_h\})\le3\}}\right)\right],
+ \\
+ \int_0^{T_h}D_0\dd\tau\le C\sqrt{\log N}.
+ \end{gathered}
+\end{equation}
+The neighborhood of the delayed pulse in this estimate has fixed
+length even though $T_h-T_f=\log N$.
+
+Write $G$ for the true exterior scalar in the $(X,Y)$ coordinates.
+The local component contributes an exponentially small perturbation
+to \eqref{transfer:value}--\eqref{transfer:holder}. Its mass in
+absolute value is $O(\e^{-60N})$, and even three physical derivatives
+of the kernel at distance $\gtrsim\e^{-13N}$ cost at most
+$CN\e^{52N}$. In dividing a velocity component by a coordinate use
+axis symmetry and average the corresponding derivative, keeping
+the other coordinate at least $\e^{-13N}$. Two log derivatives of
+this average cost only polynomial factors in addition to the three
+kernel derivatives.
+
+Compare the true and reference paths starting on the support, and
+also paths ending at any diagonal point that could meet either
+profile. Take the latter $s$ in a fixed small enlargement of the
+two support intervals. Forward comparison excludes the other $s$
+since the reference preserves $s$. All reference paths used here
+stay a fixed distance inside the box. If $d(\tau)$ denotes the
+maximal path discrepancy in these comparisons up to time $\tau$,
+including all earlier ending times and using the same closed
+enlargement for every diagonal endpoint, it is continuous up
+to first exit. The integrable Lipschitz
+bound on the reference field gives
+\begin{equation}\label{transfer:compare}
+ d(\tau)\le C\int_0^\tau\left(\mathcal H(v)/N+
+       \sup_s|G(v,s,s)-f(v,s)|\right)\dd v+O(\e^{-cN}).
+\end{equation}
+This uses \eqref{transfer:value} and the bound on the difference
+of the two pressure integrals by the diagonal discrepancy.
+Work up to first exit from $d\le N^{-1/4}$,
+$\mathcal H\le N^{1/2}$ and the support box. Matching at the
+diagonal endpoint gives a trace discrepancy at most $D_0(v)d(v)$
+by \eqref{transfer:diag}. Thus $\int m_G\le C$, and
+\eqref{transfer:first} gives a bounded integrated Lipschitz
+constant for the true log velocity.
+
+Differentiation of the transport equation along paths first bounds
+$\linf{\nabla G}$ by $(\log N)^C$. For a pair of paths the
+gradient difference has the same linear growth coefficient and
+a source bounded by the gradient supremum times the Hölder
+seminorm of the velocity derivative times the separation to
+power $\alpha$. Separations at different times are comparable.
+Using \eqref{transfer:holder} therefore gives
+\[
+ \mathcal H\le C\big((\log N)^C+
+         N^\alpha(1+N^{-1/2})(\log N)^{C+1}\big)=o(N^{1/2}).
+\]
+A fixed neighborhood of the transported support suffices for
+these path comparisons, by its margin and the integrated Lipschitz
+bound. Pairs at larger separation use the gradient supremum.
+Gronwall in \eqref{transfer:compare} gives
+\[
+ d\le C N^{-1/2}(1+\log N)\exp(C\sqrt{\log N})=o(N^{-1/4}).
+\]
+This closes all the bounds. Use the origin version of
+\eqref{transfer:value} and $\Pi(\tau,+\infty)=p(\tau)$ to
+obtain the first assertion of \eqref{transfer:forcing}. On the
+small disk the exterior second velocity derivative is at most
+$CN\e^{12N}$ by radial integration. Symmetry and Taylor expansion
+give the second assertion. The initial physical gradient bound
+follows by the chain rule on \eqref{transfer:box}.
+\end{proof}
+
+\subsection{Local data and the moving center}
+
+Choose constants $L_0>2$ and $0<\zeta_0<1/8$, to be fixed below.
+Write
+\[
+ r_*=\rho^2,\qquad r_-=\rho^3,\qquad
+                  Y_*=2X_f-X_0-r_-/2 .
+\]
+On the first quadrant use a smooth local scalar $f_{\rm loc}$
+between zero and one, equal to one on the rectangle
+\begin{equation}\label{transfer:rectangle}
+ \zeta_0a_0\le x\le a_0-a_0\e^{-r_*N},\qquad
+                  \e^{-Y_*N}\le y\le L_0 a_0 .
+\end{equation}
+For its support halve the two lower endpoints and the gap to $a_0$
+on the right, and double the upper height. Use fixed smooth cutoff
+shapes rescaled on the resulting transition intervals, and reflect
+oddly. On this component at setup,
+\begin{align}
+ h_1&\le X_0N+O(1),\qquad h_2\le Y_*N+O(1),\label{transfer:initial}\\
+ h&\le (2X_f-r_-/3)N,\qquad
+ \log(\e+\gradsize(f_{\rm loc}))\le \max(X_0+r_*,Y_*)N+O(1)<60N.\notag
+\end{align}
+The exterior has smaller coordinate depths. The two components
+are disjoint and give the asserted bounds on $f_N=f_e+f_{\rm loc}$
+and $H_N$.
+While the solution is smooth, reflection symmetry, conservation
+along paths and incompressibility hold by Proposition~\ref{prop:local}.
+
+Write $u_{\rm loc}$ for the local component of the velocity. For
+a unit-bounded scalar odd in $x$ supported on $|x|\le b\ll1$ one has
+\[
+                   \linf{u_{\rm loc}}\le Cb(1+\log(1/b)).
+\]
+Within vertical distance $4b$, use the kernel integral in a disk
+of radius $O(b)$ for observations with $|x|\le3b$ and the kernel
+size times the area otherwise. At greater vertical distance $r$
+pair horizontally reflected sources. This costs at most
+$Cb^2(1+\log(1/r))\dd r/r^2$ for $r<1/2$, and $O(b^2)$ in the
+tail. The estimate applies to both components.
+By \eqref{transfer:forcing} the local support consequently satisfies
+through $T_h$
+\begin{equation}\label{transfer:strip}
+ |x|\le b(\tau)=a_0\exp\left(-N\int_0^\tau p_e(v)\dd v+C_1\tau\right),
+ \qquad |y|\le\e^{-40N}.
+\end{equation}
+Indeed $\log(1/b)\le60N$ and $p_e\ge p/2$ for large $N$. At a
+first horizontal contact the strip estimate gives the strict
+comparison for large absolute $C_1$, using oddness for the
+exterior linearization error. The vertical growth rate in scaled
+time is at most $Np_e+O(\e^{-N})$ with additive error $Cb$, so
+variation of constants gives the stated vertical bound with room
+to spare. This also closes the confinement hypothesis of
+Lemma~\ref{transfer:exterior}.
+
+Let $(a(\tau),0)$ be the path from $(a_0,0)$, so that $a'=u_1(a,0)/N$.
+Write $X_a=N^{-1}\log(1/a)$. We prove up to $T_f$ that
+\begin{equation}\label{transfer:marker}
+ X_a=X_*+O(N^{-1/20}),\qquad \log^+(b/a)=O(\log N).
+\end{equation}
+For now assume
+\begin{equation}\label{transfer:temporary}
+                40\le X_a\le60,\qquad\log^+(b/a)\le N^{1/3}.
+\end{equation}
+The second bound of \eqref{transfer:marker} will follow from the
+empty region constructed below.
+
+\subsection{Strain at the origin and at the moving center}
+
+Suppress time in spatial formulas. Define the physical integrals
+\begin{equation}\label{transfer:pressures}
+ \begin{split}
+ P(v)&=\int_{|w|>2\e^{-v}}H(w)\theta(w)\dd w,\qquad
+ P_a=P(\log(1/a)-\log2),\\
+ S(R)&=-\int_{2d<|w|<a/4}H(w)\theta(a+w_1,w_2)\dd w,
+        \qquad R=\log(a/d)>\log8 .
+ \end{split}
+\end{equation}
+For $18N\le v\le62N$ the entire exterior component is included
+in $P(v)$. The local sign and \eqref{transfer:kernel} yield
+\begin{equation}\label{transfer:slope}
+          P(v)\ge N^2 p_e,\qquad 0\le P_v(v)\le2\kappa v+C .
+\end{equation}
+Indeed the integral of $|\cos\phi\sin\phi|$ over the circle is two.
+For $R\le N$ the integral $S$ is purely local, and
+\begin{equation}\label{transfer:upper}
+         |S(R)|/N\le\kappa X_a R+\kappa R^2/(2N)+C .
+\end{equation}
+The largest positive contribution comes from the unit step on the
+left and zero on the right, the largest negative one from the
+opposite step. Each half-circle has angular integral one.
+Integration from $2d$ to $a/4$ gives the two displayed terms up to
+bounded errors after division by $N$.
+
+Here are the ratio estimates used below. Write
+$F(\lambda)=(1+\lambda)\log(2+\lambda)$ for $\lambda\ge1$.
+For $v=\log(1/x)$ in the above range and $1\le\lambda\le N^{1/4}$,
+\begin{align}
+ -u_1(x,y)/x &=P(v)+O(N F(\lambda))
+                 &&(0\le y\le\lambda x),\label{transfer:origin}\\
+ u_2(x,y)/y &=P(v)+O(N F(\lambda))
+                 &&(y=\lambda x).\notag
+\end{align}
+Use the diagonal Taylor field at zero of sources beyond radius
+$4(1+\lambda)x$. Its velocity remainder and the near integral
+are each $O(N(1+\lambda)x)$ by \eqref{transfer:kernel}. The change
+of cutoff costs $O(N\log(2+\lambda))$ in the strain. For any fixed
+smaller top angle $\lambda>0$ the errors are $O_\lambda(N)$.
+These arguments subtract the exterior linear field first. Thus
+the constants in the local estimates remain absolute for a
+fixed larger exterior amplitude once $N$ is sufficiently large.
+
+At the marker $u_1(a,0)/a=-P_a+O(N)$. The angular fraction of
+the strip above radius $b$ is at most $Cb/r$, so
+\begin{equation}\label{transfer:common}
+ 0\le P_a-N^2p_e\le CN(1+\log^+(b/a)).
+\end{equation}
+Integration with \eqref{transfer:temporary} and
+\eqref{transfer:forcing} gives
+$|X_a-X_*|\le C(1+\log N)(N^{-2/3}+N^{-1/10})\le N^{-1/20}$
+for large $N$, improving the first temporary bound.
+
+For $x=a\pm d$, $16(1+\lambda)d<a$, $R\le N$, we have
+\begin{align}
+ \frac{u_1(x,y)-u_1(a,0)}{x-a}
+    &=-P_a+S(R)+O(N F(\lambda)) &&(0\le y\le\lambda d),
+                  \label{transfer:offset}\\
+ \frac{u_2(x,y)}{y}
+    &= P_a-S(R)+O(N F(\lambda)) &&(y=\lambda d).\notag
+\end{align}
+Again fixed smaller top angles cost $O_\lambda(N)$. In the
+disk of radius $2a$ the derivative of the contribution from radii
+above $4a$ differs from its value at zero by $O(N)$ since
+$a\int_{4a}^{1/2}(1+\log(1/r))\dd r/r^2=O(N)$. The other sources
+outside the centered disk of radius $a/4$ also cost $O(N)$ in
+derivative near the marker. On each circular annulus centered at
+the marker the derivative there is diagonal by reflection in $y$,
+and the horizontal entry is the integral of $-H$ against the
+translated scalar. Taylor expansion beyond centered radius
+$4(1+\lambda)d$ costs $O(N(1+\lambda)d)$ in the velocity
+difference, as does the near integral at either point. Adjusting
+the cutoff to $2d$ costs $O(N\log(2+\lambda))$ in $S$. This proves
+\eqref{transfer:offset}. In particular, along a fluid path the
+logarithm of the relative offset obeys
+\begin{equation}\label{transfer:relative}
+             R'=-S(R)/N+O(F(\lambda)).
+\end{equation}
+Here the full $P_a$ cancels before the errors are estimated.
+For fixed $0<\lambda<1$ the error in \eqref{transfer:relative}
+is $O_\lambda(1)$, uniformly if $\lambda$ stays away from zero.
+
+If $16(1+\lambda)d\ge a$, we only need the top inequality,
+at $y=\lambda d$ with $0<x\le x_R=\e^{-20N}$.
+For $1\le\lambda\le N^{1/4}$,
+\begin{equation}\label{transfer:large}
+ \frac{u_2(x,y)}y-\frac{u_1(x,y)-u_1(a,0)}{x-a}
+                 \ge2N^2p_e-C(1+\lambda)N^{4/3}.
+\end{equation}
+Indeed the observation radius $r$ is at least $c a$ and at most
+$C(1+\lambda)d$. Taylor expansion at zero with cutoff $4r$ and
+the angular strip estimate give a local velocity bound
+$CrN(1+\log^+(b/r))$. Use \eqref{transfer:temporary} there and
+at the marker. The remaining exterior field is linear up to the
+error in \eqref{transfer:forcing}. For a fixed $0<\lambda<1$
+the same inequality holds with a constant depending on $\lambda$.
+
+\subsection{Retention on the two sides}
+
+We use the following consequence of smooth transport. If the
+relative fluid velocity points out through each moving side of a
+polygon, the measure of the part inside with scalar different
+from a specified value cannot increase. Indeed every interior
+point can be followed backwards inside the earlier polygons, and
+the flow preserves area. We use strict side inequalities, with
+invariant axes allowed, so the same comparison at a corner follows
+from both incident inequalities. One may restrict a polygon at a
+switching time. For the zero regions below we use a fixed outer
+edge $x=x_R$. No side sign is needed there, since a collar of this
+edge at all heights used is identically empty by
+\eqref{transfer:box} and \eqref{transfer:strip}. A nonzero label
+cannot have crossed the collar.
+
+On $[0,T]$ take $\lambda=E^{1/4}$ and the regions
+\begin{equation}\label{transfer:sides}
+ \begin{aligned}
+ D_L&=\{\zeta_0a<x<a-a\e^{-R_*},\
+                   0<y<\min(L_0x,\lambda(a-x))\},\\
+ D_R&=\{a+a\e^{-R_*}<x<x_R,\quad 0<y<\lambda(x-a)\}.
+ \end{aligned}
+\end{equation}
+Here and below braces with coordinate inequalities denote subsets
+of the first quadrant. We also retain the smaller region
+\begin{equation}\label{transfer:tube}
+       x=a-d,\qquad R_-<\log(a/d)<R_+,\qquad 0<y<d .
+\end{equation}
+
+Choose a sufficiently large absolute $C_2$ and set
+\begin{equation}\label{transfer:edges}
+ \begin{split}
+ \chi_+&=C_2\big(\rho^4 E/N+E^{-3/4}\log(2+E)+\rho^2 N^{-1/20}\big),\\
+ \chi_-&=C_2\big(E^{-1}+\rho^3 E^{-1/2}+\rho^3 N^{-1/20}\big),\\
+ R_*&=E\left(\rho^2-\int_0^\tau\chi_+\right),\qquad
+ R_+=E\left(\rho^2/2-\int_0^\tau\chi_+\right),\\
+ R_-&=E\left(\rho^3+\int_0^\tau\chi_-\right).
+ \end{split}
+\end{equation}
+The integrals in these definitions are in scaled time.
+Since $-E'/E=\kappa X_p\ge\kappa X_0$ and $E(T)=R_c/\rho^3$,
+\begin{align*}
+ \int_0^T\chi_+&\le C\big(\rho^4+
+        (\rho^3/R_c)^{3/4}\log(2+R_c/\rho^3)\big)+o_N(1)<\rho^2/4,\\
+ \int_0^T\chi_-&\le C\big(\rho^3/R_c+
+        \rho^3(\rho^3/R_c)^{1/2}\big)+o_N(1)<\rho^3/2 .
+\end{align*}
+First choose $R_c$ large, then $\rho$ sufficiently small, and
+finally $N$ large. In particular $R_-\ge R_c$, $R_-<R_+<R_*$,
+and $16(1+\lambda)\e^{-R_*}<1$. The last assertion follows from
+$R_*\ge3\rho^2 E/4$ for $E\ge R_c/\rho^3$. At $R_-$ we use
+\eqref{transfer:offset} only with aperture one.
+
+For $R\le R_*$ in \eqref{transfer:upper} we have
+\begin{equation}\label{transfer:floor}
+                  |S(R)|\le N^2p_e/4 .
+\end{equation}
+Indeed $R_*\le\rho^2 E$, $E/N\le\e^{-\kappa X_0\tau}$,
+$p_e\ge (b_N+a_*\e^{-\tau})/2$ and $\kappa X_0>1$.
+Thus the fluid derivative of $\log(y/|x-a|)$ on the corresponding
+tops in \eqref{transfer:sides} and \eqref{transfer:tube} is positive
+by \eqref{transfer:offset} or \eqref{transfer:large} after division
+by $N$. The errors are $o(N/\log N)$ and the prescribed aperture
+is nonincreasing. At $y=L_0 x$ the same sign for $\log(y/x)$
+follows from \eqref{transfer:origin}. At the two inner vertical
+sides in \eqref{transfer:sides} one needs the fluid $R'$ to exceed
+$R_*'$ because the interior has $R<R_*$. At the deeper edge in
+\eqref{transfer:tube} one needs $R'>R_+'$. Both follow from
+\eqref{transfer:relative}, \eqref{transfer:upper} and
+$|X_a-X_p|\le N^{-1/20}$. In fact the negative error relative to
+$-\kappa X_p R$, divided by $E$, is bounded by
+\[
+ C\big(\rho^4 E/N+ E^{-3/4}\log(2+E)+\rho^2 N^{-1/20}\big)
+\]
+at both edges. We take $C_2$ larger than this absolute constant.
+
+In particular $D_R$ stays empty without using any lower estimate
+on $S$. On circles $r\ge4a$ the local support in $x>2a$, $y>0$
+therefore requires $y\ge\lambda x/2$. The angular integral of
+$|\cos\phi\sin\phi|$ on this part is $O(\lambda^{-2})$.
+The portion $|x|\le2a$ costs $O(N)$ in total strain, as do
+radii above $b$ by the strip estimate. Hence
+\begin{equation}\label{transfer:better}
+  0\le P_a-N^2p_e\le CN(1+\lambda^{-2}\log^+(b/a)).
+\end{equation}
+By \eqref{transfer:better}, the positive part $\log^+(b/a)$ has
+derivative at most
+$C(1+\lambda^{-2}\log^+(b/a))$ almost everywhere by
+\eqref{transfer:strip}. Since $\int_0^T\lambda^{-2}\dd\tau\le C$,
+Gronwall gives $O(\log N)$ up to $T$. For the additional fixed
+duration $D+2$, \eqref{transfer:common} alone preserves this order.
+This improves \eqref{transfer:temporary} and proves
+\eqref{transfer:marker} by continuity.
+
+It remains to check the side $x=\zeta_0a$ of $D_L$.
+By \eqref{transfer:origin} the scaled material derivative of
+$\log(x/a)$ there is at most
+\[
+ -\big(P(\log(1/(\zeta_0a)))-P_a\big)/N+C_{L_0}.
+\]
+Here $C_{L_0}$ is independent of $\zeta_0$ for $N$ sufficiently
+large. The sector
+\[
+             4\zeta_0a<|w|<a/2,\qquad 1/4<y/x<1/2
+\]
+lies inside $D_L$ and the difference annulus. With unit scalar it
+contributes at least $cN\log(1/(8\zeta_0))$ to that difference.
+Choose $\zeta_0$ so small that this exceeds $4(C_{L_0}+1)N$.
+Initially the sector has scalar one. While the pressure difference
+is at least $2(C_{L_0}+1)N$ all side signs hold, so the area with
+scalar different from one in $D_L$ is at most $a_0\e^{-Y_*N}$
+by \eqref{transfer:rectangle}. Its loss in the sector integral
+divided by $N$ is at most
+\begin{equation}\label{transfer:leftloss}
+       C_{\zeta_0}\exp\big((2X_a-2X_f+r_-/2)N\big)=o(1).
+\end{equation}
+This closes the pressure comparison by continuity. Indeed
+$X_a<50.02$ up to $T_s$ by \eqref{transfer:marker}, whereas
+$X_f>51$. The argument applies through the subsequent waiting
+time as soon as the other sides are controlled.
+
+We can now use both regions in \eqref{transfer:sides} to obtain,
+for $10\le R\le R_*$ up to time $T$,
+\begin{equation}\label{transfer:matching}
+ \left|S(R)/N-\kappa X_a R-\kappa R^2/(2N)\right|
+                          \le C(1+R/\lambda^2).
+\end{equation}
+On a centered circle of radius $v$ in the integral for $S$,
+exclude $|w_1|<\max(v/\lambda,a\e^{-R_*})$. The remaining two
+sides are contained in $D_L,D_R$ or their reflections. The omitted
+angular integral is at most
+$C(\lambda^{-2}+a^2\e^{-2R_*}/v^2)$. The second term integrates
+to $O(1)$ in logarithmic radius. The deficit within $D_L$ costs
+at most $C\exp((2X_a-2X_f+r_-/2)N+2R_*)=o(1)$ after division
+by $N$. The full step integral has the stated value up to $O(1)$
+as in \eqref{transfer:upper}. This proves \eqref{transfer:matching}
+with an absolute constant for large $N$.
+
+At the remaining edge $R=R_-$ of \eqref{transfer:tube},
+\eqref{transfer:relative} with aperture one and
+\eqref{transfer:matching} give
+\[
+ R'\le -\kappa X_p R_-+
+          C\big(1+R_-/\lambda^2+R_-N^{-1/20}\big)<R_-'.
+\]
+The negative quadratic term has been discarded, and $C_2$ in
+\eqref{transfer:edges} is taken large enough for this comparison
+as well. The tube thus has no incoming material. Its initial
+horizontal width is at most $a_0\e^{-r_-N}$. By
+\eqref{transfer:rectangle} its area with scalar different from
+one, initially and throughout this phase, is at most
+\begin{equation}\label{transfer:defect}
+       \delta_N=a_0\e^{-r_-N}\e^{-Y_*N}
+                          =\exp(-(2X_f+r_-/2)N).
+\end{equation}
+It is this smaller deficit that we retain after $T_s$.
+
+\subsection{From the moving center to the origin}
+
+We next spread the tube across a fixed, large interval of logarithmic
+radii before the pulse in \eqref{transfer:p}. Let $Z$ be sufficiently
+large, fixed independently of $\rho$, and $s_0=1-\e^{-3R_c}$.
+We claim that we can arrange
+\begin{equation}\label{transfer:wall}
+ -\frac{u_1(sa,y)}{sa}+\frac{u_1(a,0)}a\ \ge\ c_Z N,
+ \qquad \e^{-Z}\le s\le s_0,\quad 0\le y\le\omega a,
+ \qquad T\le\tau\le T_s
+\end{equation}
+for fixed $c_Z>0$, $0<\omega<1/4$. Dependence on $R_c$ is
+understood. Choose $D=2(Z+\log s_0)/c_Z$.
+
+To see the source of the sign, in units of $a$ consider the ideal
+strip $0<x<1$, $y>0$ with scalar one, extended oddly.
+The scaled kernel $aK(aw)/N$ differs from
+$-X_a Jw/(\pi |w|^2)$ by $o(1)$ in $L^1$ on fixed disks, uniformly
+for $40\le X_a\le60$, by \eqref{transfer:kernel}. For this latter
+kernel the ideal inward horizontal velocity on the axis divided
+by $s$ is
+\[
+ \frac{2X_a}{\pi s}\int_0^1\int_0^\infty
+       v\left(\frac1{(s-z)^2+v^2}-\frac1{(s+z)^2+v^2}\right)
+                     \dd v\dd z
+     =\frac{2X_a}{\pi}\int_0^{1/s}\log\frac{1+r}{|1-r|}\dd r .
+\]
+Subtracting the value at one gives a strictly positive minimum on
+the indicated compact interval, uniformly in $X_a$. Take $c_Z$
+a quarter of this minimum. Beyond normalized radius $M>4$ the
+difference of ratios, divided by $N$ for the true field, costs
+$O_Z(1/M)$ both for the actual and ideal local fields. Indeed
+the diagonal Taylor terms cancel even at positive height, and
+the second derivative integrates to this bound. The exterior
+field contributes an exponentially small error. Fix $M$ large
+enough and then $\omega$ small enough for the ideal comparison
+on the disk, using continuity under vertical translation of the
+integrable kernel there.
+
+For the actual comparison continue \eqref{transfer:sides} after
+$T$ with $\lambda$ reset to a fixed $L\ge 2Z^{1/4}$ and $R_*$
+reset to a large fixed value, then evolved by
+\[
+                     R_*'=-C_L(1+R_*).
+\]
+Keep $D_L$ until $T_s$ and $D_R$ until $T_f$. In scaled units
+of $a$ the omitted area in the disk of radius $M$ in comparing
+with the ideal strip is bounded by
+\[
+ C\left(M\zeta_0+M^2/L_0+M^2/L+M\e^{-R_*}\right)
+                  +C a_0\e^{-Y_*N}/a^2 .
+\]
+The first two terms are from the cut at small horizontal coordinate,
+the next two from the gap about the step. The last term is
+exponentially small through $T_s$ by \eqref{transfer:leftloss}.
+The scaled kernels are uniformly integrable under translation on
+this disk by \eqref{transfer:kernel}, including near both observation
+points. Thus choose $L,L_0$ sufficiently large, $\zeta_0$ sufficiently
+small as also needed for \eqref{transfer:leftloss}, and the minimum
+of the reset $R_*$ sufficiently large. This proves
+\eqref{transfer:wall} once retention has been checked.
+
+For this check, $C_L$ may be chosen before the reset value.
+Indeed \eqref{transfer:upper} and \eqref{transfer:relative} give
+the required strict lower bound for $R'$ at the inner sides
+whenever $R_*$ is sufficiently large for \eqref{transfer:offset}.
+For bounded $R_*$ the floor \eqref{transfer:floor} is automatic
+for large $N$. The previous top signs and left pressure bootstrap
+therefore apply. We may prescribe any sufficiently large fixed
+lower bound for $R_*$ through $D+2$ by increasing the reset value.
+The new regions at $T$ are subsets of the old ones for small
+$\rho$, since $\lambda(T)=(R_c/\rho^3)^{1/4}$ and the old
+$R_*(T)\ge3R_c/(4\rho)$.
+
+At $T$ restrict the tube \eqref{transfer:tube} to
+\begin{equation}\label{transfer:wait}
+             s(\tau)a<x<a-a\e^{-R_{\rm right}},\qquad
+                 0<y<\omega\min(x,a-x).
+\end{equation}
+Start with $s(T)=s_0$, and evolve
+\[
+ s'=-(c_Z/2)s,\qquad R_{\rm right}'=-C_3(1+R_{\rm right})
+\]
+until $T_s$, when $s=\e^{-Z}$. The constant $C_3$ is large
+enough by \eqref{transfer:upper} and \eqref{transfer:relative}
+with aperture one. Choose the initial $R_{\rm right}$ large
+enough that it stays above $4R_c$ and arrange the reset $R_*$
+above it throughout \eqref{transfer:wait}. These are fixed choices. The restriction
+fits inside the preceding tube since $R_-(T)\le 2R_c$ and
+$R_+(T)\ge R_c/(4\rho)$ when $\rho$ is small. The left side
+has the correct sign by \eqref{transfer:wall} and the right
+side by the choice of $C_3$. The two top pieces use
+\eqref{transfer:origin} and \eqref{transfer:offset} or
+\eqref{transfer:large} at the fixed angle $\omega$. The pressure
+floor dominates all errors. Thus \eqref{transfer:defect} persists.
+
+During $[T_s,T_f]$ use a further restriction,
+\begin{equation}\label{transfer:stroke}
+    a\e^{-z_l}<x<a\e^{-z_r},\qquad 0<y<\ell x ,
+\end{equation}
+starting at $z_l=Z$, $z_r=\log 2$, $\ell=\omega$. Increase
+$\ell$ smoothly to $\Lambda_0=Z^{1/4}$ with bounded logarithmic
+derivative depending on the fixed constants. The horizontal
+fluid coordinate $z=\log(a/x)$ for $\log2\le z\le Z$,
+$0\le y\le\Lambda_0 x$, satisfies
+\begin{equation}\label{transfer:strokevelocity}
+       -C_4 F(\Lambda_0)\le z'\le C_4 z+C_4 F(\Lambda_0)
+\end{equation}
+with $C_4$ absolute. Indeed \eqref{transfer:origin} and the marker
+formula cancel the common strain, leaving the difference
+$P(\log(1/x))-P_a$ between zero and $CN(1+z)$ by
+\eqref{transfer:slope}. Use the lower bound for $z_l'$ and
+the upper bound evaluated at $z_r$ for $z_r'$, choosing $C_4$
+with strict slack. After the two time units,
+\[
+ Z-O(Z^{1/4}\log Z)\le z_l\le Z,\qquad
+             \log2\le z_r\le O(Z^{1/4}\log Z).
+\]
+In particular the width stays between $Z/2$ and $Z$ for large
+$Z$. On the top, the scaled fluid derivative of $\log(y/x)$ is
+at least $2Np_e-O_{\omega,Z}(1)$ by \eqref{transfer:origin}.
+This exceeds the imposed angular speed. The deficit
+\eqref{transfer:defect} is retained, and at $T_f$ the empty
+$D_R$ contains
+\begin{equation}\label{transfer:empty}
+               2a<x<x_R,\qquad 0<y<\Lambda_0 x .
+\end{equation}
+
+\subsection{Simultaneous growth of the occupied range of radii}
+
+Use unscaled horizontal depths $A,B,G$ starting at $T_f$ with
+values
+\[
+ \log(1/a)+z_l,\qquad\log(1/a)+z_r,\qquad\log(1/a)-\log2
+\]
+respectively. Set $W=A-B$, $\Lambda=W^{1/4}$, and
+$F_1=C_5 F(\Lambda)$. Use the actual physical pressure
+\eqref{transfer:pressures} in the side equations
+\begin{equation}\label{transfer:wide}
+        A'=P(A)/N-F_1,\qquad B'=P(B)/N+F_1,\qquad
+                         G'=P(G)/N-F_1 .
+\end{equation}
+These ODEs have local solutions since all radial cutoffs are
+positive. The two regions are
+\begin{equation}\label{transfer:regions}
+ \begin{aligned}
+  &\e^{-A}<x<\e^{-B},\quad 0<y<\Lambda x ,\\
+  &\e^{-G}<x<x_R,\quad 0<y<\Lambda x .
+ \end{aligned}
+\end{equation}
+They start inside \eqref{transfer:stroke} and \eqref{transfer:empty},
+respectively, since $W(T_f)\le Z$. Work while
+\begin{equation}\label{transfer:range}
+ 45N\le G\le B\le A\le(X_f+r_-/16)N,\qquad
+ W\ge Z/3,\qquad 0\le\tau-T_f\le\log N .
+\end{equation}
+Here $W<N$ if necessary by also stopping at $W=c_6 N$ for a
+small fixed $c_6<1$. With $C_5$ sufficiently large,
+\eqref{transfer:origin} gives all the vertical side inequalities.
+By \eqref{transfer:slope}, $|W'|\le C W$, so that
+$|\Lambda'/\Lambda|\le C$. At the top the angular derivative
+is at least $2Np_e-O(F(\Lambda))$, which dominates this bound.
+Thus the first region retains \eqref{transfer:defect}, and the
+second stays empty.
+
+The important comparison is
+\begin{align}
+ W'&\ge 2\kappa(B/N) W-C\sqrt W,\label{transfer:gap}\\
+ (B-G)'&\le 2\kappa(B/N)(B-G)+C\sqrt W .\notag
+\end{align}
+The second inequality follows from \eqref{transfer:slope},
+using $F_1\le C\sqrt W$. For the first, restrict the integral
+$P(A)-P(B)$ to
+\[
+       2(1+\Lambda)\e^{-A}<|w|<\e^{-B},\qquad
+                         |y|\le\Lambda |x|
+\]
+in all four quadrants. This lies in the first region or its
+reflections. The full angular factor is two, the omitted angular
+factor is $O(\Lambda^{-2})$, and the lost logarithmic length is
+$O(\log(2+\Lambda))$. The deficit in the normalized pressure is
+at most $C\e^{2A}\delta_N\le C\e^{-3r_-N/8}$. Hence the total
+error relative to the lower bound $2\kappa(B/N)W$ after division
+by $N$, including both edge speeds, is at most
+\[
+         C\big(1+W/\Lambda^2+\log(2+\Lambda)+W/N+F_1\big)
+                    \le C'\sqrt W .
+\]
+This proves \eqref{transfer:gap} with the same leading coefficient
+in both inequalities.
+
+For large $Z$ this gives $W'\ge2W$, whence
+$\int_{T_f}^\tau W^{-1/2}\le C Z^{-1/2}$. The gap $B-G$ stays
+positive by \eqref{transfer:wide}. Since its initial ratio to $W$
+is $O(Z^{-3/4}\log Z)$, integration of
+\[
+ \left(\frac{B-G}{W}\right)'
+      \le C W^{-1/2}\left(1+\frac{B-G}{W}\right)
+\]
+gives $B-G\le C_6 W$ with an absolute constant.
+
+For the common translation, the empty second region gives
+\begin{equation}\label{transfer:translation}
+ 0\le P(G)-N^2p_e\le
+               CN\left(1+\Lambda^{-2}\log^+(b\e^G)\right).
+\end{equation}
+On the local support at radii above $2\e^{-G}$, either
+$|x|\le\e^{-G}$, costing $O(N)$ in the integral, or
+$|y|\ge\Lambda |x|$ with angular factor $O(\Lambda^{-2})$.
+Radii above $b$ are handled as in \eqref{transfer:common}.
+Combining \eqref{transfer:strip} with \eqref{transfer:wide}, the
+positive part $\log^+(b\e^G)$ thus has derivative at most
+$C+C W^{-1/2}\log^+(b\e^G)$ almost everywhere. It starts at
+$O(\log N)$ by \eqref{transfer:marker} and remains of that order.
+Consequently
+\begin{equation}\label{transfer:position}
+          X_fN-o(N)\le G(\tau)\le (X_f+2b_*)N+o(N).
+\end{equation}
+Indeed $G(T_f)=X_fN+o(N)$, the remaining integral of $p_e$ is at
+most $b_*+o(1)$ by \eqref{transfer:p} and \eqref{transfer:forcing},
+and $\int F_1=O(N^{1/4}\log^2 N)=o(N)$.
+
+For clarity, all constant choices can be made in the following
+order. Fix the absolute comparison constants, then $R_c$ and
+$Z$ large enough for \eqref{transfer:edges},
+\eqref{transfer:strokevelocity} and \eqref{transfer:gap}. Choose
+$c_Z,D,M,\omega,L,L_0,\zeta_0$ in the order of the wall comparison,
+then the fixed reset depths. Choose $\rho$ sufficiently small
+for \eqref{transfer:edges}, \eqref{transfer:floor} and the
+restrictions at $T$. Finally take $b_*,c_6>0$ with
+\[
+         b_*<r_-/10^3,\qquad (1+C_6)c_6<r_-/10^3
+\]
+and $N$ sufficiently large. In particular \eqref{transfer:position}
+and $A\le G+(1+C_6)W$ strictly improve the depth restrictions
+in \eqref{transfer:range} until $W=c_6 N$. This occurs at a
+time $\tau_1$ with $\tau_1-T_f<\log N$ by $W'\ge2W$, provided
+the solution stays smooth. All comparisons apply up to this time
+by continuity.
+
+\begin{proof}[Conclusion of Theorem~\ref{transfer:thm}]
+Suppose $T_*(f_N)>\mathcal T_N$. Choose
+\[
+ U_N=B(\tau_1)+c_6 N/4,\qquad V_N=A(\tau_1)-c_6 N/4 .
+\]
+On the cone of $\mathcal B_N$ the horizontal log depth differs
+from the radial one by $O(1)$. Moreover $|A'|+|B'|\le CN$ by
+\eqref{transfer:slope}, \eqref{transfer:translation} and
+\eqref{transfer:wide}. Since $W'\le C W$ and $W(T_f)\le Z$,
+the last fixed small scaled interval $[\tau_1-c_7,\tau_1]$
+lies after $T_f$. Choose $c_7>0$ so small that both depths move
+by at most $c_6N/8$ there. The same band thus lies in the first
+region of \eqref{transfer:regions} throughout. Take
+$I_N=[(\tau_1-c_7)/N,\tau_1/N]$. Equations
+\eqref{transfer:position} and \eqref{transfer:initial} give
+\eqref{transfer:scales} and \eqref{transfer:product}. The
+deficit is at most $\delta_N\le\e^{-2V_N-3r_-N/8}$.
+By \eqref{transfer:kernel} the band with unit scalar contributes
+at least $cN(V_N-U_N)$ to $Q$, and the deficit costs at most
+$CN\e^{2V_N}\delta_N$. The remaining integrand is nonnegative
+by reflection and the quadrant sign. This proves
+\eqref{transfer:area} and \eqref{transfer:strain}.
+\end{proof}
+
+\subsection{A signed preparation and gain in both coordinate depths}
+
+The rectangle \eqref{transfer:rectangle} reaches deeper in the
+vertical coordinate than the final band. To improve the initial
+comparison we now prepare the rectangle by a preceding smooth
+evolution. The exterior has two additional, shallower bands.
+
+\begin{theorem}[Gain in both coordinate depths]\label{transfer:normal}
+For all sufficiently large $N$ there are smooth data and times
+as in Theorem~\ref{transfer:thm}, allowing sign changes in the
+first quadrant and replacing $\linf{f_N}=1$ by
+$1\le\linf{f_N}\le C$. The same alternative holds with
+\eqref{transfer:scales}--\eqref{transfer:strain}, and the band in
+the smooth alternative satisfies the stronger comparison
+\begin{equation}\label{transfer:both}
+ \inf_{\mathcal B_N}\min(h_1,h_2)
+          \ge \sup_{f_N(w)\ne0}\max(h_1(w),h_2(w))+cN .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Use the same setup time and local data as before. In the exterior
+add a negative base and pulse with shapes $w_b^-,w^-$ supported
+in $(1,1.5)$ and $(2.5,3)$ respectively, smooth, nonnegative
+and normalized by $(4/\pi)\int r w_i^-(r)\dd r=1$ for each shape
+$w_i^-$. Their fixed suprema may exceed $1/2$. Double the positive
+base strength to $2b_N$. The shallower pulse is prescribed for
+reverse time. Fix a small duration $l>0$ chosen after the previous
+parameters but before $N$. Put
+\begin{equation}\label{transfer:reverse}
+  d_N=X_f-X_0-r_-/4,\qquad
+  m_-(\sigma)=d_N l^{-1}\psi(\sigma/l),\qquad 0\le\sigma\le l ,
+\end{equation}
+where $\psi$ is smooth, nonnegative of integral one, compactly
+supported in $(1/4,3/4)$. Thus $d_N$ is positive and close to one.
+For reverse scaled time $\sigma=-\tau$ the active scalar and velocity
+are both negated, so the equation is unchanged.
+
+First construct the two shallow bands using the positive reverse
+trace $b_Nw_b^-+m_- w^-$. Use the same scalar crossing map and
+base plateau as in \eqref{transfer:trace} on $[0,l]$ and negate
+the resulting values for use at setup. The deeper bands do not
+enter this reference pressure since $q=s-|z|\le s$. Every
+nonzero pulse mark has initial $z\le-b_Nl/4$. Indeed the crossing
+time is at least $l/4$, and on the path back from the diagonal
+the speed is at least $b_N$ while $s+z\ge1.5$. If the path crosses
+that threshold there is already a fixed gap. The whole excursion
+has size at most $d_N+lb_N<1.1$. The crossing derivative is bounded
+below in absolute value by $c b_N$ at every mark by the integrated
+Lipschitz bound. The data are smooth with log-coordinate derivatives
+through order two bounded by powers of $\log N$ for fixed $l$.
+Their amplitude is at most $C(1+1/l)$.
+
+For forward time the prescribed full trace is
+\[
+        -b_N w_b^-+2b_N w_b+\gamma(\tau)w .
+\]
+On the shallow pulse range the forward reference speed in $z$ is
+nonpositive, so all its marks stay strictly below the diagonal.
+The shallow base and positive base both have speed of absolute
+value at most $b_N$ on their own $s$ ranges. Hence their diagonal
+preimages remain inside their plateaux. On the positive pulse
+interval the net base strength is $b_N$, so use the same crossing
+formula with this signed pressure. The crossing path traced
+backwards has $z\le0$ throughout. Indeed in the positive base
+range there is a stationary pressure zero between $6$ and $6.4$,
+and $q'=\Pi(\tau,q)$ cannot cross this zero by uniqueness.
+Thus the positive crossing construction and its inverse estimates
+apply, including the smooth time extensions. The prescribed trace
+is realized by the reference transport, with the same total
+pressure $p$ as before.
+
+For the true exterior in forward time the comparison proof of
+Lemma~\ref{transfer:exterior} still applies. The negative pulse
+is separated from the forward diagonal preimages, which in that
+$s$ interval start with $z\ge0$, by at least $b_Nl/4\gg N^{-1/4}$.
+It contributes zero to the restricted derivative estimate
+\eqref{transfer:diag}. The shallow marks move by at most $b_NT_h$
+in forward time, so the box margin persists. The estimates
+\eqref{transfer:value}--\eqref{transfer:holder} allow the fixed
+larger amplitude. The trace error and $p_e$ therefore obey the
+same bounds for sufficiently large $N$ depending on $l$.
+All subsequent local comparisons depend only on
+\eqref{transfer:forcing} for the exterior. In particular
+\eqref{transfer:slope} takes differences on purely local annuli.
+For the total $Q$, the signed exterior contributes $N^2p_e>0$
+and the local component retains its sign. The whole forward
+argument thus gives \eqref{transfer:area} and
+\eqref{transfer:strain} if the solution survives.
+
+We now prove smooth existence on the entire preceding interval.
+Start the reversed equation at the negative of the setup scalar.
+Write $N^2 p_{\rm rev}$ for the exterior origin strain of this
+solution. We claim
+\begin{equation}\label{transfer:revpressure}
+ \begin{split}
+ |p_{\rm rev}-b_N-m_-(\sigma)|&\le C+o_l(1),\\
+ \int_0^l |p_{\rm rev}|\dd\sigma&\le d_N+C'l+o_l(1).
+ \end{split}
+\end{equation}
+Here $o_l(1)$ tends to zero as $N\to\infty$ with $l$ fixed,
+whereas $C,C'$ are independent of $l$. On any shorter interval
+the integral bound holds up to its endpoint.
+
+Work initially up to first exit from \eqref{transfer:box}, with
+the shallow exterior support at $s<4$, the deep support at $s>5$,
+local support in the disk of radius $\e^{-30N}$, and exterior
+$\mathcal H\le N^{1/2}$. Use a fixed interior margin for the
+exterior box, say $1/16$. On the duration $l$ the integrated
+Lipschitz bound in \eqref{transfer:first} is bounded since
+$m_G\le C(1+1/l)$. The derivative and Hölder transport bounds
+in the proof of Lemma~\ref{transfer:exterior} improve the bound
+on $\mathcal H$, with constants allowed to depend on $l$.
+The drift of $s$ is $O_l(N^{-1/2})$ by \eqref{transfer:value}.
+For the shallow trajectories and their diagonal preimages the
+principal pressure uses only $s<4$, since $q\le s$ throughout.
+Thus \eqref{transfer:compare} applies to them separately with
+$D_0\le C_l\sqrt{\log N}$, using
+$|m_-'|\le C_l\sqrt{m_-}$. The resulting discrepancy is
+$o_l(N^{-1/4})$ and the shallow pressure at saturation is
+$b_N+m_-+o_l(1)$. At any smaller cutoff it is nonnegative
+and bounded by the same upper estimate. The deep bands contribute
+at most an absolute constant to the pressure at every cutoff,
+since their amplitudes are bounded independently of $l$ and the
+log box is fixed. The origin version of \eqref{transfer:value}
+now gives \eqref{transfer:revpressure}.
+
+For either exterior log coordinate the absolute displacement
+is therefore at most $d_N+C'l+o_l(1)<1.2$ for small $l$,
+using the same pressure bound at partial cutoffs. The deep
+labels start at $6<s<7.6$, $|z|<1.2$. For the smallest
+coordinates of the shallow bands use their own comparison.
+In the reference flow base labels move by at most $lb_N$,
+and a pulse label stays within $d_N+lb_N<1.1$ of its $s$
+coordinate in each coordinate, measuring on either side of its
+assigned crossing. These estimates strictly improve the box
+and $s$ separations.
+
+For the local part, measured in physical coordinates, put
+$J_{\rm loc}=1+\log(\e+\linf{\nabla\theta_{\rm loc}})$.
+Initially $J_{\rm loc}<60N$. Its own velocity satisfies
+$\linf{D u_{\rm loc}}\le C J_{\rm loc}^2$ by \eqref{train:cut}
+with radius $\e^{-J_{\rm loc}}$ and the unit amplitude. Assume
+temporarily $J_{\rm loc}\le100N$. Along its support the exterior
+derivative differs from $N^2 p_{\rm rev}\operatorname{diag}(-1,1)$
+by an exponentially small quantity by separation. The gradient
+transport inequality and \eqref{transfer:revpressure} give
+\[
+ J_{\rm loc}(\sigma)\le 60N+
+          N\big(d_N+C'l+C10^4l+o_l(1)\big) .
+\]
+Also, along any local label the scaled coordinates satisfy
+\begin{equation}\label{transfer:revpath}
+ \left|\frac{\dd X}{\dd\sigma}-p_{\rm rev}\right|
+       +\left|\frac{\dd Y}{\dd\sigma}+p_{\rm rev}\right|
+                         \le C10^4+o_l(1),
+\end{equation}
+by axis invariance and the derivative estimates. The displacement
+bound improves the local support condition and the gradient
+bound improves $100N$ for small $l$. For each fixed large $N$
+the exterior physical gradient is bounded by the log-coordinate
+estimate on the box. Proposition~\ref{prop:local} therefore gives
+smooth existence through $\sigma=l$. Choose $l$ so small that
+the integrated errors from \eqref{transfer:revpressure} and
+\eqref{transfer:revpath}, including the base term $lb_N$, total
+less than $r_-/16$ for large $N$. This choice is possible because
+all coefficients multiplying $l$ in these errors are independent
+of $l$.
+
+Undo the sign and use the resulting slice at physical time
+$-l/N$ as the new initial datum. The flow is smooth and preserves
+the symmetries and compact support away from the axes. The
+physical log-gradient is $O(N)$, and the new support is still
+inside $(-1,1)^2$. On the local component, \eqref{transfer:initial}
+and \eqref{transfer:revpath} bound both coordinate depths by
+\[
+ N\max(X_0+d_N,Y_*-d_N)+r_-N/16+O(1)
+     =N(X_f-r_-/4)+r_-N/16+O(1)\le (X_f-r_-/6)N .
+\]
+All exterior depths are smaller. The local depths are also
+bounded below by a positive multiple of $N$, so $H_N\asymp N$.
+By smooth uniqueness the forward solution reaches the prescribed
+setup after $l/N$. Add $l/N$ to the old time horizon and translate
+the observation interval by $l/N$ from the setup clock. On the
+band both depths are at least $X_f N-o(N)$ by
+\eqref{transfer:position} and its fixed aperture, proving
+\eqref{transfer:both} and hence \eqref{transfer:product}.
+\end{proof}
+
+The signed construction can be normalized by the actual supremum
+$M_N=\linf{f_N}$, replacing $\theta(t,w)$ by
+$M_N^{-1}\theta(t/M_N,w)$. Times are multiplied by $M_N$ and
+the plateau value and strain by $M_N^{-1}$. The plateau value
+therefore remains bounded below independently of $N$.
+
+\begin{remark}\label{transfer:transition}
+The coordinate gains concern occupied support. In fact the initial
+signed data already have a finer horizontal transition, with
+\begin{equation}\label{transfer:initialslope}
+ \log\linf{\partial_1 f_N}\ge (X_f+r_*-5r_-/16)N-O(1).
+\end{equation}
+At setup consider the closed rectangle
+\[
+ a_0-a_0\e^{-r_*N}\le x\le a_0,\qquad
+                 a_0\e^{-N/4}\le y\le a_0/2 .
+\]
+Its left and right sides have values one and zero. Let $\Omega$
+be its image in the preceding initial slice under the smooth
+reverse flow. Its area is at most $\e^{-(2X_0+r_*)N}/2$.
+The displacement estimate \eqref{transfer:revpath} applies
+also to the zero labels by the same first exit argument in the
+small disk. Put $\eta=r_-/16$. The top edge of the image lies
+above $\e^{-(X_0-d_N+\eta)N}/2$ and the bottom below
+$\e^{-(X_0+1/4-d_N-\eta)N}$. Choose a smooth function $\varphi$
+between zero and one supported strictly between these heights,
+of integral at least $c\e^{-(X_0-d_N+\eta)N}$. Integration on the
+transported rectangle gives
+\[
+ |\Omega|\,\linf{\partial_1 f_N}\ \ge\
+ \left|\int_\Omega \varphi(y)\partial_1 f_N(x,y)\dd x\dd y\right|
+ =\left|\int_{\partial\Omega} f_N(x,y)\varphi(y)\dd y\right|
+ =\int_\R\varphi(y)\dd y .
+\]
+Only the transported left side contributes, regardless of its
+shape. Inserting \eqref{transfer:reverse} proves
+\eqref{transfer:initialslope}. Both coordinate depths in the final
+band are at most $(X_f+r_-/16)N+O(1)$ by \eqref{transfer:range}.
+Thus the large slope forced by the occupied band and oddness
+alone does not prove growth over the initial slope. Each $N$ in
+the two theorems uses separate data.
+\end{remark}

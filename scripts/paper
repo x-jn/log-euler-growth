@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Make a deterministic TeX source archive. Rebuild it in isolation and compare PDFs."""
+import hashlib, os, pathlib, re, shutil, subprocess, tempfile, zipfile
+
+root = pathlib.Path(__file__).resolve().parents[1]
+dest = root/"output"
+outname = "log-euler-growth"
+paper = root/"paper"
+run = root/"scripts/run"
+(dest/"pdf").mkdir(parents=True,exist_ok=True)
+scratch = root/"private/work"
+scratch.mkdir(parents=True,exist_ok=True)
+env = os.environ.copy()
+env.update(SOURCE_DATE_EPOCH="1798243200", FORCE_SOURCE_DATE="1",TZ="UTC")
+for key in ["TEXINPUTS","BIBINPUTS","TEXMFOUTPUT"]:
+    env.pop(key,None)
+
+def build(directory):
+    for i in range(3):
+        command = [run,"pdflatex","-no-shell-escape","-interaction=nonstopmode",
+                   "-halt-on-error","-jobname="+outname,"main.tex"]
+        result = subprocess.run(command,cwd=directory,env=env,stdout=subprocess.PIPE,
+                                stderr=subprocess.STDOUT)
+        if result.returncode:
+            print(result.stdout.decode(errors="replace")[-4000:])
+            result.check_returncode()
+    log = (directory/(outname+".log")).read_text(errors="replace")
+    problems = [line for line in log.splitlines() if re.search(
+        r"undefined|Rerun to get|Warning: Citation|Overfull|multiply defined|pdfTeX warning",line)]
+    if problems:
+        raise SystemExit("\n".join(problems))
+    print("three TeX passes succeeded",next(s for s in log.splitlines() if "Output written" in s))
+    return (directory/(outname+".pdf")).read_bytes()
+
+def digest(path):
+    print(path.relative_to(root), hashlib.sha256(path.read_bytes()).hexdigest())
+
+with tempfile.TemporaryDirectory(dir=scratch) as tmp:
+    work = pathlib.Path(tmp)
+    archive = work/(outname+"-tex.zip")
+    local = work/"local"
+    local.mkdir()
+    sections = re.findall(r"^\\input\{([a-z0-9-]+)\}",(paper/"main.tex").read_text(),re.M)
+    if "references" not in sections or len(set(sections)) != len(sections):
+        raise SystemExit("Check section list")
+    texfiles = ["main.tex"] + [s+".tex" for s in sections]
+    files = {f:(paper/f).read_bytes() for f in texfiles}
+    for name,data in files.items():
+        (local/name).write_bytes(data)
+    reference_pdf = build(local)
+    files.update({"LICENSE":(root/"LICENSE").read_bytes(),"README.txt":(
+        "Jianuo Xu, 2026. Original text under CC BY 4.0. See LICENSE.\n"
+        "In the extracted directory run this command three times with TeX Live\n\n"
+        "pdflatex -no-shell-escape -halt-on-error -jobname="+outname+" main.tex\n\n"
+        "All references are included. No external bibliography tool is required.\n").encode()})
+    with zipfile.ZipFile(archive,"w") as z:
+        for name,data in sorted(files.items()):
+            info = zipfile.ZipInfo(name,date_time=(2026,12,26,0,0,0))
+            info.external_attr = 0o100644 << 16
+            z.writestr(info,data,compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)
+    with zipfile.ZipFile(archive) as z:
+        if z.testzip() or set(z.namelist()) != set(files):
+            raise SystemExit("Archive integrity error")
+        z.extractall(work/"extracted")
+    actual = build(work/"extracted")
+    if reference_pdf != actual:
+        raise SystemExit("PDFs differ")
+    pdf = dest/"pdf"/(outname+".pdf")
+    pdf.write_bytes(actual)
+    shutil.copyfile(archive,dest/archive.name)
+    print("isolated round trip produced identical PDFs")
+    digest(pdf)
+    digest(dest/archive.name)

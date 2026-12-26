@@ -1,0 +1,567 @@
+% Copyright 2026 Jianuo Xu. Licensed under CC BY 4.0.
+\section{Successive intervals of large strain on disjoint annuli}\label{train:sec}
+
+We return to $m(r)=\log(1+r^2)$. Can the strain at the origin
+fall and rise again, with each selected rise supplied by a new range of
+radii? We construct arbitrarily long finite sequences of such rises
+in smooth Cauchy solutions. A single particle records the effect of
+all the rises on the gradient. We track the initial locations of
+the particles supplying the successive annuli.
+
+For data in $\calA$, write $H$ for the kernel in \eqref{eq:h} and put
+\[
+ Q(t)=\partial_2 u_2(t,0)=-\partial_1u_1(t,0)
+       =\int_{\R^2}H(w)\theta(t,w)\dd w,\qquad
+ \ell(t)=\log(\e+M(t)).
+\]
+We use a second measure of concentration at the origin,
+\[
+ \ell_c(t)=\log\left(\e+
+      \sup_{w\ne0}\frac{|\theta(t,w)|}{|w|}\right).
+\]
+The two symmetries imply $\nabla\theta(t,0)=0$. The particle
+carrying the large gradient starts off the axes.
+
+\subsection{The strain, the supplying annuli and the gradient}
+
+Fix $0\le\sigma_0\le\sigma<1$. These exponents describe the scalar
+amplitude. Set
+\[
+ \eta=\frac{\sigma-\sigma_0}{2-\sigma},\qquad
+ \beta=(1+\eta)(1-\sigma)=1-\sigma_0-\eta>0 .
+\]
+For a large integer $n$ and fixed constants $S_1,D>1$, put
+\begin{equation}\label{train:scales}
+ S_j=4^{j-1}S_1,\quad R_j=nS_j^{1+\eta},\quad
+ \Delta_j=D R_j^{\sigma-1},\quad t_j=2\sum_{i<j}\Delta_i .
+\end{equation}
+Stage $j$ consists of the active interval $[t_j,t_j+\Delta_j]$
+and the pause $[t_j+\Delta_j,t_{j+1}]$. Call the middle third of
+the active interval its plateau. The annuli and their contributions
+to the strain are
+\[
+ E_j=\{w\ne0\mid nS_j<\log(1/|w|)<2nS_j\},\qquad
+ Q_j(t)=\int_{E_j} H(w)\theta(t,w)\dd w .
+\]
+
+\begin{theorem}[Finite sequences of strain pulses]\label{train:thm}
+One can fix $S_1,D$ and $b,\kappa>0$ such that for all sufficiently
+large $n$ there are $k=k(n)\asymp\log\log n$ and $f_n\in\calA$
+with $T_*(f_n)>t_{k+1}$ and the following properties.
+Uniformly for $1\le j\le k$,
+\begin{align}
+ Q_j(t)&=\kappa R_j^{2-\sigma}+o(n^{2-\sigma}),
+       &Q(t)-Q_j(t)&=(b+o(1))n^{2-\sigma}
+       &&\text{on the plateau},\label{train:plateau}\\
+ Q(t)&=(b+o(1))n^{2-\sigma},
+       &Q_j(t)&=o(n^{2-\sigma})
+       &&\text{on the pause}.\label{train:pause}
+\end{align}
+Also $Q_j(t)=o(n^{2-\sigma})$ for $0\le t\le t_j$.
+On each fixed closed angular interval inside the first quadrant,
+and for $\log(1/|w|)/(n S_j)$ in a fixed nondegenerate closed
+subinterval of $(1,2)$ chosen in the construction,
+\begin{equation}\label{train:amplitude}
+ \theta(t,w)=n^{-\sigma}S_j^{-\sigma_0}
+ \begin{cases}
+  1+o(1)&\text{on the plateau},\\
+  o(1)&0\le t\le t_j\ \text{or on the pause}.
+ \end{cases}
+\end{equation}
+Throughout stage $j$ we have $\ell_c(t)\asymp n S_j$.
+One material path $c_n$ satisfies, on $[0,t_{k+1}]$,
+\begin{equation}\label{train:read}
+ \ell(t)=\log|\partial_1\theta(t,c_n(t))|+O(1)
+        =8n S_k+\int_0^t Q(v)\dd v+O(1).
+\end{equation}
+
+If $\eta>0$, fix $1/(1+\eta)<\alpha<1$. Uniformly for
+$\lceil\alpha k\rceil\le j\le k$,
+\begin{equation}\label{train:late}
+ \ell(t_j)\asymp R_j,\qquad
+ \frac{\ell(t_j+\Delta_j)}{\ell(t_j)}=4^{1+\eta}+o(1),\qquad
+ \frac{\ell(t_{j+1})}{\ell(t_j+\Delta_j)}=1+o(1).
+\end{equation}
+In this range $\ell(t_j)/\ell(0)\to\infty$ uniformly, and
+$\ell(t_{k+1})/\ell(0)\asymp(\log n)^\nu$ for some $\nu>0$.
+\end{theorem}
+
+Since $Q\ge0$ by \eqref{eq:mixed} and the single-log sign,
+\eqref{train:read} gives $\ell\asymp R_j$ throughout the stages in
+\eqref{train:late}. Thus $Q\asymp\ell^{2-\sigma}$ on those plateaus,
+while $Q/\ell^{2-\sigma}\to0$ on the pauses. For $\eta=0$ we have $R_j=nS_j$. Along every sequence
+$j=j(n)\le k(n)$ tending to infinity,
+$Q\asymp\ell_c^{2-\sigma}$ on the plateaus and
+$Q/\ell_c^{2-\sigma}\to0$ on the pauses. We make no claim about
+the ratios in \eqref{train:late} for $\ell_c$. In particular $\sigma=\sigma_0=0$ gives order-one
+scalar amplitude in \eqref{train:amplitude}. In both cases the
+physical observation time is $O(n^{\sigma-1})$. The data depend on
+$n$ and hence on the number of stages.
+
+\subsection{Prescribing crossings of the diagonal}
+
+In the first quadrant write the spatial coordinates as $(x,y)$.
+Introduce
+\[
+ \begin{gathered}
+ A=n^{-\sigma},\qquad \tau=An t,\qquad
+ X=\frac{\log(1/x)}n,\qquad Y=\frac{\log(1/y)}n,\\
+ s=\frac{X+Y}{2},\qquad z=\frac{X-Y}{2},\qquad q=s-|z|=\min(X,Y).
+ \end{gathered}
+\]
+We first construct a comparison profile on the full $(s,z)$ plane
+by solving
+\begin{equation}\label{train:transport}
+ F_\tau+\Pi(\tau,s-|z|)F_z=0,\qquad
+ \Pi(\tau,q)=\frac4\pi\int_0^{\max(q,0)} v F(\tau,v,0)\dd v .
+\end{equation}
+Put $d_j=An\Delta_j=D S_j^{-\beta}$, $a_j=An t_j$ and
+$T=2\sum_{j\ge1}d_j$. We choose $D$ first, then $S_1$ so large
+that $T<1$. We use $\Pi_\infty(\tau)=\Pi(\tau,+\infty)$.
+
+Choose smooth functions with values in $[0,1]$ as follows.
+Let $h_0,\omega$ have compact support in $(1,2)$, with $\omega=1$ on
+a nondegenerate closed interval, and set
+\[
+ b=\frac4\pi\int_0^\infty v h_0(v)\dd v\in(0,1/8),\qquad
+ \kappa=\frac4\pi\int_0^\infty v \omega(v)\dd v .
+\]
+Let $g$ be unimodal, supported compactly in $(0,3/4)$ and equal
+to one on $[1/3,2/3]$. Choose $D$ with $D\kappa\int g>10$.
+Let $g_1$ be a nonzero bump supported compactly in $(4/5,19/20)$.
+Let $U$ increase from zero to one on $[7/2,4]$ and $W$ decrease
+from one to zero on $[1/4,1/2]$, both constant on the complementary
+rays. Write $g_j^*(\tau)=g((\tau-a_j)/d_j)$ and use the same
+rescaling for $g_{1,j}^*$. Prescribe the trace $F(\tau,s,0)=h(\tau,s)$ by
+\begin{equation}\label{train:trace}
+ \begin{split}
+ h(\tau,s)&=h_0(s)+\sum_{j=1}^k S_j^{-\sigma_0}\omega(s/S_j)g_j^*(\tau)\\
+   &\quad+\lambda U(s)\sum_{j=1}^k S_j^{-\sigma_0-\eta}W(s/S_j)g_{1,j}^*(\tau).
+ \end{split}
+\end{equation}
+For $\eta=0$ take $\lambda=0$. For $\eta>0$ the last term
+will prevent repeated encounters with the steep parts of the main
+pulses. Indeed for $q\ge S_j$ its time integral in $\Pi$ on stage $j$
+is between $c\lambda S_j$ and $C\lambda S_j$, using
+$[S_j/8,S_j/4]$ for the lower bound and
+$2-\sigma_0-\eta-\beta=1$. Choose $\lambda$ so the lower bound
+exceeds $10S_j$, then increase $S_1$ so $0\le h\le1$.
+The extra term vanishes on every plateau and pause.
+
+\begin{lemma}\label{train:marks}
+There is a Lipschitz solution of \eqref{train:transport} with trace
+\eqref{train:trace} on $[0,T]$, smooth at time zero as a function
+of $(s,z)$. It takes values in $[0,1]$ and its support satisfies
+\[
+       s\le2S_k,\qquad \min(X,Y)\ge1/2,\qquad
+       \max(X,Y)\le4S_k .
+\]
+Its space-time Lipschitz constant is at most $C S_k^C$.
+\end{lemma}
+
+\begin{proof}
+Calculate $\Pi$ from $h$ and let $\Psi_{\tau,v}$ be the smooth
+scalar flow of $q'=\Pi(\tau,q)$ from time $v$ to time $\tau$.
+In the transport flow $s'=0$, $z'=\Pi(\tau,s-|z|)$, where
+primes denote $\tau$ derivatives. A trajectory arriving at $z=0$
+at time $v$ has $z\le0$ earlier,
+so $q=s+z$ there. Its initial ordinate and time derivative are
+\[
+ z_0(v,s)=\Psi_{0,v}(s)-s,\qquad
+ \partial_v z_0=-\partial_s\Psi_{0,v}(s)\Pi(v,s)<0\quad(s>3).
+\]
+Here $\Pi(v,s)\ge b$ for $s>3$. Prescribe the initial value at
+$(s,z_0(v,s))$ to be $h(v,s)$ for $s>3$, $0\le v\le T$,
+and zero at the other ordinates there. This is smooth by inversion.
+For each finite $k$ the marks vanish near both time endpoints
+and near $s=3$. Also $\Psi_{0,v}(s)>1$ since $q=1$ is stationary.
+For $s\le3$ take $F(0,s,z)=h_0(s)\chi(z)$ with $0\le\chi\le1$
+smooth, supported in $(-1/2,1/2)$ and one on $[-1/4,1/4]$.
+The base profile has diagonal preimages within $bT<1/4$ of zero.
+Transport these data by the stated flow.
+Uniqueness of this Lipschitz flow gives precisely the prescribed
+trace. The support bounds follow since $s$ is fixed and the
+velocity vanishes at $q\le1$.
+
+We show that along every such path and every scalar path of $\Psi$,
+\begin{equation}\label{train:action}
+       \int_0^T\Pi_q(\tau,q(\tau))\dd\tau\le C(1+\log S_k).
+\end{equation}
+For $\eta=0$ even the integral of the spatial supremum costs at
+most $C+C\sum_{j\le k}S_j^{1-\sigma_0}d_j\le C(1+k)$.
+For $\eta>0$ each path has at most one increasing and one decreasing
+branch, with $q'=\pm\Pi$. On the extra parts of \eqref{train:trace}
+and $q\ge8$ we have $\Pi_q\le C\Pi/q$, by integrating from $4$ to
+$q$ and using monotonicity of $W$. As $\Pi_q=0$ above $2S_k$, this
+costs $O(1+\log S_k)$ over both branches. For $q\le8$ the derivative
+is bounded uniformly.
+
+On an increasing branch at most one main pulse $j$ is encountered
+with $S_j\le q\le2S_j$ during its time support. If the branch
+continues to the next pulse, the intervening extra part increases
+$q$ by more than $10S_j>2S_{j+1}$. This argument repeats at all
+subsequent stages. A decreasing branch has at most one encounter
+by the ordering of the supports. During an encounter
+$\Pi=b+H_j(q)g_j^*$ with $0\le H_j\le B_j=C S_j^{2-\sigma_0}$.
+On its time interval
+\[
+ \frac{\mathrm d}{\mathrm d\tau}\log\Pi(\tau,q(\tau))
+     =\partial_\tau\log\Pi\ \pm\Pi_q,\qquad
+ |\partial_\tau\log\Pi|\le
+       \frac{B_j |(g_j^*)'|}{b+B_j g_j^*}.
+\]
+Unimodality bounds the integral on the right by
+$2\log(1+B_j/b)$, and the endpoint difference of the logarithms
+costs at most $\log(1+B_j/b)$. This proves \eqref{train:action}.
+
+Consequently $\partial_s\Psi_{0,v}$ is between $C^{-1}S_k^{-C}$
+and one. The inverse marking map has polynomially bounded first
+derivatives, as does $h$. The flow on $(s,z)$ and its inverse have
+Lipschitz constants at most $C S_k^C$ by the variational equation,
+whose coefficient has norm at most $2\Pi_q$. To justify this at the
+kink, first use the ordinary finite-$k$ bi-Lipschitz bound. For each
+time the preimage of $z=0$ is null. Differentiating the integral
+equation in the initial point almost everywhere and using Fubini
+gives the variational equation for almost every label. The resulting
+essential derivative bound gives the stated Lipschitz bound on the
+plane. Finally $\Pi_\infty\le C S_k^2$ also controls the time
+derivative of $F$ through \eqref{train:transport}.
+\end{proof}
+
+\subsection{Comparison on a smooth time interval}
+
+Put $S=S_k$ and $\bar\theta=A F(\tau,s,z)$ in the first quadrant,
+extending oddly in each coordinate. Write $\bar u=K*\bar\theta$.
+In the following estimates $P$ denotes a bound of the form $C S^C$
+and $E$ one of the form $\exp(C S^C)$, with constants allowed to
+increase a finite number of times. They are independent of $n,k$.
+We choose $k$ maximal with
+\begin{equation}\label{train:choice}
+                         S_k^{C_*}\le\log n
+\end{equation}
+for a sufficiently large fixed exponent $C_*$. Thus
+$k\asymp\log\log n$ and all the finitely many bounds $E$ below
+are $n^{o(1)}$. Equivalently the estimates can first be made for
+each $k$ and all $n\ge\exp(C S_k^C)$, then \eqref{train:choice}
+imposed.
+
+Let $D_0=\operatorname{diag}(-1,1)$ and
+$q_d=\max(0,\log(1/d))/n$ for $d>0$, with $q_0=+\infty$.
+We claim, uniformly in $\tau$,
+\begin{align}
+ \int_{|w|>d} H(w)\bar\theta(t,w)\dd w
+     &=An^2\Pi(\tau,q_d)+O(AnP),\label{train:polar}\\
+ D\bar u(t,x,y)
+     &=An^2\Pi(\tau,q_d)D_0+O(AnP),
+      \qquad d=\max(|x|,|y|).\label{train:matrix}
+\end{align}
+Matrix errors use the Euclidean operator norm. To prove
+\eqref{train:polar}, use polar radius $\e^{-nv}$. In the first
+quadrant $X,Y$ differ from $v$ by $-\log(\cos\phi)/n$ and
+$-\log(\sin\phi)/n$. Against $\cos\phi\sin\phi\dd\phi$ these
+errors have integral $O(1/n)$. Both profiles vanish for $v>2S$,
+since $s\ge v$, and the scalar is supported within the unit disk
+for large $n$. Lemma~\ref{train:marks} allows replacement by the
+diagonal value at cost $O(AnP)$. By \eqref{eq:hr} the radial
+coefficient $r^4 h_*(r)$ is $(2nv+O(1))/\pi$ at $r=\e^{-nv}$.
+The four quadrants and the angular integral $1/2$ give the factor
+$4/\pi$ in \eqref{train:transport}.
+
+For \eqref{train:matrix} take first $0<d<1/10$. In the source
+variable cut off smoothly to the exterior of $2d$, using a radial
+factor equal to one outside $3d$. Hold the cutoff fixed when
+differentiating. At zero this exterior derivative is diagonal with
+the required leading term by parity and \eqref{train:polar}.
+The transition annulus costs $O(A(1+\log(1/d)))$ when it meets the
+support. Moving the derivative to $(x,y)$ costs at most
+\[
+ CA\left(1+d\int_{\max(2d,\e^{-4Sn})}^1
+                   \frac{1+\log(1/r)}{r^2}\dd r\right)\le AnP
+\]
+by \eqref{eq:globalK}. The local part is absent if $3d<\e^{-4Sn}$.
+Otherwise assume $|x|=d$. In the disk of radius $d/4$ about $(x,y)$
+the horizontal derivative of the scalar is bounded a.e. by
+$AP/(nd)$. Transfer this derivative to the scalar using a smooth
+disk cutoff with derivative $O(1/d)$. The local $L^1$ norm of $K$
+is $O(d(1+\log(1/d)))$, and the remaining annulus of comparable
+radii costs $O(A(1+\log(1/d)))$ by the first kernel derivative.
+This proves \eqref{train:matrix} for the first column.
+
+Since $\operatorname{tr}D\bar u=0$, it remains to control the curl.
+Use
+$\partial_1\bar u_2-\partial_2\bar u_1=-\log(1-\Delta)\bar\theta$.
+For a bounded Lipschitz scalar $v$ the identity
+\[
+ \log(1-\Delta)v=\int_0^\infty(v-G_h*v)\e^{-h}\frac{\dd h}h
+\]
+follows from the Fourier symbol by integrating
+$(1-\e^{-h|\xi|^2})\e^{-h}/h$, or by smoothing first. The difference
+is bounded by $C\min(\linf v,\sqrt h\,\Lip(v))$. Here
+$\linf{\bar\theta}\le A$ and $\Lip(\bar\theta)\le AP\e^{4Sn}$,
+so the curl costs $O(AnP)$. All these derivatives are continuous
+by translation continuity of $K\in L^1$ acting on the bounded
+weak derivatives of $\bar\theta$. For $|y|=d$ start with the
+vertical column. At zero use parity directly, and at $d\ge1/10$
+use separation from the support. This proves \eqref{train:matrix}.
+
+Integrating each diagonal derivative from its coordinate axis gives
+\begin{equation}\label{train:ratio}
+ \left(-\frac{\bar u_1}{x},-\frac{\bar u_2}{y}\right)
+       = An^2\Pi(\tau,s-|z|)(1,-1)+O(AnP)
+\end{equation}
+when $1/4\le X,Y\le5S$. Indeed, multiplying one coordinate by
+$v\in(0,1]$ changes $q_d$ by at most $|\log v|/n$, and
+$\linf{\Pi_q}\le CS$. For a bounded odd-odd error $e_0$ on the
+plane the analogous absolute sum of velocity ratios in this region
+is at most $P n^2\linf{e_0}$. For a separation $h<1/2$, the near
+integral of $K$ costs $Ch(1+\log(1/h))$ and the exterior difference
+costs $Ch(1+\log^2(1/h))$ by \eqref{eq:globalK}. Apply this modulus
+to the point and its projection onto the corresponding axis.
+
+\subsection{Initial data and continuation through all the stages}
+
+Define
+\[
+ B(\tau)=\int_0^\tau\Pi_\infty(v)\dd v,\qquad
+ r_n=\exp\big(-n(20S+4+B(T))\big),\qquad
+ \delta_n=r_n\e^{-8Sn}.
+\]
+Choose a nonnegative smooth $\psi$ supported compactly in
+$(1/2,3/2)^2$ with $\nabla\psi(1,1)=(1,0)$. In the first quadrant
+set
+\begin{equation}\label{train:marker}
+ p_n(x,y)=r_n\psi\left(1+\frac{x-r_n}{\delta_n},
+                        1+\frac{y-r_n}{\delta_n}\right)
+\end{equation}
+and extend by odd reflections. This small component will record the
+gradient. To prescribe a fixed background, take any $\Theta\in\calA$.
+Multiply $\Theta$ by a fixed smooth radial cutoff between zero
+and one evaluated at $w/h_n$, with $h_n=n^{-(1-\sigma)/2}$.
+Choose it so the result $\Theta_n$ vanishes within radius $h_n$
+and agrees with $\Theta$ outside radius $2h_n$.
+Since $\Theta$ is odd in both coordinates,
+$\Theta=O(|w|^2)$ and $D\Theta=O(|w|)$ near zero, whence
+$\Theta_n\to\Theta$ in $C^1$. Put
+\[
+                  f_n=\bar\theta(0)+p_n+\Theta_n .
+\]
+The three supports are disjoint. Thus $f_n\in\calA$ for large $n$,
+and $\ell(0)=8Sn+O(1)$.
+
+\begin{lemma}\label{train:life}
+The solution is smooth through $T/(An)$. Write $\theta_i$ for
+the transport of $\bar\theta(0)+p_n$ by the true velocity. Throughout
+this interval
+\begin{align}
+ \linf{\theta_i-\bar\theta}&\le AE/n,\label{train:sup}\\
+ \sup_{x,y}|Du(t,x,y)-An^2\Pi(\tau,q_d)D_0|_{\rm op}
+       &\le AnE,\qquad d=\max(|x|,|y|).\label{train:true}
+\end{align}
+On every path starting in the support of $\bar\theta(0)$ the
+coordinates $(X,Y)$, taken after reflection into the first
+quadrant, stay within $E/n$ of their values
+under \eqref{train:transport} from the same initial label.
+\end{lemma}
+
+\begin{proof}
+Work on the common smooth interval given by
+Proposition~\ref{prop:local}. The speed is bounded uniformly since
+$K\in L^1$ and the amplitude is at most one. The elapsed physical
+time is $O(n^{\sigma-1})=o(h_n)$. Thus the outer transport
+$\theta_o=\theta-\theta_i$ stays at distance at least $h_n/2$
+from zero and the inner support lies within radius $h_n/4$.
+On the outer support the derivative of the inner velocity is at most
+$C h_n^{-2}(1+\log(1/h_n))\norm{\theta_i(0)}_1=o(1)$ by separation
+and the exponentially small initial area. The outer gradient
+$G_o=\linf{\nabla\theta_o}$ therefore satisfies
+$G_o'\le G_o(C G_o+1)$ a.e., using $K\in L^1$. It stays bounded
+on this slab from its uniform initial bound. The outer velocity
+derivative and both its axis ratios are consequently $O(1)$.
+
+Let $\mathcal R(\tau)=A^{-1}\linf{\theta_i-\bar\theta}$.
+On $1/4\le X,Y\le5S$ the preceding velocity estimates give
+\begin{equation}\label{train:defect}
+ |s'|+|z'-\Pi(\tau,s-|z|)|\le P(n^{-1}+\mathcal R(\tau))
+\end{equation}
+along the true flow, with derivatives in $\tau$. The outer term
+costs $O(1/(An^2))\le O(1/n)$. The right side of
+\eqref{train:defect}, multiplied by a further factor $P$, bounds
+the defect of $A^{-1}\bar\theta$ along the flow. Outside the
+profile support its derivatives vanish almost everywhere. The
+integrated bound follows by the Lipschitz chain rule on almost
+every path, using Fubini and area preservation, then continuity.
+Since $\mathcal R(0)\le1/n$, Gronwall proves \eqref{train:sup} without
+a derivative assumption on the actual scalar. A second Gronwall
+estimate in \eqref{train:defect} gives the label comparison up
+to first exit from this region. The ideal support bounds of
+Lemma~\ref{train:marks} and $E/n=o(1)$ exclude such an exit.
+
+For a bounded Lipschitz error $v$ and $0<\rho<1/2$, splitting
+the derivative convolution with a smooth cutoff at $\rho$ gives
+\begin{equation}\label{train:cut}
+ \linf{D(K*v)}\le C\rho(1+\log(1/\rho))\Lip(v)
+       +C(1+\log^2(1/\rho))\linf v .
+\end{equation}
+The first term places the derivative on $v$ near zero. Integrating
+the exterior derivative and differentiating the cutoff costs the
+second term by \eqref{eq:globalK}. Take $B_0=10S+10+2B(T)\le P$.
+While $\ell(t)\le B_0 n$, use $v=\theta_i-\bar\theta$ and
+$\rho=\exp(-(B_0+4S+2)n)$. The first term is exponentially small
+and \eqref{train:sup} bounds the second by $AnE$. This proves
+\eqref{train:true} using \eqref{train:matrix} and the outer bound.
+Integrating the Euclidean gradient inequality along characteristics,
+then converting to $\gradsize$ with a fixed factor, gives
+\[
+            \ell(t)\le 8Sn+nB(\tau)+O(E)<B_0 n .
+\]
+Here $\Pi(\tau,q_d)\le\Pi_\infty(\tau)$ is essential for the
+coefficient of $nB$. This strict bound closes the bootstrap.
+The continuation criterion of Proposition~\ref{prop:local}
+gives the entire interval, including its right endpoint.
+\end{proof}
+
+\subsection{Reading the strain on the solution}
+
+\begin{proof}[Proof of Theorem~\ref{train:thm}]
+Lemma~\ref{train:life} applies beyond $t_{k+1}$ since
+$An t_{k+1}=2\sum_{j=1}^k d_j<T$. At the origin
+\eqref{train:true} gives
+\begin{equation}\label{train:origin}
+ Q(t)=An^2\Pi_\infty(\tau)+O(AnE),\qquad
+ \int_0^t Q(v)\dd v=nB(\tau)+O(E).
+\end{equation}
+The trace \eqref{train:trace} equals $h_0$ on every pause.
+During plateau $j$ it contributes exactly
+$\kappa S_j^{2-\sigma_0}$ above $b$ to $\Pi_\infty$.
+Since $An^2 S_j^{2-\sigma_0}=R_j^{2-\sigma}$, this gives the
+assertions about $Q$. Subtract \eqref{train:polar} at the two
+bounding radii of $E_j$. In that annulus the outer scalar vanishes,
+and the cost of replacing $\bar\theta$ by $\theta$ is bounded by
+$C(AE/n)(n S_j)^2$ by \eqref{train:sup} and \eqref{eq:hr}.
+This is $o(n^{2-\sigma})$ uniformly. Before stage $j$ all the
+earlier trace terms vanish on $S_j<v<2S_j$. This proves the claims
+about $Q_j$. On later stages only the extra term can contribute
+to its diagonal integral, at cost at most
+$C\lambda S_j^{-\eta}R_j^{2-\sigma}$ in addition to the same error.
+In the specified cones the two log coordinates differ
+from $\log(1/|w|)/n$ by $O(1/n)$. Evaluating the trace where $\omega$
+in \eqref{train:trace} equals one, with the scalar error and the
+Lipschitz error bounded by $AE/n$, proves \eqref{train:amplitude}.
+
+We next compare the marker with the exact origin strain, keeping
+an additive bounded error in \eqref{train:read}. Every particle of
+the marker stays in the disk of radius $\e^{-10Sn}$, by the bound
+$C r_n\exp(nB(\tau)+O(E))$ obtained from \eqref{train:true} and
+$u(t,0)=0$. By the label comparison the transported profile has
+distance at least $\e^{-5Sn}$ from zero. The same is true of the
+outer part. Their velocity derivatives vary on the marker disk by
+at most
+\[
+       C\e^{-10Sn}\int_{|w|>\e^{-5Sn}/2}|D^2K(w)|\dd w
+                 \le C(1+Sn)\e^{-5Sn}.
+\]
+The transported marker itself has supremum $O(r_n)$ and Lipschitz
+constant at most $C\e^{B_0 n}$ by the gradient estimate along its
+particles. Applying \eqref{train:cut} with the same $\rho$ as before
+bounds its velocity derivative by $O(\e^{-n})$. Thus by parity
+\[
+          Du(t,x,y)=Q(t)D_0+O(\e^{-n})
+                    \qquad (|(x,y)|\le\e^{-10Sn}).
+\]
+In particular $Q(t)\ge bAn^2/2$ for large $n$ by \eqref{train:origin}.
+Along $c_n$ from $(r_n,r_n)$ the gradient $v$ starts from
+$(\e^{8Sn},0)$ and satisfies $\dot v=-Du^\top v$.
+The slope $\xi=v_2/v_1$ satisfies
+$\dot\xi=-2Q\xi+O(\e^{-n})(1+|\xi|)^2$. At both boundaries
+$\xi=\pm1/2$ the vector field points inward. Integration of
+$\dot v_1/v_1=Q+O(\e^{-n})$ keeps $v_1>0$ and gives the lower
+bound in \eqref{train:read}. The operator norm on the disk gives
+the matching upper bound for all marker gradients. For the profile
+the initial gradient is at most $AP\e^{4Sn}$, so its transported
+logarithm is at most $4Sn+nB(\tau)+O(E)$, strictly below the
+marker bound by \eqref{train:origin}. The outer gradient is bounded.
+This proves \eqref{train:read}.
+
+To evaluate $\ell_c$, follow the labels of the comparison profile
+and first use ideal log coordinates. A mark from stage $l$ has
+$s\le2S_l$, and before its crossing $X=q$ increases. If a complete
+pulse $i$ precedes the crossing and the value of $X$ at its end
+is at most $2S_{i+1}$, then $X\le2S_i$ at its start. Otherwise
+the main pulse alone would add at least
+$D\kappa(\int g)S_i^{1+\eta}>2S_{i+1}$. Iterating backwards from
+$l-1$ gives $X(0)\le2S_1$ for every mark. During stage $j$ the
+marks from $l\ge j+1$ have $X\le2S_{j+1}$, and the others have
+$q\le s\le2S_j$. The base labels have $s\le2$. These bounds
+transfer to the true paths with errors at most $E/n$.
+On the marker disk $\partial_2u_2>0$. The vertical velocity vanishes
+on the horizontal axis, so marker heights in absolute value stay at
+least $r_n/2$. The centered quotient of this part remains bounded,
+as does that of the outer part by its gradient bound.
+Since $\e^{-nq}\le |(x,y)|\le\sqrt2\,\e^{-nq}$, these facts give
+$\ell_c(t)\le C n S_j$ throughout stage $j$.
+
+For a lower bound take a label crossing the diagonal on plateau $j$
+at $s/S_j$ where $\omega=1$. Its ideal $q$ there is at least $S_j$.
+Whenever $q<S_j$ on this stage, in either time direction,
+\[
+        |q'|\le b+C\lambda S_j^{-\sigma_0-\eta}q^2 .
+\]
+Traversing $[cS_j,2cS_j]$ would require a change of $cS_j$,
+whereas integration on this range gives at most
+$bT+C\lambda D c^2 S_j<cS_j$, taking $c>0$ small and $S_1$ large.
+Thus $q\ge c S_j$ on the entire stage. The true label has amplitude
+$A S_j^{-\sigma_0}$, and the cost of its logarithm is
+$O(\log n+\log S)=o(n)$. The label comparison gives the desired
+lower bound, including on the final pause.
+
+Finally let $C_1=D\kappa\int g$. The integrated main contribution
+of pulse $i$ to $nB$ is $C_1 R_i$, while the extra term contributes
+at most $C nS_i$. Summing the geometric progressions and using
+\eqref{train:read} and \eqref{train:origin} gives
+\begin{align*}
+ \ell(t_j)&=8Sn+C_1\frac{R_j-R_1}{4^{1+\eta}-1}+O(n S_j+E),\\
+ \ell(t_j+\Delta_j)-\ell(t_j)&=C_1 R_j+O(n S_j+E).
+\end{align*}
+The change during the pause is $O(n+E)$. For $\eta>0$ and
+$j\ge\alpha k$ we have $nS+nS_j+E=o(R_j)$ uniformly. This proves
+\eqref{train:late}. The final ratio is comparable to
+$S_k^\eta\asymp(\log n)^{\eta/C_*}$ by \eqref{train:choice}.
+\end{proof}
+
+\subsection{Initial cost of the supply}
+
+For $\rho\ge0$ put
+\[
+ [f]_\rho=\sup_{0<|x-y|\le1/2}
+          \log^\rho(\e/|x-y|)\,|f(x)-f(y)|.
+\]
+For $\sigma>0$ the data constructed from any fixed $\Theta\in\calA$
+satisfy
+\[
+ \linf{f_n-\Theta}+[f_n-\Theta]_\rho\longrightarrow0
+             \quad(0\le\rho<\sigma),\qquad
+ [f_n-\Theta]_\sigma\ge c S_k^{\sigma-\sigma_0}.
+\]
+Indeed the outer difference tends to zero in $C^1$. For the inner
+part use the amplitude $A$ and slope at most $\e^{9Sn}$, splitting
+at separation $A\e^{-9Sn}$. This gives
+$C_\rho A(1+Sn+|\log A|)^\rho=o(1)$ for $\rho<\sigma$.
+For the reverse bound take the initial label marked on the final
+plateau where $\omega=1$. At that label $s\ge S_k$, so the distance to
+one axis is at most $\e^{-nS_k}$. Its scalar is $A S_k^{-\sigma_0}$,
+while the background there is $O_\Theta(\e^{-nS_k})$. Compare
+with the projection onto that axis.
+
+The ideal flow conserves $s$. Hence on all true profile paths the
+label estimate also gives
+\[
+  \left|\log\frac{x(t)y(t)}{x(0)y(0)}\right|\le C E=o(n)
+\]
+in the first quadrant. All pulse labels begin in the common
+horizontal range $1/2\le X(0)\le2S_1$, with $Y(0)=2s-X(0)$.
+Thus the initial vertical coordinate already supplies the large
+product depth. For one fixed smooth odd-odd datum the inequality
+$|f(x,y)|\le xy\linf{\partial_{12}f}$ would force a gain of at least
+$2R-O_f(\log R)$ in $\log(1/(xy))$ to deliver a scalar of size
+$R^{-\sigma}$ to radius $\e^{-R}$. This transfer remains open for a
+single smooth datum.

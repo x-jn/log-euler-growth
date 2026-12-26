@@ -1,0 +1,483 @@
+version: v0.4
+project:
+  name: Sharp time scales for gradient growth in logarithmically enhanced planar Euler equations
+  description: >-
+    We study smooth inviscid transport on the plane with the Euler velocity symbol
+    multiplied by a positive power p of log(1+r²) or log(1+log(1+r²)).
+    For compact odd-odd data with quadrant sign and unit amplitude in a fixed
+    square, passage from initial slope M to M^a for fixed a > 1 takes at least
+    order (log M)^(-p) or (log log M)^(-p), respectively. Both orders are
+    attained along families with unbounded M. For p = 1 in the first family
+    and variable compact support, every sufficiently large slope M admits a
+    two-sided exponential growth curve on any prescribed finite interval, at
+    a rate comparable to (log M)². Also for this law, one smooth solution
+    per prescribed finite number of scales fills initially empty squares,
+    sharpens transitions and yields a quadratic lower bound for their contribution
+    to strain. We prove estimates for signed supply by transported material
+    and conditional continuation criteria. The formalization includes heat
+    representations, a limitation of single strips, local well-posedness,
+    conservation, stability, lifespan estimates and global smooth solutions
+    for the second family at 0 ≤ p ≤ 1. Finite-time breakdown from one smooth
+    datum for the single logarithm remains open here.
+  authors: [Jianuo Xu]
+  responsible_maintainers: [Jianuo Xu]
+  license: CC-BY-4.0
+classification:
+  arxiv: [math.AP]
+  msc2020: [35Q35]
+sources:
+  - title: Sharp time scales for gradient growth in logarithmically enhanced planar Euler equations
+    authors: [Jianuo Xu]
+    id: "Hexagon 2612.08266, manuscript included as paper/main.tex"
+    type: paper
+    relationship: formalizes
+    location: "Sections 1–9 and 12, with the exact correspondence in Section 13"
+    note: The manuscript and proofs were developed together. The comparison covers the 35 statements itemized in Section 13.
+    license: CC-BY-4.0
+    author_endorsement: participated
+  - title: Inviscid models generalizing the two-dimensional Euler and the surface quasi-geostrophic equations
+    authors: [Dongho Chae, Peter Constantin, Jiahong Wu]
+    id: "https://doi.org/10.1007/s00205-011-0411-5"
+    type: paper
+    relationship: background
+    location: "Equation (1.9) and Theorem 1.3 of arXiv:1010.1506v1"
+    note: Prior global regularity for double logarithmic powers at most one. The Lean proof treats the smooth class directly.
+  - title: Small scale creation for solutions of the incompressible two-dimensional Euler equation
+    authors: [Alexander Kiselev, Vladimír Šverák]
+    id: "https://doi.org/10.4007/annals.2014.180.3.9"
+    type: paper
+    relationship: background
+    note: Hyperbolic growth on a disk provided motivation for the problem on the whole plane.
+  - title: Formation of singularities for the surface quasi-geostrophic equation
+    authors: [Luis Silvestre]
+    id: "https://hexagonmath.org/2612.02082v1"
+    type: paper
+    relationship: background
+  - title: Finite time singularities for the generalized surface quasi-geostrophic equations between Euler and SQG
+    authors: [Jianuo Xu]
+    id: "https://hexagonmath.org/2612.07945v1"
+    type: paper
+    relationship: background
+    note: The strip scaling motivates a limit estimate. No selection or blowup theorem is assumed.
+related_formalizations:
+  - id: "https://github.com/luissilvestre/sqg-lean/tree/755e0e178984c1e3c1dbb6cde032683c4e329c8e"
+    relationship: independent
+    note: Reference on the periodic SQG equation.
+  - id: "https://github.com/x-jn/gsqg-blowup/tree/5315524442723829cee65b04dccfa85617ac1f0a"
+    relationship: independent
+    note: Reference on periodic power multipliers.
+status:
+  scope: All 35 comparison targets are proved. There are 35 specification placeholders in Challenge.lean only. The counts below refer to the solution and its imports.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: LogEuler.Plane.Verified.amplification
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.hitting_time
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.power_records
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.power_passage
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.uniform_comparison
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.stable_slab
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.marker_persistence
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.slab_alternative
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.regular_growth
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.mixed_strain
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.local_theory
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.double_regular
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.log_lifespan
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.double_lifespan
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.distortion
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.heat_order
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.compression_bound
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.moving_box
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.conservation
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.reciprocal_test
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.strip_limit
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.single_equilibria
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.approximate_equilibrium
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.single_sustained
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.single_curve
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.single_depletion
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.single_expense
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.single_relative
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.single_travel
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.single_crossing
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.single_renewal
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.single_ancestry
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.single_retention
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.single_delivery
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: LogEuler.Plane.Verified.single_filling
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: [GPT-6]
+      tool_setup: Parallel mathematical and Lean work, local builds, declaration comparisons, axiom inspection and kernel replays.
+      prompting_notes: The author specified the PDE, data classes, regularity questions, comparison standards and priorities.
+  notes: OpenAI Codex and its subagents developed the proofs, surveyed prior work, wrote the manuscript and Lean source, and conducted the automated checks under Jianuo Xu's direction.
+review:
+  status: agent-reviewed
+  notes: Automated review checked the statements against the paper and ran the proof tools. No independent human check of the mathematics or Lean code is claimed.
+fidelity:
+  divergences: >-
+    The formal fixed-support passage upper bound holds along unbounded initial slopes.
+    The extension to every sufficiently large slope on fixed support is analytic.
+    The variable-support curve does prescribe every large slope but the formal rate
+    is up to constant factors. Sharp asymptotics, the full finite train and deep
+    transfer theorems in Sections 10 and 11 and other refinements specified in
+    Section 13 remain analytic. The material and continuation results have
+    explicit hypotheses. This work leaves finite-time singularity for the
+    single logarithm from one smooth datum unresolved.
+alignment:
+  namespace: LogEuler.Plane.Verified
+  statements:
+    - source: "Section 13, amplification"
+      lean: LogEuler.Plane.Verified.amplification
+      module: Solution
+      status: proved
+      note: "Single logarithm, arbitrarily large slopes, one datum for every sufficiently short window with a growth record by the end of that window."
+    - source: "Section 13, hitting_time"
+      lean: LogEuler.Plane.Verified.hitting_time
+      module: Solution
+      status: proved
+      note: "Single logarithm, first passage at equality with upper and lower time bounds for arbitrarily large slopes and strict inequality before passage."
+    - source: "Section 13, power_records"
+      lean: LogEuler.Plane.Verified.power_records
+      module: Solution
+      status: proved
+      note: "Growth records for both power families at each positive exponent, with the data chosen before the observation window."
+    - source: "Section 13, power_passage"
+      lean: LogEuler.Plane.Verified.power_passage
+      module: Solution
+      status: proved
+      note: "Both time scales, a universal lower bound when M exceeds e and an upper bound at first attainment along unbounded initial slopes."
+    - source: "Section 13, uniform_comparison"
+      lean: LogEuler.Plane.Verified.uniform_comparison
+      module: Solution
+      status: proved
+      note: "Supremum comparison of two smooth solutions for either family on a common slab, with a constant depending on the reference solution."
+    - source: "Section 13, stable_slab"
+      lean: LogEuler.Plane.Verified.stable_slab
+      module: Solution
+      status: proved
+      note: "Stability on a prescribed smooth reference slab under sufficiently small uniform perturbations with bounded initial slopes, including a bound on the velocity Lipschitz error."
+    - source: "Section 13, marker_persistence"
+      lean: LogEuler.Plane.Verified.marker_persistence
+      module: Solution
+      status: proved
+      note: "Conditional on a smooth coarse slab, sufficiently fine markers persist on the full slab and give a dyadic lower bound on growth."
+    - source: "Section 13, slab_alternative"
+      lean: LogEuler.Plane.Verified.slab_alternative
+      module: Solution
+      status: proved
+      note: "Sustained growth throughout a common slab or finite breakdown of all sufficiently fine members of a specified coarse family before each positive horizon."
+    - source: "Section 13, regular_growth"
+      lean: LogEuler.Plane.Verified.regular_growth
+      module: Solution
+      status: proved
+      note: "Sustained growth on smooth slabs for double powers with 0 < p ≤ 1, where the continuation obstruction is absent."
+    - source: "Section 13, mixed_strain"
+      lean: LogEuler.Plane.Verified.mixed_strain
+      module: Solution
+      status: proved
+      note: "Absolutely convergent angular pairing of the central mixed strain for a scalar vanishing at the origin, with radial correction tending to one."
+    - source: "Section 13, local_theory"
+      lean: LogEuler.Plane.Verified.local_theory
+      module: Solution
+      status: proved
+      note: "Local existence and uniqueness in the smooth class and continuation at bounded slope for both families at positive exponents."
+    - source: "Section 13, double_regular"
+      lean: LogEuler.Plane.Verified.double_regular
+      module: Solution
+      status: proved
+      note: "Local theory and a solution on every finite slab for the double family, including Euler and the exponent one endpoint."
+    - source: "Section 13, log_lifespan"
+      lean: LogEuler.Plane.Verified.log_lifespan
+      module: Solution
+      status: proved
+      note: "Lower existence time and necessary slope bound near a finite maximal time for each positive single power."
+    - source: "Section 13, double_lifespan"
+      lean: LogEuler.Plane.Verified.double_lifespan
+      module: Solution
+      status: proved
+      note: "The corresponding lifespan and necessary slope bound for double powers above one."
+    - source: "Section 13, distortion"
+      lean: LogEuler.Plane.Verified.distortion
+      module: Solution
+      status: proved
+      note: "Velocity Lipschitz bound from amplitude and relative slope for each positive exponent in the two families."
+    - source: "Section 13, heat_order"
+      lean: LogEuler.Plane.Verified.heat_order
+      module: Solution
+      status: proved
+      note: "Least heat representation order for each positive exponent in the two families."
+    - source: "Section 13, compression_bound"
+      lean: LogEuler.Plane.Verified.compression_bound
+      module: Solution
+      status: proved
+      note: "Single logarithm, central compression controls the weighted sum of dyadic square averages under quadrant sign."
+    - source: "Section 13, moving_box"
+      lean: LogEuler.Plane.Verified.moving_box
+      module: Solution
+      status: proved
+      note: "Square deficit comparison at speed four times the square root of pi for bounded odd-odd data at the single logarithm."
+    - source: "Section 13, conservation"
+      lean: LogEuler.Plane.Verified.conservation
+      module: Solution
+      status: proved
+      note: "Conservation of absolute positive moments and absolute superlevel areas at nonnegative levels, for either family including exponent zero."
+    - source: "Section 13, reciprocal_test"
+      lean: LogEuler.Plane.Verified.reciprocal_test
+      module: Solution
+      status: proved
+      note: "Convergence of the reciprocal strain integral exactly for positive single powers and for double powers above one."
+    - source: "Section 13, strip_limit"
+      lean: LogEuler.Plane.Verified.strip_limit
+      module: Solution
+      status: proved
+      note: "At strip width exp(−√L), amplitude bounded by a constant times width and log radius at most linear in L, all polynomial multiples of the one-strip gain vanish."
+    - source: "Section 13, single_equilibria"
+      lean: LogEuler.Plane.Verified.single_equilibria
+      module: Solution
+      status: proved
+      note: "Smooth bounded equilibria in the convolution formulation with quadrant sign, quantitative slope and prescribed outer saturation."
+    - source: "Section 13, approximate_equilibrium"
+      lean: LogEuler.Plane.Verified.approximate_equilibrium
+      module: Solution
+      status: proved
+      note: "Control of the comparison error by the steady defect for a Schwartz reference on an existing smooth slab."
+    - source: "Section 13, single_sustained"
+      lean: LogEuler.Plane.Verified.single_sustained
+      module: Solution
+      status: proved
+      note: "Arbitrary finite slabs, compact support allowed to grow, initial slope in a fixed-factor interval, persistent central compression and exponential lower growth."
+    - source: "Section 13, single_curve"
+      lean: LogEuler.Plane.Verified.single_curve
+      module: Solution
+      status: proved
+      note: "Every sufficiently large exact slope M, a rate chosen before the time horizon and tolerance, two-sided slope bounds and center estimates for all times in the slab."
+    - source: "Section 13, single_depletion"
+      lean: LogEuler.Plane.Verified.single_depletion
+      module: Solution
+      status: proved
+      note: "Exponential depletion in the first quadrant under the integrated tangential control of Section 8."
+    - source: "Section 13, single_expense"
+      lean: LogEuler.Plane.Verified.single_expense
+      module: Solution
+      status: proved
+      note: "Integrated cost of relative increments on a closed interval under the relative control in Section 8."
+    - source: "Section 13, single_relative"
+      lean: LogEuler.Plane.Verified.single_relative
+      module: Solution
+      status: proved
+      note: "Continuation at a finite endpoint assuming integrable control of relative increments."
+    - source: "Section 13, single_travel"
+      lean: LogEuler.Plane.Verified.single_travel
+      module: Solution
+      status: proved
+      note: "An estimate along a single characteristic ending at a nonzero scalar value in the first quadrant, valid for every admissible control."
+    - source: "Section 13, single_crossing"
+      lean: LogEuler.Plane.Verified.single_crossing
+      module: Solution
+      status: proved
+      note: "An increase of the weighted depth functional on a sufficiently short interval forces failure of a probe inequality at an intermediate time."
+    - source: "Section 13, single_renewal"
+      lean: LogEuler.Plane.Verified.single_renewal
+      module: Solution
+      status: proved
+      note: "One radial cutoff, signed strain error and a first passage with a derivative bound and failure of the probe inequality."
+    - source: "Section 13, single_ancestry"
+      lean: LogEuler.Plane.Verified.single_ancestry
+      module: Solution
+      status: proved
+      note: "One late interval for all generations of cutoffs, with signed supply at first passages on separated scales for qualifying terminal labels."
+    - source: "Section 13, single_retention"
+      lean: LogEuler.Plane.Verified.single_retention
+      module: Solution
+      status: proved
+      note: "With strict outflow across the moving faces, the final interior area in any Borel set of scalar values is at most its initial area in the closed-sided region."
+    - source: "Section 13, single_delivery"
+      lean: LogEuler.Plane.Verified.single_delivery
+      module: Solution
+      status: proved
+      note: "Square averages and the signed contribution to central strain from the selected material, with the integral split justified."
+    - source: "Section 13, single_filling"
+      lean: LogEuler.Plane.Verified.single_filling
+      module: Solution
+      status: proved
+      note: "Simultaneous filling, a nearby transition at each height range, slope growth and a quadratic strain contribution during the second half of a smooth slab for each positive integer scale count."

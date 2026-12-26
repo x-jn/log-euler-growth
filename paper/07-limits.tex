@@ -1,0 +1,91 @@
+\section{What the smooth construction controls}\label{sec:limits}
+
+\subsection{Single strips and additive gains}
+For the power-law model of \cite{Xu}, a length distortion $R$ on
+a strip of initial width $w$ and amplitude $a$ enters a gain of order
+$a(R/w)^\alpha$. Consider the numerical expression $a\,m(R/w)$
+for the laws studied here. We make no identification of this expression
+with the strain of a general solution.
+
+\begin{proposition}\label{prop:strip}
+Let $\ell_i\to\infty$, $w_i=\exp(-\sqrt{\ell_i})$, $R_i>0$.
+If $|a_i|\le A w_i$ and $\log R_i\le C\ell_i$ eventually, then for
+each fixed real $b$ and either positive power,
+\[
+     \ell_i^b |a_i|m(R_i/w_i)\longrightarrow0.
+\]
+Call $(a_i)$ flat in the widths if $|a_i|=O_k(w_i^k)$ for every
+integer $k\ge0$. There exists such a sequence with
+$|a_i|m(R_i/w_i)\ge1$ eventually if and only if, for every $c>0$,
+eventually
+\[
+ \log R_i\ \ge\
+ \begin{cases}
+       \exp(c\sqrt{\ell_i}) & (m=\mone_p),\\
+       \exp(\exp(c\sqrt{\ell_i})) & (m=\mtwo_p).
+ \end{cases}
+\]
+\end{proposition}
+\begin{proof}
+Under the first hypothesis the single logarithm grows at most
+linearly in $\ell_i$ and the second logarithm grows at most as
+$\log(2+\ell_i)$. Both claims of decay follow from the exponential
+in $\sqrt{\ell_i}$.
+For the equivalence put $z_i=m(R_i/w_i)^{1/p}$.
+Flatness and a gain at least one imply
+$z_i^p\ge C_k^{-1}\exp(k\sqrt{\ell_i})$ for every $k$ eventually.
+Thus $z_i$ eventually exceeds $6\exp(c\sqrt{\ell_i})$ for every $c>0$.
+If the proposed stretch inequality fails for some $c$, on the failing
+subsequence one has $z_i\le6\exp(c\sqrt{\ell_i})$ for large $i$,
+by $\log(1+r^2)\le\log 2+2\max(0,\log r)$. Conversely the stretch
+inequalities imply $z_i\ge\exp(c\sqrt{\ell_i})$ eventually for each
+$c>0$, so $a_i=z_i^{-p}$ works.
+\end{proof}
+
+The first-order obstruction can apply even when many profiles overlap.
+For instance, suppose $a_i\ge0$, $\sum_i a_i<\infty$,
+$0\le g_i\le1$, $g_i(0)=1$, and $g_i$ vanishes at a point $z_i$
+with $|z_i|\le C w_i$. Differentiability of $g=\sum_i a_i g_i$ at
+zero implies $a_i\le g(0)-g(z_i)=O(w_i)$. This argument uses the
+common maximum and the signs. It does not impose flatness on a
+general smooth decomposition.
+
+There is also a conditional estimate for an additive model. Suppose
+$X\ge0$ bounds all the logarithmic stretches, and
+$\sum_i |a_i|(1+\sqrt{\ell_i})=B<\infty$ with $\ell_i\ge0$. For
+$\mone_p$ with $p\le1$ and every positive double power there is a
+constant $K$ such that $0\le m(r)\le K(1+\log(1+r^2))$.
+Consequently
+\[
+ \sum_i |a_i|m(R_i/w_i)\le 6 K (1+X)B .
+\]
+For a constant $A\ge0$, suppose $X$ is absolutely continuous and
+$X'(t)\le A(1+\sum_i|a_i|m(R_i(t)/w_i))$ almost everywhere.
+Then
+$1+X(t)\le(1+X(0))\exp(A(1+6KB)t)$. The estimate is conditional
+on that differential inequality. It leaves open the possibility of
+strain carried by a changing set of scales, or by material arriving
+from other regions.
+
+\subsection{The unresolved transfer in the smooth problem}
+
+The construction in Section~\ref{sec:growth} keeps a deficit of order
+$M_0^{-1}$, which is compatible with a completely empty square of
+side comparable to $M_0^{-1/2}$. At fixed $M_0$ the lower bound
+\eqref{eq:center} is finite and stays at its initial order regardless
+of the subsequent scalar slope. Sending $M_0$ to infinity makes the
+initial slopes diverge. Even at fixed $M_0$ the data with fine markers
+converge uniformly to the reference profile, with a persistent
+discrepancy in the first derivatives. At the corner their ratio
+of amplitude to width remains of order $M_0$, while the smooth
+reference vanishes to higher order. This explains why the estimates
+do not pass to a smooth datum with infinitely many such markers.
+
+An attempted use of \cite[Section~4]{Xu} would require a separate
+evolution analysis. That selection uses an indefinite quadratic form,
+a monotone exterior shear and spectral parameter, and a distinction
+between initial and final conditions at different frequencies.
+A kernel sign at a stagnation point supplies none of the required
+spectral crossing or endpoint conditions. In particular the
+smallness of a single-strip expression above gives no exclusion of
+a more general nonlinear mechanism.

@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+export LEAN_NUM_THREADS=1 OMP_NUM_THREADS=1 MATHLIB_NO_CACHE_ON_UPDATE=1
+unset ELAN_TOOLCHAIN
+exec "$@"

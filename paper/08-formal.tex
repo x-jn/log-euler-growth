@@ -1,0 +1,336 @@
+% Copyright 2026 Jianuo Xu. Licensed under CC BY 4.0.
+\section{Scope of the formal proofs}\label{sec:formal}
+
+Tables~\ref{tab:proofs} and~\ref{tab:material-proofs} give the 35
+theorems of \code{Solution.lean} in the namespace
+\code{LogEuler.Plane.Verified}. The development uses Lean
+\code{v4.37.1} and Mathlib revision \code{58f6e1abecd1}.
+The independent specification in \code{Challenge.lean} and its
+imports is separate from the proof dependencies. Its theorem
+placeholders serve only to specify the targets. The file
+\code{Acceptance.lean} contains applications and axiom queries.
+
+\paragraph{The equation and the time interval.}
+The plane in Lean is $\R\times\R$ with the maximum norm.
+The operator norm in \code{slope} thus gives the sum of the absolute
+values of the two partial derivatives before taking the spatial
+supremum. Squared radii in \eqref{eq:fourier} and the heat kernel
+use the sum of squares. The predicate \code{Velocity} uses real and
+imaginary parts of the Fourier transform, assigns zero to the
+velocity symbol at zero frequency and requires integrability and
+the inverse transform identity at every point. The predicate
+\code{Closed} specifies a positive time horizon, the initial value,
+joint smoothness on the closed slab, uniform spatial Schwartz
+bounds for the scalar, the velocity law and the transport equation
+with one-sided derivatives at the endpoints.
+The data predicates \code{UnitDatum} and \code{Steady.Datum}
+correspond to $\calA$ and $\calA_\infty$, respectively.
+
+\begin{table}[htbp]
+\centering\small
+\caption{The two power families, growth on fixed support and the strip
+estimate. The single logarithm is $\mone_1$.}\label{tab:proofs}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.34\linewidth}%
+                   >{\raggedright\arraybackslash}p{.63\linewidth}@{}}
+\toprule
+Lean theorem & Formal conclusion\\
+\midrule
+\code{heat_order}, \code{mixed_strain} &
+For $p>0$, least order $\lceil p\rceil-1$ in \eqref{eq:law}
+and the absolutely convergent pairing \eqref{eq:angular}--\eqref{eq:mixed}
+for $g(0)=0$, with bounded $d(q)\to1$.\\
+\addlinespace[2pt]
+\code{local_theory}, \code{double_regular} &
+Theorem~\ref{thm:continuation} in slab form. Local existence,
+uniqueness and bounded-slope continuation for $p>0$.
+Local theory and a global history for $\mtwo_p$, $0\le p\le1$.\\
+\addlinespace[2pt]
+\code{conservation} &
+For $p\ge0$, conservation of every positive absolute moment
+and the area of $\{|\theta|>b\}$ for every $b\ge0$.\\
+\addlinespace[2pt]
+\code{distortion}, \code{reciprocal_test} &
+For $p>0$, \eqref{eq:strain} as a Lipschitz bound with any
+relative slope bound $\ge1$. For $p\ge0$, $1/F_m$ is integrable on
+$(4,\infty)$ exactly for $\mone_p$ with $p>0$ or $\mtwo_p$ with $p>1$.\\
+\addlinespace[2pt]
+\code{log_lifespan}, \code{double_lifespan} &
+Both implications in \eqref{eq:life} for $\mone_p$, $p>0$,
+and $\mtwo_p$, $p>1$, respectively.\\
+\addlinespace[2pt]
+\code{uniform_comparison}, \code{stable_slab} &
+For $p>0$ in $\calA$, Lemma~\ref{lem:comparison} with a
+reference-dependent constant and Proposition~\ref{prop:stable}
+for the scalar supremum and velocity Lipschitz seminorm,
+including existence and a uniform slope bound.\\
+\addlinespace[2pt]
+\code{compression_bound}, \code{moving_box} &
+Single logarithm. With quadrant sign, center compression at least
+$g_*$ times the sum of the first $n$ square averages weighted by $j+1$.
+For odd-odd data of amplitude at most one, the square deficit
+comparison at speed $4\sqrt\pi$.\\
+\addlinespace[2pt]
+\code{amplification}, \code{hitting_time} &
+Single logarithm. Records at rate $c(\log M)^2$ and
+Theorem~\ref{thm:single}, including equality at the first crossing
+and strict inequality at every earlier time.\\
+\addlinespace[2pt]
+\code{power_records}, \code{power_passage} &
+For $p>0$, \eqref{eq:growth} in Theorem~\ref{thm:records}
+and both passage bounds in Corollary~\ref{cor:times}.\\
+\addlinespace[2pt]
+\code{marker_persistence} &
+For $p>0$, the dyadic version of Proposition~\ref{prop:persist}
+with lower bound $M_0\exp(c\,n\,m(2^n)t)$.\\
+\addlinespace[2pt]
+\code{slab_alternative}, \code{regular_growth} &
+Theorem~\ref{thm:alternative} at rate $cP_m(\log M)$ for $p>0$,
+and its first branch for $\mtwo_p$ with $0<p\le1$.\\
+\addlinespace[2pt]
+\code{strip_limit} &
+The first limit in Proposition~\ref{prop:strip} for every real
+exponent $b$, with signed $a_i$ before taking absolute values.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The time statements use compatible solutions on closed intervals.
+A solution through $S$ has bounded slope there, so continuation
+gives $S<T_*(f)$. At a finite endpoint $T$, the necessary bound in
+\code{TimeScale} assumes one history on every shorter slab and the
+absence of a solution through $T$. It holds at every $0\le t<T$.
+The Euler law common to the two families at $p=0$ is covered by the
+double family.
+
+\paragraph{Growth and passage.}
+For a record, \code{GrowthAt} provides a closed solution through
+some $0<S\le T$ and an observation at $0\le r\le S$. The datum is
+chosen before the window $T$. For Theorem~\ref{thm:single} the
+formal lower constant in \eqref{eq:hit} is $1/(800\e)$.
+The statement of \code{hitting_time} gives both bounds for the
+constructed data. Its internal lemma \code{record_time} proves
+the lower bound for every $f\in\calA$ with $M\ge\e$ whenever
+$M(T)\ge M^a$. In Corollary~\ref{cor:times} the formal lower bound is
+$c(a-1)\log M\le T P_m(\log M)P_m(1+a)$ whenever $f\in\calA$,
+$M>\e$ and $M(T)\ge M^a$. The upper bound
+$T P_m(\log M)\le C(a-1)\log M$ holds at first attainment
+along a family with unbounded $M$. The interpolation following
+that corollary, which gives the upper bound on fixed support at
+every sufficiently large real $M$, is analytic.
+
+For the single logarithm, \code{moving_box} bounds the deficit
+of $\theta(t)$ on $Q_r$ by that of $f$ on $Q_R$ whenever
+$r>0$ and $r+4\sqrt\pi\,t\le R$. This gives the comparison used
+in Lemma~\ref{lem:square} for that law. The stability statement
+for both families assumes a uniform bound on the initial
+slopes of the perturbations. The additional supremum estimate for
+the velocity difference in Proposition~\ref{prop:stable} lies
+outside that statement. For \eqref{eq:data} the formal proof takes
+$M_0=2^{4n+3}$ and $M_1=2^J$. For every sufficiently large $n$ and
+each short slab on which the coarse solution exists, the conclusion
+holds for all sufficiently large $J$, with the threshold allowed to
+depend on the slab. The breakdown branch gives a finite endpoint
+with unbounded slope below any prescribed positive time for every
+sufficiently large coarse index. The disjunction leaves open
+whether breakdown occurs outside the global range.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Equilibria, characteristics and filling for the single
+logarithm $\mone_1$.}\label{tab:material-proofs}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.34\linewidth}%
+                   >{\raggedright\arraybackslash}p{.63\linewidth}@{}}
+\toprule
+Lean theorem & Formal conclusion\\
+\midrule
+\code{single_equilibria} &
+For $0<r\le1$, a smooth bounded odd-odd convolution equilibrium
+with quadrant sign, saturation on $[r,\infty)^2$ and slope $\le C/r^2$.\\
+\addlinespace[2pt]
+\code{approximate_equilibrium} &
+The defect bound \eqref{eq:defectestimate} on an existing smooth
+slab, with a Schwartz comparison field.\\
+\addlinespace[2pt]
+\code{single_sustained} &
+For any $S,\eps>0$ and $B\ge\e$, data in $\calA_\infty$ with
+$B<M\le CB$, \eqref{eq:quiet}, center compression $\ge c(\log M)^2$
+and $M(t)\ge (M/C)\exp(ct(\log M)^2)$ throughout $[0,S]$.\\
+\addlinespace[2pt]
+\code{single_curve} &
+Theorem~\ref{thm:curve} with exact $M$, \eqref{eq:fixedcurve},
+\eqref{eq:fixedorigin} and \eqref{eq:quiet}, at a rate satisfying
+$d\asymp(\log M)^2$.\\
+\addlinespace[2pt]
+\code{single_travel} &
+The estimate \eqref{renew:travelbound} with both constants replaced
+by $C_f$, along one characteristic for all admissible $G$ at each
+nonzero terminal value in the first quadrant.\\
+\addlinespace[2pt]
+\code{single_depletion} &
+Uniform decay $|\theta|\le B\exp(-bH)$ in the first quadrant
+under \eqref{renew:tangent} with integrable $G$.\\
+\addlinespace[2pt]
+\code{single_expense}, \code{single_relative} &
+Under relative increment control, \eqref{renew:expense} on a
+closed interval and continuation across a finite endpoint when
+$G$ is integrable, as in Theorem~\ref{renew:travel}.\\
+\addlinespace[2pt]
+\code{single_crossing} &
+For every integer $k\ge0$, an increase of
+$(T-s)H_s^{k+2}+c_k H_s^{k+1}$ on $[a,t]$ with $t\le T$ and
+$T-a\le c_k$ forces failure of \eqref{renew:probe} at some
+$a<s<t$ for $K=\exp(c_k/(T-s))$.\\
+\addlinespace[2pt]
+\code{single_renewal} &
+One radial cutoff, bounded error in the signed strain and first
+passages with a derivative bound and failure of \eqref{renew:probe}.\\
+\addlinespace[2pt]
+\code{single_ancestry} &
+The common interval and sequence of cutoffs of
+Theorem~\ref{renew:main}, with first passages, separated radii
+and signed material satisfying \eqref{renew:pulse}--\eqref{renew:wing}.\\
+\addlinespace[2pt]
+\code{single_retention}, \code{single_delivery} &
+Proposition~\ref{fill:faces}. The area inequality \eqref{fill:retained}
+for every Borel set and the square averages and strain contribution
+of the selected material, respectively.\\
+\addlinespace[2pt]
+\code{single_filling} &
+Theorem~\ref{fill:thm} for every positive integer $r$, including
+\eqref{fill:pair}, the slope lower bound and \eqref{fill:force}
+at every time in $[T/2,T]$.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The rate in Theorem~\ref{thm:curve}.}
+The bounded equilibria use the physical convolution law, since
+saturation prevents spatial decay. In the formal iteration a
+rectangle of heat parameters in \eqref{eq:foldlower} suffices for
+a stream threshold comparable to $r^2$. The proof cuts out the
+center of the smooth background $A$ before inserting the marker.
+Oddness in both coordinates gives $DA(0)=0$, so a cutoff on scale
+$\rho$ changes the gradient there by $o(1)$ as $\rho\to0$.
+For every sufficiently large real $M$, compactness of an interval
+of center strains gives a single $d(M)$ before the choice of $S$
+and $\eps$. The datum can depend on all three. Difference quotients
+along pairs of trajectories give the two slope bounds.
+The formal statement gives $c(\log M)^2\le d(M)\le C(\log M)^2$.
+The leading coefficient and the second term in \eqref{eq:fixedrate}
+belong to the analytic proof. The equilibrium entry also omits the
+uniform inner disk of vanishing, the sharper slope bound and the
+bounds on higher derivatives in Proposition~\ref{prop:steady},
+as well as \eqref{eq:steadystrain}.
+
+\paragraph{First passages and successive supplies.}
+The seven entries for Section~\ref{sec:renewal} assume oddness in
+each variable and allow either sign within a quadrant. For the
+integrated hypotheses, $G\ge1$ is continuous and \code{Feed.Budget}
+on $[0,T)$ requires uniformly bounded integrals up to each $S<T$.
+The auxiliary lemma \code{Feed.depth_rate} gives \eqref{renew:rate}.
+The crossing and supply statements quantify existentially over the
+positive constants $c_k$ and $c$. The proof of \code{single_ancestry}
+takes $c=(5C_*A)^{-1}$.
+
+The two cutoff statements have different ranges. For one cutoff
+$B$, \code{single_renewal} follows a particle in the radial
+selection $\mathcal R_B$ and tests every level
+$c k_B(w)<r<c(-\log R(x))$. It includes the first two bounds of
+\eqref{renew:contact}, with the derivative given by a limit of
+difference quotients. In \code{single_ancestry}, for each $t_0<T$
+with $t_0\ge0$ and each $n\ge0$, all generations use one interval
+$(a,T)$ with $a>t_0$ and $G_s\ge n+1$. The predicate
+\code{Feed.Represents} bounds the absolute complementary charge
+and the signed error in \eqref{renew:rep} separately by $C_j$.
+The proof compares the two by the triangle inequality, while the
+statement records just their common bound. Compression of absolute value greater than $C_j$ forces
+$\mathcal I_{B_j}$ to be nonempty. The construction requires no
+assumption that such compression occurs.
+
+For every terminal point in $\mathcal I_{B_{j+1}}$ one trajectory
+works for every level in \eqref{renew:range}, whose upper endpoint
+uses the \emph{short} coordinate. The predicate \code{Feed.Link}
+gives first passage and the signed supplies there. The auxiliary
+lemma \code{Feed.contact} gives the first two inequalities of
+\eqref{renew:contact} at the passage used to construct the link.
+The third follows by substituting the first into the passage equality
+and using \eqref{renew:range}. The link statement itself records no
+derivative inequality.
+For every integer $0\le m\le G_s$ it gives $m$ heat times with
+radii separated by factors of at least two. At each time the set
+in \eqref{renew:wing} has area at least $hG_s/(64H_s)$ and every
+folded point $p$ in that assertion belongs to $\mathcal I_{B_j}$.
+A separate signed tangential difference has an endpoint of amplitude
+at least $AG_s/(2048H_s)$ folding into the same selection.
+The two assertions can use different points.
+
+\paragraph{The measured contribution in Section~\ref{fill:sec}.}
+For the material selected in Proposition~\ref{fill:faces} the
+predicate \code{Transfer.Split} gives an equality between
+$-\partial_1u_1(t,0)$ and two iterated integrals, one for the
+selected field $g$ and one for $\theta(t)-g$. It requires spatial
+integrability at each positive heat time and integrability of
+both resulting functions of the heat parameters. For example,
+the first term is
+\[
+ \int_{(0,1)\times(0,\infty)} \e^{-v}
+          \left(\int_{\R^2}g(z) B_{\alpha v}(z)\dd z\right)
+                  \dd\alpha\,\dd v .
+\]
+This equals $\int H g$ by the absolute convergence argument in
+Proposition~\ref{fill:faces}. The complement can have either sign
+in that proposition.
+
+In Theorem~\ref{fill:thm} the selected field
+is exactly $\theta(t)\one_U$ by saturation. The formal conclusion
+bounds its contribution from below by $g_*r^2$ and from above by
+the full compression. The constants $K,D,C,c$ precede the choice
+of $r$. One solution works for all the indicated times and squares.
+The condition $f(1,1)=1$ follows from \eqref{fill:input} since
+$a+w\le1$.
+
+\paragraph{Further distinctions.}
+In Proposition~\ref{prop:heat} the formal measure is an
+$s$-finite measure on $\R$ concentrated on $(0,\infty)$.
+Local finiteness there follows from \eqref{eq:law} and gives
+$\sigma$-finiteness. The auxiliary lemmas
+\code{Higher.Law.mellin_iff} and \code{Higher.Law.mellin_of_add_pos}
+give equivalence of integrability and the finite identity in
+\eqref{eq:mellin} for $n+s>0$. The explicit range of finiteness
+and the extended integral formulation in the paper go beyond
+the least-order entry. In Proposition~\ref{prop:mixed} the formal
+proof constructs the radial correction by heat integration.
+The statement characterizes the kernel by the pairing at the
+origin. The identification of its radial factor with $-k'(r)/r$ in
+\eqref{eq:h} uses the analytic kernel argument.
+
+The analytic results outside the scope of the tables include
+the kernel expansion with derivative errors in Lemma~\ref{lem:annular},
+Proposition~\ref{prop:sharp}, the refined center bound \eqref{eq:center}
+and growth rates expressed using $\DQ$, the full limit
+\eqref{eq:shadowA} and Corollary~\ref{cor:slowtime}. The same applies
+to the distinct-label conclusion of Corollary~\ref{renew:nonempty},
+the disjoint allocation and cost in Proposition~\ref{renew:allocation}
+and \eqref{renew:cost}, the iteration with one cutoff in
+Corollary~\ref{renew:one}, the flat-sequence criterion in
+Proposition~\ref{prop:strip} and the additive estimate in
+Section~\ref{sec:limits}. Sections~\ref{train:sec}
+and~\ref{transfer:sec} are entirely analytic. This includes the
+successive intervals in Theorem~\ref{train:thm} and the alternatives
+for product depth and both coordinate depths in
+Theorems~\ref{transfer:thm} and~\ref{transfer:normal}.
+
+\paragraph{Provenance and disclosure.}
+The periodic arguments of Silvestre~\cite{Sil} and Xu~\cite{Xu}
+served as mathematical references. The Lean development imports
+neither of their formalizations. Under Jianuo Xu's direction,
+OpenAI Codex and its subagents carried out the research, wrote
+the manuscript and the formal proofs, and operated the local
+checking tools. Automated checks concern the formal statements and
+their dependencies. No independent line-by-line human verification
+of the new mathematics or code is claimed. The original manuscript
+and original proofs are copyright Jianuo Xu and are licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+Third-party software retains its respective licenses.

@@ -1,0 +1,60 @@
+{"version": "0.1.0",
+ "sandboxed": false,
+ "report":
+ {"resolve_dependencies":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "kernel_reports":
+  {"Lean default":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"}},
+  "export_solution":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "export_challenge":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "config":
+  {"theorem_names":
+   ["LogEuler.Plane.Verified.amplification",
+    "LogEuler.Plane.Verified.hitting_time",
+    "LogEuler.Plane.Verified.power_records",
+    "LogEuler.Plane.Verified.power_passage",
+    "LogEuler.Plane.Verified.uniform_comparison",
+    "LogEuler.Plane.Verified.stable_slab",
+    "LogEuler.Plane.Verified.marker_persistence",
+    "LogEuler.Plane.Verified.slab_alternative",
+    "LogEuler.Plane.Verified.regular_growth",
+    "LogEuler.Plane.Verified.mixed_strain",
+    "LogEuler.Plane.Verified.local_theory",
+    "LogEuler.Plane.Verified.double_regular",
+    "LogEuler.Plane.Verified.log_lifespan",
+    "LogEuler.Plane.Verified.double_lifespan",
+    "LogEuler.Plane.Verified.distortion",
+    "LogEuler.Plane.Verified.heat_order",
+    "LogEuler.Plane.Verified.compression_bound",
+    "LogEuler.Plane.Verified.moving_box",
+    "LogEuler.Plane.Verified.conservation",
+    "LogEuler.Plane.Verified.reciprocal_test",
+    "LogEuler.Plane.Verified.strip_limit",
+    "LogEuler.Plane.Verified.single_equilibria",
+    "LogEuler.Plane.Verified.approximate_equilibrium",
+    "LogEuler.Plane.Verified.single_sustained",
+    "LogEuler.Plane.Verified.single_curve",
+    "LogEuler.Plane.Verified.single_depletion",
+    "LogEuler.Plane.Verified.single_expense",
+    "LogEuler.Plane.Verified.single_relative",
+    "LogEuler.Plane.Verified.single_travel",
+    "LogEuler.Plane.Verified.single_crossing",
+    "LogEuler.Plane.Verified.single_renewal",
+    "LogEuler.Plane.Verified.single_ancestry",
+    "LogEuler.Plane.Verified.single_retention",
+    "LogEuler.Plane.Verified.single_delivery",
+    "LogEuler.Plane.Verified.single_filling"],
+   "solution_module": "Solution",
+   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+   "definition_names": [],
+   "challenge_module": "Challenge"},
+  "compare_statements":
+  {"output": {"str": {"string": ""}}, "judgement": "success"},
+  "check_axioms": {"output": {"str": {"string": ""}}, "judgement": "success"},
+  "build_solution": {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "build_challenge":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"}},
+ "judgement": "accepted"}

@@ -1,0 +1,112 @@
+\section{The continuation clock}\label{sec:time}
+
+\subsection{Summation and the Osgood test}
+For $p>0$, \eqref{eq:dyadic} gives the estimates
+\begin{equation}\label{eq:banddu}
+ \linf{DK_j*g}\le C m(2^j)
+       \min\{\linf g,2^{-j}\gradsize(g)\}.
+\end{equation}
+Use the $L^1$ bounds on $DK_j$ and $K_j$, respectively, transferring
+the derivative to the scalar in the second estimate. Equivalently,
+one can subtract the center value inside $DK_j*g$, since the derivative
+has integral zero. For $j<0$ sum $C2^{2pj}A$. For $0\le j\le j_*$
+sum $C A m(2^j)$, where $j_*$ is the least nonnegative integer with
+$2^{j_*}\ge\gradsize(g)/A$. For $j>j_*$ sum
+$C A m(2^{j_*})2^{j_*-j}(1+j-j_*)^p$ by \eqref{eq:moderate}.
+Thus
+\begin{equation}\label{eq:lip}
+ \linf{D V_m g}
+ \le C_m A F_m(L_A(g))\le C'_m A P_m(L_A(g)).
+\end{equation}
+Here and below $A>0$ can be any upper bound on $\linf g$.
+For the comparison with $F_m$, monotonicity makes the sum below
+$j_*$ comparable up to constants to one plus the integral of $N$ over
+$[0,j_*\log 2]$. The last half of this interval gives the lower
+bound for $F_m(L)\asymp L N(L)\asymp P_m(L)$ at $L\ge1$.
+The case $p=0$ instead costs $C2^{2j}\norm g_1$ at $j<0$ by
+\eqref{eq:dyadic}, giving $C(\norm g_1+A L_A(g))$ in total.
+
+\begin{proof}[Proof of Theorem~\ref{thm:continuation}]
+Take $A\ge\linf f$, $A>0$. Along characteristics the gradient is
+a covector transported by the inverse differential of the flow.
+Here we use the operator norm induced by $|\cdot|_\square$ for $Du$,
+namely the largest absolute row sum. Its dual acts on the scalar
+gradient with the $\ell^1$ norm.
+In particular $M(t)\le M(s)\exp\int_s^t\linf{Du(v)}\dd v$ for $s<t$
+and the reverse comparison holds with the same exponential. Hence
+$L(t)=L_A(\theta(t))$ is locally absolutely continuous and satisfies
+\[
+ |L'(t)|\le\linf{Du(t)}\le C_m A P_m(L(t))\quad\text{a.e.}
+\]
+for positive powers. A constant scalar has constant $L$ and needs no
+logarithmic differentiation. For $p=0$ the estimate at the end of
+the preceding paragraph gives a linear upper bound in $L$ depending
+on the conserved mass norm. It gives global existence by
+Proposition~\ref{prop:local}.
+
+For $p>0$, separation of variables gives
+\begin{equation}\label{eq:sep}
+ \left|\int_{L(s)}^{L(t)}\frac{\dd z}{P_m(z)}\right|\le C_m A|t-s|.
+\end{equation}
+The tail integral for $\mone_p$ is $L^{-p}/p$.
+For $\mtwo_p$ put $y=1+\log z$ to get
+$\int_{1+\log L}^\infty y^{-p}\dd y$. It diverges for $p\le1$ and
+equals $(1+\log L)^{1-p}/(p-1)$ otherwise. Equivalently
+$\int_4^\infty F_m(z)^{-1}\dd z<\infty$ exactly for the positive
+single powers and the double powers above one, with divergence
+also for the Euler endpoint. Along any sequence tending to a finite
+maximal time with $M$ unbounded, \eqref{eq:sep} would force a finite
+tail. This proves the global conclusion in the divergent case.
+In the other cases send the upper limit to infinity along such a
+sequence and use the computed integrals. This gives the second part
+of \eqref{eq:life} after absorbing the exponent-dependent factor.
+The first part follows on setting $s=0$ at the beginning of the
+comparison. These estimates also imply that $M(t)\to\infty$ if
+$T_*<\infty$.
+\end{proof}
+
+\subsection{Small perturbations at bounded slope}
+
+\begin{proposition}\label{prop:stable}
+Let $p>0$ and fix $f\in\calA$ with a smooth solution on $[0,T]$.
+Fix $K\ge1$. For all $g\in\calA$ with $\gradsize(g)\le K$ sufficiently
+close to $f$ in $L^\infty$, the corresponding solution exists through
+$T$ and has slope bounded by a constant independent of $g$.
+As $\linf{g-f}\to0$ within this class,
+\[
+ \sup_{0\le t\le T}\big(\linf{\eta(t)-\theta(t)}
+              +\norm{v(t)-u(t)}_{C_b^1}\big)\to0 .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $B=\sup_{[0,T]}M(t)$ and
+$D=1+K\exp((1+\sup_{[0,T]}\linf{Du})T)$.
+While $\gradsize(\eta)\le D$, use \eqref{eq:uniformComparison}
+and apply \eqref{eq:lip} to $g_t=\eta(t)-\theta(t)$ with amplitude
+bound $a=\exp(C_R BT)\linf{g-f}$ and slope bound $D+B$.
+When $a>0$ the resulting derivative bound is at most
+\[
+ C_m a\,P_m\big(1+\log\max(1,(D+B)/a)\big),
+\]
+which tends to zero. For $a=0$ uniqueness suffices.
+Once this bound is below one, transport gives
+$\gradsize(\eta(t))\le D-1$ up to any potential first time of
+equality with $D$. Such a time is therefore excluded. Continuation
+gives the whole interval, and \eqref{eq:soft} for the bounded supports
+handles the undifferentiated velocities.
+\end{proof}
+
+\begin{lemma}\label{lem:window}
+For either positive power and a smooth field of slope at most $B>0$,
+\[
+ \sup_{|x-y|_\square\le R}|D V_m g(x)-D V_m g(y)|
+ \le C_m B R\,P_m(1+\log(2/R)),\qquad 0<R\le2 ,
+\]
+provided $g$ is Schwartz.
+\end{lemma}
+\begin{proof}
+For $|h|_\square\le R$, the difference $g(\cdot+h)-g$ has amplitude
+at most $BR$ and slope at most $2B$. Apply \eqref{eq:lip} and use
+translation invariance.
+\end{proof}

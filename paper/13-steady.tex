@@ -1,0 +1,254 @@
+\section{Two-sided growth from an equilibrium on the plane}\label{sec:steady}
+
+In this section $m(r)=\log(1+r^2)$, $V=V_m$. The low frequency part
+of this exact law is useful. Its stream kernel is an integrable
+probability density. With $G_h(x)=(4\pi h)^{-1}\exp(-|x|^2/(4h))$, put
+\begin{equation}\label{eq:boundedstream}
+ \mathcal G=\int_0^1\int_0^\infty \e^{-t} G_{st}\dd t\dd s,\qquad
+ \mathcal P g=\mathcal G*g.
+\end{equation}
+Indeed $\int_0^1(1+sq)^{-1}\dd s=\log(1+q)/q$ for $q>0$, with limit
+one at $q=0$. Also $K=J\nabla\mathcal G$ in distributions and
+$\norm K_1\le4\sqrt\pi$, using
+$\norm{J\nabla G_h}_1\le2h^{-1/2}$. For a vector kernel we integrate
+the pointwise maximum norm. Thus for every bounded measurable $g$,
+$\mathcal P g\in C_b^1$ and $J\nabla\mathcal P g=K*g$. This follows
+also directly by translation continuity of both kernels in $L^1$.
+We use this convolution to define $Vg$ without a decay assumption.
+
+\subsection{An order-preserving stream equation}
+
+\begin{proposition}\label{prop:steady}
+For all small $r>0$ there is a smooth $g$ with bounded derivatives
+of every order, odd in each variable, $0\le g\le1$ in the first
+quadrant, and
+\begin{equation}\label{eq:boundedsteady}
+ Dg\,Vg=0,\qquad g=1\ \text{on }[r,\infty)^2,\qquad
+ g=0\ \text{on }\{|x|\le c_0 r\},\qquad
+ \gradsize(g)\le\frac{C}{r^2\log^2(1/r)} .
+\end{equation}
+The constants $C,c_0>0$ are independent of $r$. Writing $l=\log(1/r)$,
+\begin{equation}\label{eq:steadystrain}
+ -\partial_1(Vg)_1(0)=\frac{2}{\pi}l^2+O(l).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write $Q=(0,\infty)^2$. For $x\in Q$ and any bounded odd-odd $v$,
+\begin{equation}\label{eq:fold}
+ (G_h*v)(x)=\int_Q G_h(x-y)
+    (1-\e^{-x_1 y_1/h})(1-\e^{-x_2 y_2/h})v(y)\dd y .
+\end{equation}
+This identity follows by changing variables in the three reflected
+quadrants. It gives order preservation on $Q$ and the convolution
+preserves both odd symmetries.
+
+Suppose $0\le v\le1$ in $Q$ and $v=1$ on $[r,\infty)^2$. If
+$x_1,x_2\ge r$ and $r^2\le h\le1$, take
+$y\in x+[\sqrt h,2\sqrt h]^2$. Each parenthesis in \eqref{eq:fold}
+is at least $c r/\sqrt h$ and the Gaussian has a fixed mass there.
+Thus $(G_h*v)(x)\ge c r^2/h$. Integrating on $r^2\le t\le1$ and
+$r^2/t\le s\le1$ shows that
+\begin{equation}\label{eq:foldlower}
+ \mathcal P v(x)\ge c_1 r^2 l^2\quad (x_1,x_2\ge r).
+\end{equation}
+On the other hand, for $|x|=\rho\le1/2$ each one-dimensional
+reflected Gaussian has mass at most $C\min(1,\rho/\sqrt h)$ on
+the positive ray. Indeed its integral is the Gaussian integral on
+$[-x_i,x_i]$ when $x_i\ge0$. The product bound and reflection give
+\[
+ |\mathcal P v(x)|\le C\int_0^\infty\e^{-t}\int_0^1
+    \min(1,\rho^2/(st))\dd s\dd t
+    \le C\rho^2(1+\log^2(1/\rho)).
+\]
+For the last step split at $t=\rho^2$ and $t=1$, using
+$(\rho^2/t)(1+\log(t/\rho^2))$ for the inner integral if $t>\rho^2$.
+
+Choose a nondecreasing odd $C^\infty$ function $\sigma$ equal to
+zero on $[-1/2,1/2]$ and to one on $[1,\infty)$. Set
+$\eta=c_1 r^2 l^2$ and iterate
+\[
+ v_0=\operatorname{sgn}(x_1x_2),\qquad
+ v_{j+1}=\sigma(\mathcal P v_j/\eta).
+\]
+Equation~\eqref{eq:foldlower} preserves saturation on $[r,\infty)^2$.
+Since $v_1\le v_0$ on $Q$, the sequence decreases there. Its odd
+extension converges everywhere to a bounded measurable $g$. Dominated
+convergence gives $g=\sigma(\mathcal P g/\eta)$ pointwise. The upper
+estimate for $\mathcal P g$ makes $g$ vanish for $|x|\le c_0 r$,
+with $c_0$ small and absolute. The bound on $K$ gives
+$\gradsize(g)\le C/\eta$, and the chain rule gives $Dg\,Vg=0$.
+If $g$ has bounded continuous derivatives through order $j$, one
+can differentiate $K*g$ through order $j$ on $g$. Thus
+$\mathcal P g$ and then $g$ have bounded continuous derivatives
+through order $j+1$. This proves the asserted regularity.
+
+For \eqref{eq:steadystrain}, the pairing \eqref{eq:mixed} holds by
+cutoff, since $g$ vanishes near zero and $DK$ is integrable at
+infinity. On $2r\le |x|=\rho\le1/2$, replacing $g$ by the quadrant
+sign costs at most
+\[
+ C\int_{2r}^{1/2}\frac{m(1/\rho)}{\rho}
+           \left(\frac r\rho\right)^2\dd\rho=O(l).
+\]
+Indeed the angular weight $|\cos\alpha\sin\alpha|$ vanishes on
+each missing axis. The interval $c_0r\le\rho\le2r$ also contributes
+$O(l)$. Equations~\eqref{eq:h} and~\eqref{eq:hr} now give
+$\DQ(l)+O(l)=(2/\pi)l^2+O(l)$.
+\end{proof}
+
+\subsection{Compact references with small transport error}
+
+Choose $M$ large and take
+\[
+ r=\frac{B_0}{\sqrt M\log M}
+\]
+with $B_0$ an absolute constant large enough that \eqref{eq:boundedsteady}
+gives $\gradsize(g)\le M/3$. Then $d=-\partial_1(Vg)_1(0)$ satisfies
+\eqref{eq:fixedrate}, since $l=\tfrac12\log M+\log\log M-\log B_0$.
+Let $\chi_R=\chi(\cdot/R)$ for a smooth even radial cutoff between
+zero and one, equal to one on $|x|\le2$ and supported on $|x|\le4$.
+For $R\ge1$ set $A=\chi_R g$ and $v=VA$. For all large $R$,
+$A\in\calA_\infty$, $\gradsize(A)\le M/2$, and all second derivatives
+are bounded by a constant depending on $M$ alone.
+
+\begin{lemma}\label{lem:slowcut}
+As $R\to\infty$, with $M$ fixed,
+\[
+ \norm{v-\chi_R Vg}_{C_b^1}\longrightarrow0,\qquad
+ \norm{DA\,v}_{C_b^1}\longrightarrow0.
+\]
+In particular $Dv(0)\to\operatorname{diag}(-d,d)$.
+\end{lemma}
+
+\begin{proof}
+The commutator is the integral against $K(z)$ of
+\[
+ (\chi_R(x-z)-\chi_R(x))g(x-z).
+\]
+The difference of the cutoff values is bounded by
+$\min(1,C|z|/R)$. One derivative falls either on $g$ or on the
+difference, in the latter case giving a bound $2C/R$. Dominated
+convergence with the integrable majorant $C_M|K|$ proves the first
+limit. Replace $v$ by $\chi_R Vg$ in the second. The term containing
+$Dg\,Vg$ is zero, and all remaining terms are small in $C_b^1$
+by the cutoff derivative estimates. The two symmetries force the
+off-diagonal entries of $D(Vg)(0)$ to vanish. Its trace is zero.
+\end{proof}
+
+\begin{lemma}\label{lem:slabshadow}
+Fix $M$ as above and $S>0$. Suppose $f\in C^\infty_c$, $|f|\le1$,
+$\gradsize(f)\le M$ and $\linf{f-A}\le a$. For all sufficiently
+large $R$ and sufficiently small $a>0$ the solution is smooth through
+$S$. It has a bound on $M(t)$ depending only on $M,S$. Uniformly on
+$[0,S]$,
+\begin{equation}\label{eq:shadowA}
+ \linf{\theta(t)-A}+\norm{u(t)-v}_{C_b^1}
+       +\norm{DA\,u(t)}_{C_b^1}\longrightarrow0
+ \quad\text{as }R\to\infty,\ a\to0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For any rapid time-independent $A$ with $\gradsize(A)\le B$ and
+$\linf{DA\,VA}\le b$, comparison along the actual characteristics gives
+\begin{equation}\label{eq:defectestimate}
+ \linf{\theta(t)-A}\le \exp(4\sqrt\pi\, B t)(a+bt).
+\end{equation}
+In fact the material derivative of $\theta-A$ is $-DA\,u$ and
+$\linf{u-VA}\le4\sqrt\pi\,\linf{\theta-A}$. Gronwall gives the bound
+without reference to a support radius.
+
+Take $B=M$ and $D=1+M\exp((1+4\sqrt\pi M)S)$.
+By Lemma~\ref{lem:slowcut}, the right side of
+\eqref{eq:defectestimate} tends to zero uniformly during smooth
+existence up to $S$. As long as $M(t)\le D$, apply \eqref{eq:lip}
+to $\theta(t)-A$ at this small amplitude and slope bound $D+M$.
+Then $\linf{Du-Dv}=o(1)$. Since $\Lip(v)\le4\sqrt\pi M$, there is
+no first crossing of $D$, by the argument of
+Proposition~\ref{prop:stable}. Continuation gives the whole interval.
+The last term in \eqref{eq:shadowA} tends to zero by
+Lemma~\ref{lem:slowcut} and the uniform second derivative bound on $A$.
+\end{proof}
+
+\subsection{Inserting an exact maximum of the derivative}
+
+\begin{proof}[Proof of Theorem~\ref{thm:curve}]
+We give the details that allow the coefficient of $M$ in
+\eqref{eq:fixedcurve} to be one on both sides. The odd function
+$a_0(t)=4t/(4+t^2)$ satisfies $a_0^2+(a_0')^2\le1$,
+$a_0'(0)=1$ and $a_0(2)=1$. Thus $w_0(x)=a_0(x_1)a_0(x_2)$ has
+gradient size at most one, by Cauchy--Schwarz. When
+$|x|_\square\ge16$ the gradient has size less than $1/2$ by the
+formula for $a_0$. Multiply $w_0$ by a smooth radial cutoff supported
+in a fixed large ball, equal to one on $|x|_\square\le16$, with
+values in $[0,1]$ and slope at most $1/2$. The result $w$ satisfies
+\[
+ x_1x_2w(x)\ge0,\qquad \gradsize(w)=\partial_1w(0,2)=1.
+\]
+With $M$ and hence $d$ fixed, let $S,\eps>0$ be given. We may
+decrease $\eps$ to be smaller than $d$. Let $L$ bound the velocity
+Lipschitz seminorms in Lemma~\ref{lem:slabshadow}, independently of
+$R,a$ in the range of the lemma. Choose $R$ large and $a$ small
+so that \eqref{eq:quiet} holds for every such solution and
+\[
+ \sup_t \Lip(DA\,u(t))\, S\e^{LS}\le M/2.
+\]
+By Lemmas~\ref{lem:slowcut} and~\ref{lem:slabshadow} and continuity
+of $Dv$, after increasing $R$ and decreasing $a$ we have on a
+square $|x|_\square\le b$ of positive radius
+\begin{equation}\label{eq:nearlinear}
+ \norm{Du(t,x)-\operatorname{diag}(-d,d)}_{\square\to\square}
+       \le\eps\quad(0\le t\le S).
+\end{equation}
+Choose $b$ after $R$ and before specifying $f$.
+
+Take $0<\rho<b\e^{-LS}$ small enough that $A$ vanishes on the square
+$|x|_\square\le2\rho$. For sufficiently small $\alpha>0$ put
+\[
+ f(x)=A(x)+M\alpha\,w(x/\alpha).
+\]
+The added term is supported in $|x|_\square<\rho$ and has amplitude
+at most $\min(a,1)$. Hence $f\in\calA_\infty$ and
+$\gradsize(f)=\partial_1 f(0,2\alpha)=M$.
+The solution exists through $S$ by Lemma~\ref{lem:slabshadow}.
+Both axes are invariant and $u(t,0)=0$.
+Write $X(t,z)$ for the position of label $z$ and
+$Y(t,z)=D_z X(t,z)$. For $|z|_\square\le\rho$ the whole trajectory
+stays strictly inside the square of \eqref{eq:nearlinear}. There
+$\norm{Y(t,z)^{-1}}_{\square\to\square}\le\e^{(d+\eps)t}$, giving
+the required upper bound along each such trajectory.
+
+On the vertical axis $u_1=0$ and $\partial_2u_1=0$. The first row
+of $Y(t,(0,2\alpha))$ is therefore
+\[
+ \left(\exp\int_0^t\partial_1 u_1(s,X(s,(0,2\alpha)))\dd s,\,0\right).
+\]
+Since $D\theta(t,X(t,z))Y(t,z)=Df(z)$, the horizontal derivative
+on this particular trajectory is at least $M\e^{(d-\eps)t}$.
+
+Finally, for a label with $|z|_\square>\rho$, the difference
+$\theta-A$ vanishes initially near the label and its material
+derivative is $-DA\,u$. Differentiating the integral of this
+identity along the backward flow from $X(t,z)$ gives
+\[
+ |D(\theta(t)-A)(X(t,z))|_{\square\to\R}
+   \le \int_0^t \Lip(DA\,u(s))\e^{L(t-s)}\dd s\le M/2 .
+\]
+Adding the derivative of $A$ bounds the slope there by $M$.
+This proves \eqref{eq:fixedcurve}. Equation~\eqref{eq:nearlinear}
+implies \eqref{eq:fixedorigin}.
+\end{proof}
+
+\begin{corollary}\label{cor:slowtime}
+In Theorem~\ref{thm:curve} one can also impose
+$\sup_{0\le t\le S}\linf{\partial_t\theta(t)}\le\eps$.
+\end{corollary}
+\begin{proof}
+Outside the transported marker square, the last integral can be
+made arbitrarily small by \eqref{eq:shadowA}. Use
+$\linf{u}\le4\sqrt\pi$ and the smallness of $DA\,u$. On the
+transported square, $\linf{u}$ restricted to that set is at most
+$L\rho\e^{LS}$. Multiply by the upper bound in \eqref{eq:fixedcurve}
+and choose $\rho$ sufficiently small before choosing $\alpha$.
+\end{proof}

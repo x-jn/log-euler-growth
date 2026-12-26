@@ -1,0 +1,439 @@
+% Copyright 2026 Jianuo Xu. Licensed under CC BY 4.0.
+\section{Introduction}\label{sec:intro}
+
+How quickly can the maximum gradient of a smooth scalar of unit
+amplitude grow from $M$ to $M^a$ for fixed $a>1$? For planar Euler
+transport with bounded $L^1$ norm, the double exponential estimate
+of Section~\ref{sec:time} gives a lower time bound independent of
+large $M$. Multiplying the Biot--Savart symbol by $\log(1+|\xi|^2)$
+brings the fastest time down to order $1/\log M$. We prove matching
+bounds with initial support in a fixed square. The time tends to
+zero even for arbitrarily small positive powers of the logarithm.
+
+The scalar must both generate the strain and undergo compression.
+For the single logarithm we prescribe a two-sided exponential
+growth curve on any finite interval. We also show that the flow
+can fill initially empty squares with scalar of unit amplitude
+and sharpen nearby transitions on arbitrarily many consecutive
+scales at once. The datum depends on the number of scales.
+Whether a single smooth datum can lead to finite-time breakdown
+for this law remains open here.
+
+\subsection{Equation and conventions}
+
+Let $\Lambda=(-\Delta)^{1/2}$ and $J(x_1,x_2)=(-x_2,x_1)$.
+We study the unforced inviscid equation on $\R^2$
+\begin{equation}\label{eq:model}
+ \partial_t\theta+u\cdot\nabla\theta=0,\qquad
+ u=V_m\theta=J\nabla\Lambda^{-2}m(\Lambda)\theta,\qquad
+ \theta(0,\cdot)=f\in\Sclass ,
+\end{equation}
+with real $f$. The two families of symbols are
+\begin{equation}\label{eq:families}
+ \mone_p(r)=[\log(1+r^2)]^p,\qquad
+ \mtwo_p(r)=[\log(1+\log(1+r^2))]^p,\qquad p>0 .
+\end{equation}
+At $p=0$ both denote $m=1$. All logarithms are natural. We use
+\begin{equation}\label{eq:fourier}
+ \widehat f(\xi)=\int_{\R^2}\e^{-\ii x\cdot\xi} f(x)\dd x,\quad
+ V_m f(x)=\frac{1}{(2\pi)^2}\int_{\R^2}
+ \e^{\ii x\cdot\xi}\frac{\ii J\xi}{|\xi|^2}
+                  m(|\xi|)\widehat f(\xi)\dd\xi .
+\end{equation}
+We set the velocity symbol to zero at the origin. Local integrability
+of $|\xi|^{-1}$ gives absolute convergence without a mean condition.
+In this convention $\partial_1u_2-\partial_2u_1=-m(\Lambda)\theta$.
+
+We use Euclidean lengths $|x|$ in the radial kernels. To specify the
+gradient exactly, put
+\[
+ |x|_\square=\max(|x_1|,|x_2|),\qquad
+ \gradsize(g)=\sup_x\big(|\partial_1g(x)|+|\partial_2g(x)|\big).
+\]
+Thus $\gradsize(g)=\Lip(g)$, where $\Lip$ is the Lipschitz seminorm
+with $|\cdot|_\square$ on each copy of the plane. We also use this
+norm for vector suprema and the induced operator norm for $Du$,
+unless otherwise indicated.
+
+A smooth solution on a closed interval has jointly smooth
+$(\theta,u)$ with one-sided time derivatives at the endpoints and
+all spatial Schwartz seminorms of $\theta$ uniformly bounded there.
+We write $T_*(f)$ for the maximal smooth time,
+$M(t)=\gradsize(\theta(t))$ and $M=M(0)$. The classical theory in
+Section~\ref{sec:local} justifies this notation.
+
+\subsection{First passage with initial support in a fixed square}
+
+Let $\calA$ consist of $f\in C^\infty_c(\R^2)$ supported in
+$[-2,2]^2$, odd in each variable, with $x_1x_2 f(x)\ge0$,
+$|f|\le1$ and $f(1,1)=1$. For $a>1$ and $M>1$ put
+\[
+ \Thit_a(f)=\inf\{t\in[0,T_*(f))\mid M(t)\ge M^a\},\qquad
+ \inf\varnothing=+\infty .
+\]
+
+\begin{theorem}[Single logarithm]\label{thm:single}
+For $m(r)=\log(1+r^2)$ there are absolute constants $c>0$, $C\ge1$
+such that for every $a>1$ there are $f\in\calA$ with arbitrarily
+large $M$ for which
+\begin{equation}\label{eq:hit}
+ c\frac{a-1}{a+1}\le \Thit_a(f)\log M\le Ca .
+\end{equation}
+This time is positive and strictly smaller than $T_*(f)$.
+The gradient size equals $M^a$ at this time and is strictly smaller
+at all earlier times.
+\end{theorem}
+
+The lower bound holds for every $f\in\calA$ with $M>\e$. To sum
+the strain over logarithmic scales for both families, write
+\begin{equation}\label{eq:sum}
+ N(s)=m(\e^s),\qquad \DQ(L)=\frac{2}{\pi}\int_0^L N(s)\dd s,\qquad
+ F_m(L)=1+\int_0^L N(s)\dd s .
+\end{equation}
+We have $F_m(L)\asymp P_m(L)$ for $L\ge1$, where
+\begin{equation}\label{eq:P}
+ P_m(L)=
+ \begin{cases}
+   L^{1+p}&(m=\mone_p),\\
+   L(1+\log L)^p&(m=\mtwo_p).
+ \end{cases}
+\end{equation}
+Constants may depend on the law, including its exponent. We claim
+no uniformity as $p\downarrow0$.
+
+\begin{theorem}[Growth on every short interval]\label{thm:records}
+Fix either law in \eqref{eq:families} with $p>0$. There are
+$c,\tau>0$, $C\ge1$ such that for every $B>0$ one can choose
+$f\in\calA$ with $M>\max(\e,B)$ satisfying the following property.
+For every $0<T\le\tau$ some $r\in[0,T]$,
+$r<T_*(f)$, satisfies
+\begin{equation}\label{eq:growth}
+ M(r)\ge\frac{M}{C}\exp\big(cT P_m(\log M)\big).
+\end{equation}
+For each fixed $0<\eps<1$ one can replace $cP_m(\log M)$ by
+$(1-\eps)\DQ(\tfrac12\log M)$ for all sufficiently large members
+of the constructed family.
+\end{theorem}
+
+The rate $\DQ(\tfrac12\log M)$ is asymptotic to
+$(\log M)^{1+p}/[\pi(1+p)]$ for the single powers and to
+$\pi^{-1}\log M\,(\log\log M)^p$ for the double powers.
+For fixed $T\in(0,\tau]$ the right side of \eqref{eq:growth} eventually
+exceeds every fixed power of $M$. The same datum works for all such
+$T$. Only the observation time $r$ must precede $T_*(f)$.
+
+\begin{corollary}[Passage times]\label{cor:times}
+Fix either family with $p>0$. There are $c_m,C_m>0$ such that for
+every $a>1$ and every $f\in\calA$ with $M>\e$,
+\[
+ \Thit_a(f)\ge
+ \frac{c_m(a-1)}{P_m(1+a)}\,\frac{\log M}{P_m(\log M)} .
+\]
+For each $a>1$ there are $f\in\calA$ with arbitrarily large $M$
+attaining $M^a$ at a first smooth time satisfying
+\[
+ \Thit_a(f)\le C_m(a-1)\frac{\log M}{P_m(\log M)} .
+\]
+Thus for fixed $a$ the sharp orders are $(\log M)^{-p}$ for
+$\mone_p$ and $(\log\log M)^{-p}$ for $\mtwo_p$.
+\end{corollary}
+
+In particular the passage time can tend to zero even in the
+range of global regularity for the double logarithm.
+
+\paragraph{An analytic refinement.}
+For fixed $a$ the upper bound holds for every sufficiently large
+real $M$. Choose $C_0\ge1$ with $\gradsize(f_s)\le C_0s$ for the
+profiles \eqref{eq:profiles}, $s\ge2$. Take $M_0=M/(2C_0)$ and
+$M_1\ge M$. Vary the weight in \eqref{eq:data} by setting
+\[
+ f=(1-\lambda)f_{M_0}+\lambda f_{M_1},\qquad
+                   0\le\lambda\le M/M_1 .
+\]
+The slope depends continuously on $\lambda$. At the left endpoint
+it is at most $M/2$. At the right it is at least $M$ by comparison
+of $(b,b)$ with $(0,b)$ for $b=1/M_1$. At any weight giving slope
+$M$ we have $M\le M/2+C_0\lambda M_1$, hence $f(b,b)\ge M_0 b$.
+Both profiles equal one on $[1/M_0,1]^2$, so \eqref{eq:deficit}
+still holds. Thus \eqref{eq:slope-data}--\eqref{eq:deficit}
+hold uniformly in $M_1$, and we can impose \eqref{eq:core} before
+choosing the weight. The proof in Section~\ref{sec:growth} now
+gives \eqref{eq:growth} and the upper passage bound at this $M$.
+
+\begin{theorem}[Growth on a common interval]\label{thm:alternative}
+For each law in \eqref{eq:families} with $p>0$ at least one of the
+following assertions holds.
+\begin{enumerate}
+\item There are $c,\tau_0>0$, $C\ge1$ and data in $\calA$ with
+arbitrarily large $M$ such that $T_*(f)>\tau_0$ and
+\[
+ M(t)\ge\frac M C\exp\big(c t P_m(\log M)\big)
+          \qquad(0\le t\le\tau_0).
+\]
+\item The maximal smooth times of the explicit profiles
+$f_{2^{4n+3}}$ in \eqref{eq:profiles} tend to zero. In particular
+every sufficiently large index gives finite-time breakdown.
+\end{enumerate}
+For $\mtwo_p$ with $0<p\le1$ the first assertion holds.
+\end{theorem}
+
+The first assertion allows the same rate refinement as
+Theorem~\ref{thm:records}. For the single logarithm, allowing larger
+supports gives unconditional growth on any prescribed interval.
+
+\subsection{A prescribed growth curve}
+
+Write $\calA_\infty$ for the class obtained from $\calA$ by allowing
+arbitrary compact support.
+
+\begin{theorem}[Two-sided growth at every time]\label{thm:curve}
+Let $m(r)=\log(1+r^2)$. For every sufficiently large real $M$ there
+is a number $d=d(M)$ with
+\begin{equation}\label{eq:fixedrate}
+ d=\frac{(\log M)^2}{2\pi}
+   +\frac{2}{\pi}\log M\log\log M+O(\log M)
+\end{equation}
+such that the following holds. For every $S,\eps>0$ there is
+$f\in\calA_\infty$ with $\gradsize(f)=M$ and $T_*(f)>S$.
+For all $t\in[0,S]$,
+\begin{align}
+ M\e^{(d-\eps)t}\le M(t)&\le M\e^{(d+\eps)t},\label{eq:fixedcurve}\\
+ \abs{-\partial_1u_1(t,0)-d}&\le\eps .\label{eq:fixedorigin}
+\end{align}
+For all $s,t\in[0,S]$ one also has
+\begin{equation}\label{eq:quiet}
+ \max\big\{\linf{\theta(t)-\theta(s)},\linf{u(t)-u(s)},
+                   \Lip(u(t)-u(s))\big\}\le\eps .
+\end{equation}
+\end{theorem}
+
+The rate is fixed before both $S$ and $\eps$. The support radius
+and the width of the layer carrying the largest derivative can
+depend on both. In fact we can also impose
+$\sup_{0\le t\le S}\linf{\partial_t\theta(t)}\le\eps$
+by Corollary~\ref{cor:slowtime}. The coefficients in
+\eqref{eq:fixedrate} describe this construction. Optimality of the
+leading coefficient among time-dependent solutions is open here.
+
+\subsection{Simultaneous filling of initially vacant squares}
+
+Can one compress a full unit of scalar variation at many scales
+at once? For $m(r)=\log(1+r^2)$, Theorem~\ref{fill:thm} gives
+fixed integers $1\le K<D$ and a constant $c>0$ as follows.
+For every integer $r\ge1$, put
+\[
+ a=2^{-Kr},\quad w=2^{-Dr},\quad T=c/r,\quad
+ l_j=2^{-j-1},\quad S_j=(l_j,2l_j)^2 .
+\]
+There is a datum $f\in\calA$ with $M\asymp w^{-1}$, zero on
+$|x_1|\le a$ and one on $[a+w,1]\times[w,1]$, giving a smooth
+solution through $T$. For every $T/2\le t\le T$ and every
+$Kr\le j<Kr+r$, the scalar equals one throughout $S_j$.
+At some height in $(l_j,2l_j)$ it takes the values zero and one at
+two points with first coordinates in $[0,l_j]$ separated by at most
+$2^{-r}w$. Consequently $M(t)\ge 2^r/w$. Moreover the newly filled
+squares alone contribute at least a fixed positive multiple of
+$r^2$ to $-\partial_1u_1(t,0)$, with a nonnegative contribution
+from the complement.
+
+Here $T\asymp1/\log M$. The initial plateau extends below the
+lowest square. Vertical expansion uses part of this range during
+the compression, leaving the question of repeated supply open.
+
+\subsection{Local theory and continuation}
+
+For an amplitude bound $A>0$ set
+$L_A(g)=1+\log\max(1,\gradsize(g)/A)$ and $L(t)=L_A(\theta(t))$.
+
+\begin{theorem}[Continuation and time scales]\label{thm:continuation}
+For $p\ge0$ each equation has a unique maximal smooth solution for
+every real $f\in\Sclass$. A bounded scalar gradient suffices for
+continuation across a finite endpoint. For $\mtwo_p$ with
+$0\le p\le1$ the solution is global. For either family with $p>0$
+and $\linf f\le A$,
+\begin{equation}\label{eq:strain}
+ \linf{Du(t)}\le C_m A P_m(L(t)).
+\end{equation}
+In the two remaining parameter ranges put
+\[
+ R_m(L)=\begin{cases}
+ L^{-p}&(m=\mone_p,\ p>0),\\
+ (1+\log L)^{1-p}&(m=\mtwo_p,\ p>1).
+ \end{cases}
+\]
+Then for some $C_m>0$ depending only on the law,
+\begin{equation}\label{eq:life}
+ C_m A T<R_m(L(0))\ \Longrightarrow\ T<T_*(f),
+ \qquad
+ R_m(L(t))\le C_m A(T_*(f)-t)\quad\text{if }T_*(f)<\infty .
+\end{equation}
+The first bound applies to every $T>0$ and the second to every
+$0\le t<T_*(f)$.
+\end{theorem}
+
+For the single logarithm a finite $T_*$ would force
+$\liminf_{t\uparrow T_*}(T_*-t)\log M(t)\ge\pi/(\sup f-\inf f)$
+by Proposition~\ref{prop:sharp}. The sharp order for one passage
+from $M$ to $M^a$ leaves open whether a single solution can make
+infinitely many such passages in finite time.
+
+\subsection{Related work}
+
+\paragraph{The Osgood integral.}
+Chae, Constantin and Wu~\cite[eqs.~(1.2), (1.9) and
+Theorem~1.3]{CCW} proved global regularity on $\R^2$ for the exact
+$\mtwo_p$, $0\le p\le1$. The published theorem gives a scalar in
+$L^\infty([0,T],B^s_{q,\infty})$ for each finite $T$, for data in
+$L^1\cap L^\infty\cap B^s_{q,\infty}$ with $2<q\le\infty$, $s>1$,
+using inhomogeneous Besov spaces. They write
+$\Delta\psi=m(\Lambda)\theta$, $u=J\nabla\psi$. Negating the
+scalar and its initial datum gives our convention. Our proof for
+Schwartz data is independent.
+
+Dabkowski, Kiselev, Silvestre and Vicol~\cite[Section~6]{DKSV}
+for periodic transport and Elgindi~\cite[Theorem~2.1 of the
+preprint]{Elg} for the plane give Osgood criteria under their
+respective symbol assumptions. Here $F_m(L)\asymp Lm(\e^L)$ for
+large $L$, so divergence of $\int^\infty\dd L/F_m(L)$ is equivalent
+to divergence of $\int^\infty\dd r/(r\log r\,m(r))$. Convergence
+only limits the time controlled by this comparison.
+
+\paragraph{Logarithmic laws.}
+The local theorem stated by Chae and Wu~\cite[Theorem~1.2]{CW}
+covers our symbols upon taking $\beta=2-\eta$,
+$P(r)=r^{-\eta}m(r)$ with $0<\eta<\min(1,2p)$. Indeed
+$r^{-\beta}P(r)=r^{-2}m(r)$, $P$ extends continuously by zero,
+and $\int_1^\infty P(r)^2\dd r/r<\infty$. Lemma~\ref{lem:annular}
+gives the annular bounds. Their Sobolev index is $1+\eta$.
+In Dong and Li~\cite[eq.~(1.4)]{DL} a reciprocal logarithmic
+power weakens the velocity law. The Ohkitani model of \cite{CJNO}
+has $u=-J\nabla\log(10+\Lambda)\theta$, with no inverse Laplacian.
+The companion paper~\cite{Companion} studies Lipschitz regularity
+of the velocity for continuous scalars with weighted Dini control.
+
+\paragraph{Walls and patches.}
+Kiselev and \v Sver\'ak~\cite[Theorem~1.1 and Lemma~3.1]{KS}
+obtained double exponential growth of the Euler vorticity gradient
+in a disk from one smooth datum. Zlato\v s~\cite{Zwall} found the
+optimal rate on the half-plane. His half-plane singularity theorem
+for $m(r)=r^{2\alpha}$, $0<\alpha\le1/4$, uses a weighted normal
+derivative~\cite[Theorem~1.1]{Zsqg}. A physical wall allows nonzero
+scalar values up to the boundary while preventing entry through it.
+A smooth odd reflection across that line forces a zero trace.
+
+Miao, Tan, Xue and Xue~\cite[Theorem~1]{MTXX} prove finite-time
+breakdown of a half-plane patch under an integral condition covering
+both ranges in \eqref{eq:life}. Their $H^2$ assumption concerns the
+curve. Lemma~2 and (44)--(47) of the revised manuscript give kernel
+bounds and monotonicity at short distances. Tan, Xue and
+Xue~\cite[Lemmas~2.2--2.3 and Corollary~2.4]{TXX} study the
+symmetric derivative and patch evolution in the Osgood range.
+
+\paragraph{Growth without a wall.}
+For periodic Euler, Denisov~\cite[Theorem~7.1]{Den} obtained
+amplification with double exponential time dependence on prescribed
+finite intervals. Zlato\v s~\cite[Theorem~1.1]{Ztor} proved
+exponential growth of the running maximum of the gradient for
+$C^{1,\alpha}$ data and of the Hessian for smooth data. Hoang and
+Radosz~\cite[Theorem~1.4]{HR} gave a local exponential upper bound
+under hyperbolicity and derivative bounds on incoming material.
+Jeong, Yao and Zhou~\cite[Theorems~1.3 and~1.5]{JYZ} constructed
+torus and plane examples with time-integrable reciprocal maximum
+gradient. Chen and Zhang~\cite[Proposition~5.3 and
+Theorems~1.1--1.2]{CZ} use finite intervals of periodic growth to
+build a double exponential example on the plane with unbounded
+initial velocity and strain. Their finite-energy example has a
+different lower bound.
+
+\paragraph{Stationary quadrants.}
+Bahouri and Chemin~\cite[Theorem~1.4 and Section~2]{BC} localized
+a quadrant sign pattern on the plane to study loss of regularity
+of the Euler flow map. For periodic Euler, Elgindi and
+Huang~\cite[Theorems~1.1 and~2.1 of the preprint]{EH} constructed
+smooth steady states whose stream functions approach that of the
+stationary checkerboard. See \cite{EH,HZ} for the singular branch
+and its sharp H\"older behavior. For power multipliers, Abe,
+G\'omez-Serrano and Jeong~\cite[Section~1.3.3]{AGJ} discuss the
+angular cross at critical homogeneity.
+
+\paragraph{Power multipliers.}
+For periodic $m(r)=r^{2\alpha}$, $0<\alpha<1$, He and
+Kiselev~\cite[Theorem~1.1]{HK} give exponential growth of the
+running Hessian maximum or earlier breakdown. The recent preprints
+of Silvestre~\cite{Sil} and Xu~\cite{Xu} address singularity
+formation from smooth periodic data for $m(r)=r$ and $m(r)=r^\alpha$,
+$0<\alpha<1$, respectively. The proof by contradiction in \cite{Xu}
+leaves open whether the fixed point itself gives the failing datum
+and where the singularity occurs. The linear selection uses an
+indefinite quadratic form, monotone coefficients and endpoint
+conditions depending on frequency. Goel~\cite[Theorem~1.1]{Goel}
+also treats the periodic range $m(r)=r^\beta$, $0<\beta<1$.
+The proof of Lemma~2.1 there uses the integral of
+$(1+x^2)^{-(1+\beta)/2}$ over the line, which diverges as
+$\beta\downarrow0$.
+
+\subsection{How the strain is produced and used}
+
+Sections~\ref{sec:heat}--\ref{sec:time} give the operator bounds,
+local theory and continuation estimates. Section~\ref{sec:strain}
+determines the sign and leading coefficient of the kernel for
+$-\partial_1(V_m)_1$ even at small angles to the axes. For higher
+powers the differentiated heat kernels can change sign, but after
+rescaling the heat times their limiting radial moment is positive.
+
+In Section~\ref{sec:growth} the first component of the datum has
+transition width of order $M^{-1}$. A moving boundary argument
+bounds the integral deficit of the transported scalar from one by
+$C/M$ in a smaller fixed square. Outside radius $M^{-1/2}$ this
+costs only a lower order term in the strain. Inside that radius
+the sign suffices. A second component of width $b$ and amplitude
+comparable to $Mb$ marks a particle near the origin. We choose $b$
+after estimating spatial variation of the strain under a trial
+gradient bound.
+Incompressibility controls the product of the coordinates until
+the particle leaves a small square. An early exit forces enough
+horizontal contraction to give the desired gradient.
+
+Section~\ref{sec:steady} uses the low frequencies of the single
+logarithm. Its integrable stream kernel preserves order after two
+odd reflections. Monotone iteration gives an equilibrium on the
+quadrant. A distant cutoff produces a compact profile with a small
+transport error. Inserting an exact maximum of the horizontal
+derivative near the origin gives \eqref{eq:fixedcurve}.
+
+Three further results clarify the supply of material for the
+single logarithm.
+\begin{itemize}
+\item For a single odd-odd solution, Theorem~\ref{renew:travel}
+gives a continuation criterion using increments in the coordinate
+directions. If the strain at the origin becomes unbounded near a
+finite time, Theorem~\ref{renew:main} and
+Corollary~\ref{renew:nonempty} trace its supply back through
+arbitrarily many generations of sets of positive area in every
+final time interval. This is a necessary condition.
+Section~\ref{fill:sec} gives the forward construction of simultaneous
+filling described above.
+\item In Theorem~\ref{train:thm}, data depending on $n$ yield
+$k(n)\asymp\log\log n$ successive intervals of large strain
+supplied by disjoint annuli, with lower strain in between. One particle
+records the cumulative effect on the gradient. The entire sequence
+occurs during smooth existence in time $O(n^{\sigma-1})$ for a
+fixed amplitude exponent $0\le\sigma<1$.
+\item Theorems~\ref{transfer:thm} and~\ref{transfer:normal} give
+alternatives for data depending on a large integer $N$. Either the
+smooth lifespan ends by a time of order $(\log N)/N$, or within
+that time a band supplies strain at least $cN^2$ for an interval
+of length at least $c/N$. With nonnegative data in the first
+quadrant, $\log(1/|x_1x_2|)$ throughout the band exceeds its
+supremum over $\{f\ne0\}$ by at least $cN$. Allowing sign changes
+in that quadrant gives this gain in each coordinate depth
+$\log(1/|x_i|)$ over the larger of the two initial suprema.
+The proofs leave the alternatives undecided.
+\end{itemize}
+Section~\ref{sec:limits} explains the obstruction to a direct use
+of the thin strips of \cite{Xu}. Section~\ref{sec:formal} specifies
+the Lean proofs. They include the passage bounds for arbitrarily
+large initial slopes, the curve for every sufficiently large $M$
+at rate $d\asymp(\log M)^2$, and simultaneous filling. The
+interpolation of the initial slope on fixed support and the
+asymptotic coefficients in \eqref{eq:fixedrate} are analytic.

@@ -1,0 +1,94 @@
+% Copyright 2026 Jianuo Xu. Licensed under CC BY 4.0.
+\documentclass[11pt,letterpaper,oneside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.12in,headheight=15pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,microtype,xcolor}
+\definecolor{link}{RGB}{18,69,104}
+\usepackage[colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,
+  pdfauthor={Jianuo Xu},
+  pdftitle={Sharp time scales for gradient growth in logarithmically enhanced planar Euler equations}]{hyperref}
+\urlstyle{same}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.4em}
+\setlength{\parindent}{1.35em}
+\setcounter{tocdepth}{1}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Sclass}{\mathcal S(\R^2)}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\linf}[1]{\norm{#1}_{\infty}}
+\newcommand{\mone}{m^{(1)}}
+\newcommand{\mtwo}{m^{(2)}}
+\newcommand{\Ph}{\Phi}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\gradsize}{\mathcal M}
+\newcommand{\DQ}{\mathcal D}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\Thit}{\mathcal T}
+\newcommand{\code}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi\,\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv\,#1}}
+\title{\bfseries Sharp time scales for gradient growth\\[2pt]
+  in logarithmically enhanced planar Euler equations}
+\author{Jianuo Xu}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study an active scalar on the plane with the Biot--Savart law
+multiplied by a positive power of $\log(1+|\xi|^2)$ or
+$\log(1+\log(1+|\xi|^2))$. On fixed support and at unit
+amplitude we determine the fastest order of passage from a scalar
+gradient $M$ to $M^a$, $a>1$ fixed. At the single logarithm
+this time has order $1/\log M$. With arbitrary compact support,
+for every sufficiently large prescribed $M$ we find a rate
+$d\sim(\log M)^2/(2\pi)$. Given any $S,\varepsilon>0$, there are
+smooth data whose gradient stays between $M\e^{(d-\varepsilon)t}$
+and $M\e^{(d+\varepsilon)t}$ throughout $[0,S]$. We also construct
+smooth solutions in which $r$ dyadic squares in an initially vacant
+strip fill simultaneously and contribute strain at least $c r^2$
+for a time of order $1/r$. Each height range contains a new
+transition of length at most $C2^{-r}/M$. We trace signed
+contributions to their initial particles and give constructions with
+successive active annuli. Whether one smooth datum loses regularity
+in finite time at the single logarithm remains open here.
+\end{abstract}
+\begingroup
+\small\tableofcontents
+\endgroup
+\clearpage
+\input{01-introduction}
+\input{02-heat}
+\input{03-local}
+\input{04-time}
+\input{05-strain}
+\input{06-growth}
+\input{13-steady}
+\input{14-renewal}
+\input{18-filling}
+\input{15-trains}
+\input{17-transfer}
+\input{07-limits}
+\input{08-formal}
+\input{references}
+\end{document}

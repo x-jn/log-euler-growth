@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+"""Compare the independently compiled challenge and solution on local exports."""
+import json, os, pathlib, subprocess, sys
+allow_local = "--local-exports-on-macos" in sys.argv
+if allow_local:
+    if sys.platform != "darwin":
+        sys.exit("This option only applies to trusted exports on macOS.")
+    sys.argv.remove("--local-exports-on-macos")
+root = pathlib.Path(__file__).resolve().parents[1]
+os.chdir(root)
+work = root / (sys.argv[1] if len(sys.argv) > 1 else "private/work/compare")
+work.mkdir(parents=True,exist_ok=True)
+spec = json.loads((root/"comparator.json").read_text())
+args = [root/"scripts/test-lean","--lake"]
+# Include the primitive and quotient targets requested by Lake CLI/Check.lean
+# at the pinned Lean version, in the same order as compareIt.
+primitives = """Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod
+Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight
+String.ofList Char.ofNat List eagerReduce Nat String String.mk Char
+optParam autoParam semiOutParam outParam""".split()
+builtin = "Quot Quot.mk Quot.lift Quot.ind".split() if "Quot.sound" in spec["permitted_axioms"] else []
+paths = []
+for k in ["challenge","solution"]:
+    path = work/(k+".ndjson")
+    names = builtin + spec["theorem_names"] + spec["permitted_axioms"] + primitives + spec["definition_names"]
+    with path.open("wb") as f:
+        r = subprocess.run([*args,"env","leanexport",spec[k+"_module"],"--",*names],stdout=f)
+    print(k,"export",r.returncode,"bytes",path.stat().st_size,flush=True)
+    r.check_returncode()
+    if path.stat().st_size < 1000:
+        sys.exit("Empty export")
+    paths += ["--"+k+"-from-export",path]
+with (work/"result.json").open("wb") as f:
+    cmd = [*args,"comparator","--config","comparator.json",*paths,"--json"]
+    if allow_local:
+        cmd.append("--inadvisably-no-sandbox")
+    r = subprocess.run(cmd,stdout=f)
+print("comparator",r.returncode,flush=True)
+sys.exit(r.returncode)

@@ -1,0 +1,111 @@
+\section{Classical solutions on the plane}\label{sec:local}
+
+\begin{proposition}\label{prop:local}
+For $p\ge0$ and either family there is a unique maximal smooth
+solution with the regularity specified in Section~\ref{sec:intro}.
+If $T_*<\infty$, then $\limsup_{t\uparrow T_*}M(t)=\infty$.
+On every compact subinterval of existence the flow preserves area,
+$\theta(t)$ is the transport of $f$, and all the integrals
+$\int|\theta(t)|^a$ for $a>0$ and all superlevel measures
+$|\{|\theta(t)|>b\}|$ for $b>0$ are constant.
+\end{proposition}
+
+\begin{proof}
+Let $K$ denote the kernel of Lemma~\ref{lem:annular}, with $K_E$ used at
+$p=0$. Split it by a smooth cutoff equal to one on $B_1$ and supported
+on $B_2$. The inner part is integrable and every derivative of the
+outer part is bounded. Consequently, for $k\ge0$,
+\begin{equation}\label{eq:soft}
+ \linf{D^k V_m g}\le C_k(\linf{D^k g}+\norm{g}_1).
+\end{equation}
+Here $D^0g=g$. Derivatives fell on the scalar for the first part and on
+the kernel, including the cutoff, for the second. The velocity is
+divergence free by \eqref{eq:fourier}. Thus a smooth velocity of this
+form with bounded speed and Lipschitz seminorm on a compact interval
+generates a global-in-space flow of smooth diffeomorphisms. Its
+Jacobian determinant is one by the variational equation. Composition
+with the inverse flow solves the linear transport problem, proving the
+conservation assertions once a solution has been constructed.
+
+Start with $\theta^0(t)=f$ and transport $f$ to $\theta^{j+1}$ by
+$u^j=V_m\theta^j$. The common mass norm and amplitude give a common
+speed $U$ by \eqref{eq:soft}. Choose $B=2(1+\gradsize(f))$. The
+inductive hypothesis $\sup_t\gradsize(\theta^j(t))\le B$ gives
+\[
+ \gradsize(\theta^{j+1}(t))\le
+ \gradsize(f)\exp\!\big(C_1(\norm f_1+B)t\big).
+\]
+Choose the time $T>0$ so that the exponential is at most two.
+This gives a uniform first derivative bound and a common bound on
+$\norm{\nabla\theta^j(t)}_1$ by the same variational estimate and the
+area formula.
+
+For $k\ge2$ assume all lower derivatives bounded. In the equation for
+$D^k\theta^{j+1}$ the highest derivatives occur only in the products of
+$Du^j$ with $D^k\theta^{j+1}$ and $D^ku^j$ with $\nabla\theta^{j+1}$,
+with fixed contractions of tensor indices. Thus
+$H^j_k=\linf{D^k\theta^j}$ satisfies
+\[
+ H^{j+1}_k(t)\le H^0_k+C_k\int_0^t
+        (1+H^{j+1}_k(s)+H^j_k(s))\dd s.
+\]
+Apply Gronwall's inequality to the maximum over indices through any
+finite cutoff. This proves a bound independent of the cutoff on the
+same interval. The inverse characteristics move points by at most $UT$.
+All their derivatives of positive order are bounded uniformly, by
+successive differentiation of the backward equation and
+\eqref{eq:soft}. The chain rule applied to $f$ along these inverse
+maps now gives all weighted spatial bounds, since
+$1+|x|\le(1+C UT)(1+|X(0;t,x)|)$ for the backward characteristic
+$X(s;t,x)$.
+
+Put $E_j=\norm{\theta^{j+1}-\theta^j}_{L^1\cap L^\infty}$, with the
+sum norm. For $j\ge1$ the difference is transported by $u^j$ with
+zero initial value and source
+$-(u^j-u^{j-1})\cdot\nabla\theta^j$. Hence by \eqref{eq:soft},
+\[
+ E_j(t)\le C\int_0^t E_{j-1}(s)\dd s .
+\]
+Iteration gives a summable factorial bound. Spatial derivatives
+are equicontinuous in time by the transport equations, locally
+uniformly in space. Compactness on bounded sets, the weighted bounds
+with arbitrarily large weight, and uniqueness of the uniform limit
+give convergence in every spatial Schwartz seminorm, uniformly in
+time. Passing to the integral equation gives a single time derivative
+with the same spatial regularity. Iterating the equation gives joint
+smoothness since \eqref{eq:soft} also applies to time derivatives
+of the input. Applying the difference estimate to two solutions gives
+uniqueness on common intervals and continuous dependence in the
+Schwartz topology by the same compactness argument. The choice of
+$T$ uses only the mass norm and initial slope. Restarting proves the
+continuation assertion.
+\end{proof}
+
+If $R$ is reflection in a coordinate axis, then
+$V_m(-g\circ R)=R(V_mg)\circ R$ by the orthogonal identity in the
+proof of Lemma~\ref{lem:annular}. By uniqueness, oddness in either
+coordinate is preserved and the corresponding velocity component
+vanishes on that axis. With both symmetries the axes and quadrants
+are invariant under the flow. In particular $x_1x_2 f(x)\ge0$ propagates
+and $u(t,0)=0$.
+
+\begin{lemma}\label{lem:comparison}
+If $f,g\in\calA$ have smooth solutions $(\theta,u),(\eta,v)$, respectively,
+on $[0,T]$ and $[0,S]$ with $S\le T$, then
+\begin{equation}\label{eq:uniformComparison}
+ \linf{\eta(t)-\theta(t)}
+    \le \exp(C_R B t)\linf{g-f},\qquad t\le S ,
+\end{equation}
+where $B=\sup_{[0,T]} M(t)$ refers only to $\theta$.
+One can choose $R$ depending only on $T$ and the law.
+\end{lemma}
+
+\begin{proof}
+Both solutions have mass norm at most $16$ and amplitude at most one.
+By \eqref{eq:soft} there is a common speed $U$. Their supports lie in
+$[-R,R]^2$ with $R=2+UT$. The difference of velocities is bounded by
+$C_R\linf{\eta-\theta}$ by \eqref{eq:soft}. Along the flow of $v$ the
+derivative of $\eta-\theta$ is $(u-v)\cdot\nabla\theta$.
+Integrate and apply Gronwall's inequality.
+\end{proof}
+

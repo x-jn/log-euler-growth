@@ -1,0 +1,180 @@
+\section{The radial multipliers and their kernels}\label{sec:heat}
+
+We give two descriptions of the operator. Localization in frequency
+yields bounds with a small relative error in physical space. A heat
+representation also identifies the sign of the mixed derivative and
+works well for the formal proof. Both start with
+\[
+ F(q)=m(\sqrt q),\qquad P(q)=F(q)/q,\qquad q>0 .
+\]
+Here $P$ has argument $q=|\xi|^2$, while $P_m$ in \eqref{eq:P} is a
+function of a logarithmic length.
+
+\subsection{Frequency localization}
+
+\begin{lemma}\label{lem:annular}
+Let $p>0$ and let $m$ be either multiplier in \eqref{eq:families}.
+At the origin $F(q)=q^p(1+O(q))$ with a smooth positive quotient by
+$q^p$. For each integer $a\ge1$,
+\begin{equation}\label{eq:annular}
+ |(r\partial_r)^a m(r)|\le C_a m(r)
+ \begin{cases}
+ 1& (0<r\le\e^2),\\
+ 1/\log r& (r>\e^2).
+ \end{cases}
+\end{equation}
+For $\mtwo_p$ the second bound can be divided by $1+\log\log r$.
+With $K=\mathcal F^{-1}[\ii J\xi P(|\xi|^2)]$ we have
+$K(x)=-Jx\,k(|x|)$ for $x\ne0$.
+This is a locally integrable function, smooth off zero, and for every
+integer $a\ge0$,
+\begin{align}
+ |D^a K(x)|&\le C_a |x|^{-1-a}m(1/|x|),\label{eq:globalK}\\
+ D^a K(x)&=m(1/r)D^a K_E(x)
+     +O_a\left(\frac{m(1/r)}{r^{1+a}\log(1/r)}\right),
+      \quad r=|x|\downarrow0,\quad K_E(x)=-\frac{Jx}{2\pi r^2}.
+      \label{eq:asymK}
+\end{align}
+The derivatives in the main term of \eqref{eq:asymK} act only on $K_E$.
+For $\mtwo_p$ the error can again be divided by $1+\log\log(1/r)$.
+\end{lemma}
+
+\begin{proof}
+Write $b(q)=\log(1+q)$. The quotients $b(q)/q$ and $b(b(q))/q$
+extend analytically at zero with value one. For $s\ge2$,
+$b(\e^{2s})=2s+O(\e^{-2s})$ with the same error after any fixed
+positive number of differentiations of the difference.
+Thus the positive-order derivatives of $b(b(\e^{2s}))$ are
+$O_a(s^{-a})$. The chain rule gives \eqref{eq:annular} including its
+refinement. In particular $N$ is increasing, and, uniformly in $s\ge0$,
+\begin{equation}\label{eq:moderate}
+ N(s+u)\le C(1+u)^p N(s)\qquad(u\ge0).
+\end{equation}
+
+Choose a smooth radial partition of unity on the punctured plane
+with cutoffs $\chi(2^{-j}\xi)$ supported in
+$2^{j-1}\le|\xi|\le2^{j+1}$, $j\in\mathbb Z$. Denote the localized
+velocity kernel by $K_j$.
+Rescale frequency by $2^j$ and integrate by parts on the fixed
+annulus. For every $A>0$,
+\begin{equation}\label{eq:dyadic}
+ |D^a K_j(x)|\le C_{a,A}2^{(1+a)j}m(2^j)(1+2^j|x|)^{-A}.
+\end{equation}
+Before differentiation the sum converges uniformly over $j<0$ and
+in $L^1$ over $j\ge0$. Fourier transformation against Schwartz tests
+identifies the sum with $K$ on the entire plane. Orthogonal covariance
+of the radial factor and the identity $JO=(\det O)OJ$ imply its stated
+form. For \eqref{eq:globalK}, sum separately at $2^j r\le1$ and
+$2^jr>1$. In the first sum use monotonicity. In the second use
+$m(\lambda v)\le\lambda^{2p}m(v)$ for $\lambda\ge1$, by concavity of
+$b$ and of $b\circ b$ before raising to the power $p$. Take
+$A>2+a+2p$. The same proof for $m=1$ gives the Euler kernel. Its sign
+and normalization follow by integrating $J\nabla G_h$ for $h>0$, with
+$G_h(x)=(4\pi h)^{-1}\exp(-|x|^2/(4h))$. Indeed the integral of the
+absolute gradient is locally integrable in $x$, and the Fourier integral
+uses $\int_0^\infty |\xi|\e^{-h|\xi|^2}\dd h=|\xi|^{-1}$.
+
+To measure the error, fix $\lambda=1/r$ and put $s=\log\lambda$.
+On the rescaled annulus with frequency $\xi=\lambda 2^j\eta$,
+$1/2\le|\eta|\le2$, subtract the constant $m(\lambda)$ from
+$m(|\xi|)$. For $|j|\log2\le s/2$, \eqref{eq:annular} and the mean
+value theorem bound the difference and its required $\eta$ derivatives
+by $C_a m(\lambda)(1+|j|)/s$ for large $s$, with a further factor
+$(1+\log s)^{-1}$ for the double powers. Elsewhere use
+$C_a m(\lambda)(1+|j|)^p$ by monotonicity and \eqref{eq:moderate}.
+After division by $\lambda^{1+a}$ the kernels at $|x|=1/\lambda$
+have in addition the factor $2^{(1+a)j}(1+2^j)^{-A}$, as in
+\eqref{eq:dyadic}. The two tails are exponentially small in $s$.
+Summation gives \eqref{eq:asymK}.
+\end{proof}
+
+In particular $D^aK(x)=O_a(|x|^{-1-a-2p})$ for $|x|\ge1$.
+The velocity kernel is integrable at infinity when $p>1/2$ and
+$DK$ is integrable there for every $p>0$. Thus for the smaller
+exponents one can place the undifferentiated far field against
+the mass of the scalar and still use just the amplitude at large
+distances for its derivative.
+
+\subsection{Positive measures of heat times}
+
+\begin{proposition}\label{prop:heat}
+Among integers $n\ge0$ for which there exists a positive Borel
+measure $\mu$ on $(0,\infty)$ with
+\begin{equation}\label{eq:law}
+ P(q)=\int_{(0,\infty)}(hq)^n\e^{-hq}\dd\mu(h)
+       \quad(0<q<\infty),
+\end{equation}
+the least is $\lceil p\rceil-1$. For any such representation and
+$n+s>0$ one has, including the value $+\infty$,
+\begin{equation}\label{eq:mellin}
+ \Gamma(n+s)\int h^{-s}\dd\mu(h)
+     =\int_0^\infty q^{s-2}F(q)\dd q.
+\end{equation}
+The integrals are finite precisely when $1-p<s<1$ in this range.
+\end{proposition}
+
+\begin{proof}
+Divide \eqref{eq:law} by $q^n$. The resulting Laplace transform is
+positive and nonincreasing, whereas $q^{-n}P(q)\sim q^{p-1-n}$ as
+$q\downarrow0$. This excludes $n<p-1$. Local finiteness on compact
+subintervals of $(0,\infty)$ also follows from \eqref{eq:law}.
+
+Write $B=b$ or $b\circ b$. For $0<d\le1$ we first represent $B(q)^d/q$
+as a Laplace transform. For $a>0$ we use
+\[
+ \e^{-a b(q)}=\frac1{\Gamma(a)}
+     \int_0^\infty h^{a-1}\e^{-h}\e^{-hq}\dd h .
+\]
+Applying this identity twice represents $\e^{-a b(b(q))}$ as well.
+The factors of $B'(q)$ are $(1+q)^{-1}$ and, in the second case,
+$(1+b(q))^{-1}$. Each is a Laplace transform of a positive measure
+on $(0,\infty)$. If $d<1$, insert
+\[
+ B(q)^{d-1}=\frac1{\Gamma(1-d)}
+        \int_0^\infty a^{-d}\e^{-a B(q)}\dd a.
+\]
+It follows by products and addition of the heat times that
+$dB(q)^{d-1}B'(q)=\int\e^{-hq}\dd\nu_d(h)$, including $d=1$ by
+omitting the last factor. In this notation $d$ is a scalar exponent.
+Integrating the derivative of $B^d$ from zero to $q$ and dividing
+by $q$ gives the transform of the image of
+$\dd\nu_d(h)\dd v$, $0<v<1$, by $(h,v)\mapsto hv$.
+All integrands in these steps are nonnegative, and the integral
+of the derivative at zero exists as an improper integral.
+
+Set $n=\lceil p\rceil-1$ and $d=p-n$. The product of one transform
+for $d$ and $n$ transforms for $1$ represents
+$B(q)^p/q^{n+1}$ as a Laplace transform with positive measure $\nu$.
+Take $\dd\mu(h)=h^{-n}\dd\nu(h)$ to get \eqref{eq:law}.
+Multiplication by $q^{s-1}$ and Tonelli's theorem give \eqref{eq:mellin}.
+The endpoint tests use $F(q)\sim q^p$ at zero, slow growth at
+infinity and $F(q)\ge F(1)>0$ for $q\ge1$.
+\end{proof}
+
+The profile at time $h$ is
+\[
+ K_{n,h}(x)=h^n(-\Delta)^n J\nabla G_h(x)
+     =h^{-3/2}K_{n,1}(x/\sqrt h).
+\]
+Thus its $L^1$, $L^\infty$ and gradient $L^1$ norms are bounded
+respectively by $C_n h^{-1/2}$, $C_n h^{-3/2}$ and $C_n h^{-1}$.
+For $1-p<s<1$ with $s\ge1/2$ these estimates imply
+\begin{equation}\label{eq:heatbound}
+ \int |K_{n,h}(x-y)|\,|f(y)|\dd y
+   \le C_n\min\{h^{-1/2}\linf f,h^{-3/2}\norm f_1\}
+   \le C_n h^{-s}(\linf f+\norm f_1).
+\end{equation}
+On the left of \eqref{eq:heatbound} the integration is over $\R^2$.
+On integrating in $h$, \eqref{eq:mellin} gives absolute convergence.
+For Schwartz $f$ the Fourier pairing can also be integrated absolutely
+in $h$ by \eqref{eq:law}, using $|\xi|P(|\xi|^2)|\widehat f(\xi)|$.
+This proves the agreement with \eqref{eq:fourier} including the sign.
+
+At a single logarithm there is also a useful elementary check.
+Since $P(q)=\int_0^1(1+vq)^{-1}\dd v$,
+\[
+ \dd\mu(h)=\int_0^1 \e^{-h/v}\frac{\dd v}v\,\dd h,\qquad n=0 .
+\]
+Its moment $\int h^{-1/2}\dd\mu=2\sqrt\pi$ controls the entire velocity
+kernel in $L^1$. For general powers \eqref{eq:mellin} shows exactly
+why this choice of moment stops working at $p=1/2$.

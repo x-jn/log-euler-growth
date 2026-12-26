@@ -1,0 +1,200 @@
+\section{Growth along the solution}\label{sec:growth}
+
+\subsection{A deficit that survives transport}
+
+For $s>0$ write $Q_s=[0,s]^2$. Fix an inverse width $M_0\ge2$ and
+a finer inverse width $M_1\ge M_0$. With \eqref{eq:profiles} set
+\begin{equation}\label{eq:data}
+ b=M_1^{-1},\qquad \lambda=M_0 b,\qquad
+ f=(1-\lambda)f_{M_0}+\lambda f_{M_1} .
+\end{equation}
+For the formal construction take $M_0=2^{4n+3}$ and $M_1=2^J$.
+The transition in that construction is Mathlib's smooth transition,
+which also has the properties used in \eqref{eq:profiles}.
+In either case $f\in\calA$ and, for an absolute constant $C$ once
+the transition is fixed,
+\begin{align}
+ f(b,b)&\ge M_0 b,\qquad M_0\le M=\gradsize(f)\le C M_0,
+       \label{eq:slope-data}\\
+ \int_{Q_1}(1-f)\dd x&\le 2/M_0 .\label{eq:deficit}
+\end{align}
+Indeed the value of $f_{M_1}$ at the marker is one and the other component
+is nonnegative there. Compare with $(0,b)$ for the lower slope bound.
+Each summand has slope bounded by a constant times $M_0$.
+The deficit vanishes outside two strips of width $1/M_0$ in $Q_1$
+and is at most one inside.
+
+\begin{lemma}\label{lem:square}
+There is $\tau>0$ depending only on $m$ such that, at every smooth
+time $t\le\tau$ for \eqref{eq:data},
+\begin{equation}\label{eq:persist}
+ \int_{Q_{1/2}}(1-\theta(t,x))\dd x\le2/M_0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \eqref{eq:soft} fix a speed bound $U>0$ for mass norm at most $16$
+and amplitude at most one. Set $\tau=1/(2U)$. For a given such $t$,
+integrate the nonnegative transported function $1-\theta$ over
+$Q_{s(v)}$ where $s(v)=1/2+U(t-v)$ for $0\le v\le t$.
+On the axes the normal velocity vanishes. On each of the two other
+sides the derivative of the integral contributes
+$\int (s'(v)-u\cdot n)(1-\theta)$, where $n$ is the outer normal.
+These terms are nonpositive. Since $s(0)\le1$, \eqref{eq:deficit}
+proves \eqref{eq:persist}.
+\end{proof}
+
+\begin{proposition}\label{prop:supply}
+Uniformly for all $M_1\ge M_0$ and all smooth times $t\le\tau$,
+\begin{equation}\label{eq:center}
+ -\partial_1u_1(t,0)\ge
+        \DQ(\tfrac12\log M_0)-C_m N(\log M_0).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Choose $r_0\in(0,1/2)$ such that $h_*>0$ on $(0,r_0]$.
+The scalar is odd across each axis and nonnegative in the first
+quadrant. In \eqref{eq:mixed} the entire disk of radius $r_0$
+therefore contributes nonnegatively. The part outside this disk
+costs at most $C_m\norm{\theta(t)}_1$. Restrict the lower bound
+inside the disk to $M_0^{-1/2}\le r\le r_0$ for large $M_0$.
+The full signed constant pattern gives
+$\DQ(\tfrac12\log M_0)+O_m(N(\log M_0))$
+by the angular integration of Proposition~\ref{prop:sharp}.
+On this annulus $\sup |H(z)|\le C_m M_0 N(\log M_0)$, where $H(z)$
+is the kernel in \eqref{eq:h}. The loss from replacing the pattern
+by $\theta$ is at most this supremum times $8/M_0$, by
+\eqref{eq:persist} and reflection. This proves \eqref{eq:center}.
+For bounded $M_0$ enlarge the constant.
+\end{proof}
+
+There is a useful version with rectangles only. Take $M_0=2^{4n+3}$.
+For $n\le j<2n$ put $w=2^{-j-1}$ and use the disjoint squares
+$(w,2w)^2$. Each lies in $Q_{1/2}$ and has integral of $\theta$ at
+least $w^2/2$, since $2/M_0\le w^2/2$ even on the smallest square.
+There $q\ge1/(2w^2)$ and $z_1z_2\ge w^2$. For $n$ large,
+$d(q)\ge1/2$. Formula \eqref{eq:angular} gives a contribution of at
+least $m(2^n)/(256\pi)$ per square. The possible negative contribution
+outside the sign disk costs a fixed multiple of the mass norm,
+paid once. This gives
+\begin{equation}\label{eq:block}
+ -\partial_1 u_1(t,0)\ge 2d_n,\qquad d_n=\frac{n\,m(2^n)}{1024\pi}
+\end{equation}
+for all sufficiently large $n$, uniformly in the fine width.
+This version requires no rate in $d(q)\to1$.
+
+\subsection{Observations before a possible loss of smoothness}
+
+\begin{proof}[Proof of Theorem~\ref{thm:records}]
+Fix $\eps\in(0,1)$. Write $D_0=\DQ(\tfrac12\log M_0)$,
+$d=(1-\eps/2)D_0$ and $\sigma=\eps D_0/4$. Since
+$N(\log M_0)=o(D_0)$, Proposition~\ref{prop:supply} gives central
+compression at least $d+\sigma$ for large $M_0$.
+Fix the trial bound $B_*=M_0\e^{d\tau}$.
+By Lemma~\ref{lem:window} choose $R>0$ such that, whenever the
+slope is at most $B_*$, the horizontal compression
+$a(t,x)=-\partial_1u_1(t,x)$ differs from $a(t,0)$ by at most
+$\sigma$ on $|x|_\square\le R$. Only now choose $M_1$ large enough
+that
+\begin{equation}\label{eq:core}
+ b\exp((d+2\sigma)\tau)<R .
+\end{equation}
+All parameters are independent of the observation time $T\in(0,\tau]$.
+
+If $T\ge T_*(f)$, some earlier smooth time has slope above $B_*$
+by Proposition~\ref{prop:local}. The same conclusion suffices if
+the solution exists through $T$ but the slope exceeds $B_*$ on
+$[0,T]$. We may therefore suppose it stays below or at the bound
+throughout this interval.
+
+Let $(X(t),Y(t))$ be the characteristic from $(b,b)$, stopped at the
+first exit from the open square $|x|_\square<R$ or at time $T$.
+The coordinates stay positive. On this segment,
+\[
+ \frac{X'}X=-\frac1X\int_0^X a(t,s,Y)\dd s\le-d,\qquad
+ \frac{Y'}Y=\frac1Y\int_0^Y a(t,X,s)\dd s .
+\]
+Here $a(t,s,Y)$ means $a(t,(s,Y))$. The second identity uses
+incompressibility. Both averages differ from the central value by
+at most $\sigma$. At the stopping time $r$ we therefore have
+\[
+ X(r)\le b\e^{-dr},\qquad X(r)Y(r)\le b^2\e^{2\sigma r}.
+\]
+If $r<T$ then $Y(r)=R$, so \eqref{eq:core} implies
+$X(r)\le b\e^{-dT}$, also true when $r=T$. Since $\theta$ vanishes
+on the vertical axis, transport of the value at the marker gives
+\begin{equation}\label{eq:readout}
+ M(r)\ge \frac{f(b,b)}{X(r)}\ge M_0\e^{dT}.
+\end{equation}
+Finally $\log M=\log M_0+O(1)$ by \eqref{eq:slope-data}, so
+$d\ge(1-\eps)\DQ(\tfrac12\log M)$ for large $M_0$.
+The two asserted asymptotics for $\DQ(\tfrac12\log M)$ follow by
+integrating $N(s)\sim(2s)^p$ or $N(s)\sim(\log s)^p$, respectively.
+Choosing any one fixed $\eps$ gives \eqref{eq:growth}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:times} and Theorem~\ref{thm:single}]
+Set $L_0=\log M>1$. If $M^a$ is attained at time $T$, then
+\eqref{eq:sep} with $A=1$ gives
+\begin{equation}\label{eq:passage}
+ C_m T\ge\int_{1+L_0}^{1+aL_0}\frac{\dd z}{P_m(z)}
+       \ge\frac{(a-1)L_0}{P_m(1+a)P_m(L_0)} .
+\end{equation}
+Indeed $P_m$ is increasing and submultiplicative on $[1,\infty)$,
+using $1+\log(x y)\le(1+\log x)(1+\log y)$ there.
+For the single logarithm at exponent one the integral equals
+$(a-1)L_0/((1+L_0)(1+aL_0))$, at least
+$(a-1)/(2(1+a)L_0)$.
+
+For the reverse bound let $M$ run through the slopes in
+Theorem~\ref{thm:records}. At sufficiently large $M$ the window
+\[
+ T=\frac{(a-1)L_0+\log C}{c P_m(L_0)}
+\]
+is positive and at most $\tau$, since $P_m(L_0)/L_0\to\infty$.
+The gradient reaches $M^a$ by a smooth time in this window.
+Continuity of the slope follows from continuity in the Schwartz
+topology. The first such time is thus positive, with equality at that
+time and strict inequality at all earlier times. For each fixed $a$
+increase the initial scale until $\log C\le(a-1)L_0$.
+This proves also the upper bound with $C_m(a-1)L_0/P_m(L_0)$.
+\end{proof}
+
+\subsection{Persistence up to a fixed smooth time}
+
+\begin{proposition}\label{prop:persist}
+Fix $\eps\in(0,1)$. For all sufficiently large $M_0$, take any
+$0<T\le\tau$ such that the single coarse profile $f_{M_0}$ has a
+smooth solution through $T$. Then for every sufficiently large $M_1$
+the data \eqref{eq:data} have a smooth solution through $T$ and satisfy
+\begin{equation}\label{eq:pointwise}
+ M(t)\ge\frac M C\exp\!\left((1-\eps)t\DQ(\tfrac12\log M)\right)
+ \qquad(0\le t\le T).
+\end{equation}
+The lower threshold for $M_1$ may depend on the coarse solution
+through $T$. The threshold for $M_0$ is independent of $T$.
+\end{proposition}
+
+\begin{proof}
+Fix a coarse solution and use \eqref{eq:slope-data}. As $M_1\to\infty$
+the data converge uniformly to $f_{M_0}$ with slopes bounded by
+$C M_0$. Proposition~\ref{prop:stable} gives existence on $[0,T]$
+and uniform bounds $D$ and $L$ on the scalar slopes and velocity
+Lipschitz seminorms, respectively. Use $D$ in Lemma~\ref{lem:window}
+to choose $R$ as in the proof of Theorem~\ref{thm:records}. The
+constants $D,L,R$ do not depend on $M_1$ once it is large enough.
+Take $b\e^{LT}<R$. Since the origin is stationary,
+$|(X(t),Y(t))|_\square\le b\e^{Lt}<R$ throughout. Hence
+$X(t)\le b\e^{-dt}$ throughout. Apply the comparison with the
+vertical axis at each time as in \eqref{eq:readout}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:alternative}]
+Write $T_n=T_*(f_{2^{4n+3}})$. If $\limsup_n T_n>0$, take
+$\tau_0\in(0,\tau]$ strictly smaller than this upper limit. Apply
+Proposition~\ref{prop:persist} at $T=\tau_0$ on the unbounded
+subsequence with $T_n>\tau_0$. Otherwise $T_n\to0$ and for each
+$\eta>0$ all sufficiently large $n$ have $0<T_n<\eta$.
+Proposition~\ref{prop:local} and Theorem~\ref{thm:continuation}
+give a genuine loss of smoothness in that case. In the global range
+all $T_n$ are infinite and we can take $\tau_0=\tau$.
+\end{proof}

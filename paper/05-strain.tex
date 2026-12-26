@@ -1,0 +1,193 @@
+\section{Mixed derivatives and angular strain}\label{sec:strain}
+
+\subsection{The exact sign at small radii}
+
+Define
+\begin{equation}\label{eq:h}
+ h_*(r)=-k'(r)/r,\qquad
+ H(x)=x_1x_2 h_*(|x|),\qquad r>0,\quad x\ne0.
+\end{equation}
+We assign the value zero to $H(0)$. Since $K_1=x_2 k(|x|)$, we have
+$-\partial_1K_1=H$ off zero. Evaluate \eqref{eq:asymK} for $K_2$
+and its first two horizontal derivatives on the positive horizontal
+axis. Using $k(r)=-K_2(r,0)/r$ gives
+\begin{equation}\label{eq:hr}
+ h_*(r)=\frac{m(1/r)}{\pi r^4}(1+O(1/\log(1/r))),\qquad
+ \frac{r h_*'(r)}{h_*(r)}\longrightarrow-4 .
+\end{equation}
+The first error has the additional factor of Lemma~\ref{lem:annular}
+for $\mtwo_p$. In particular $H$ has the sign of $x_1x_2$ throughout
+a punctured disk, even at arbitrarily small angles with an axis.
+For the single logarithm positivity of the radial factor holds at
+every distance, by the order zero representation and the formula
+for $J\nabla G_h$.
+
+\begin{proposition}\label{prop:mixed}
+For each positive power in \eqref{eq:families} there is a bounded
+$d:(0,\infty)\to\R$ with $d(q)\to1$ as $q\to\infty$ such that
+\begin{equation}\label{eq:angular}
+ H(z)=\frac{z_1z_2 q^2}{16\pi}\,m(\sqrt q)\,d(q),
+ \qquad q=4/|z|^2.
+\end{equation}
+For every Schwartz $g$ with $g(0)=0$,
+\begin{equation}\label{eq:mixed}
+ -\partial_1(V_m g)_1(0)=\int_{\R^2} H(z)g(z)\dd z ,
+\end{equation}
+and this integral is absolutely convergent.
+\end{proposition}
+\begin{proof}
+Take $d(4/r^2)=\pi r^4 h_*(r)/m(2/r)$. The estimates
+\eqref{eq:globalK} and \eqref{eq:hr} give the bound and the limit.
+In \eqref{eq:mixed} first put the derivative on $g$. Integration by
+parts outside a disk of radius $\rho$ costs a boundary term bounded
+by $C\rho m(1/\rho)\gradsize(g)$ because $g(0)=0$. This tends to
+zero. Near zero the absolute radial integral is bounded by a
+constant times $\int_0^1 m(1/r)\dd r<\infty$, using the same
+vanishing. At infinity we have $|H(z)|\le C|z|^{-2-2p}$.
+\end{proof}
+
+\subsection{An independent heat proof of the limiting coefficient}
+
+The argument here records the signed calculation used in Lean.
+For $q>0$ let $\nu_q$ be the image of $q\mu/F(q)$ under $h\mapsto hq$.
+Equation \eqref{eq:law} gives
+\begin{equation}\label{eq:rescale}
+ \int t^n\e^{-vt}\dd\nu_q(t)=\frac{F(qv)}{v^{n+1}F(q)},\qquad v>0 .
+\end{equation}
+Let $w_n(t)=t^n/(1+t)^{n+2}$. For every nonnegative integer $b$,
+\begin{align*}
+ \int w_n(t)\e^{-bt}\dd\nu_q(t)
+ &=\frac1{(n+1)!}\int_0^\infty
+       \frac{v^{n+1}\e^{-v}F(q(v+b))}{(v+b)^{n+1}F(q)}\dd v\\
+ &\longrightarrow \frac1{n!}\int_0^\infty w_n(t)\e^{-bt}\dd t .
+\end{align*}
+Indeed $F(q(v+b))/F(q)\to1$ pointwise, and this ratio is at most
+$\max(1,(v+b)^p)$ by the same concavity argument as above.
+The last equality of the limiting expressions follows by integrating
+$t^n\e^{-(v+b)t}$ first. In particular the total weighted masses are
+bounded. Approximation by polynomials in $\e^{-t}$ now proves
+\begin{equation}\label{eq:test}
+ \int w_n(t)\phi(t)\dd\nu_q(t)\longrightarrow
+       \frac1{n!}\int_0^\infty w_n(t)\phi(t)\dd t
+\end{equation}
+for every continuous $\phi$ with finite limits at both ends of the
+positive half-line. To see this, extend $x\mapsto\phi(-\log x)$
+continuously to $[0,1]$ and bound both approximation errors by the
+uniform error times the respective masses.
+
+For $z\ne0$ and $q=4/|z|^2$,
+\begin{equation}\label{eq:profile}
+ -\partial_1(K_{n,h})_1(z)=
+  \frac{z_1z_2 q^3}{16\pi}R_n(hq),\quad
+ R_0(t)=t^{-3}\e^{-1/t},\quad R_{n+1}=nR_n-t R'_n .
+\end{equation}
+This follows by differentiating the Gaussian at order zero, then
+using $K_{n+1,h}=nK_{n,h}-h\partial_h K_{n,h}$. Each $R_n$ is
+$R_0$ times a polynomial in $1/t$. Thus $R_n/w_n$ tends to zero at
+both ends and integration by parts gives
+$\int_0^\infty R_{n+1}=(n+1)\int_0^\infty R_n$.
+Since $\int R_0=1$, \eqref{eq:test} implies
+\[
+ d(q)=\int R_n(t)\dd\nu_q(t)\longrightarrow1 .
+\]
+The same uniform bound on the weighted mass for all $q>0$ proves
+boundedness of this formula. Differentiation inside the heat integral
+away from zero is justified by Gaussian decay at small heat times
+and the factor $h^{-2}$ at large times, using \eqref{eq:mellin}.
+For the pairing with $g(0)=0$, at $h\le1$ use
+$\int |z|\,|DK_{n,h}(z)|\dd z\le C h^{-1/2}$, and at $h\ge1$ use
+$\norm{DK_{n,h}}_1\le C h^{-1}$. Both are dominated in the required
+ranges by $C h^{-s}$ for $\max(1-p,1/2)<s<1$. This verifies the
+exchange of integrals. In particular \eqref{eq:angular} does not
+require an assertion that $R_n$ has a fixed sign for $n>0$.
+
+\subsection{The leading angular constant}
+
+For $p>0$ the angular calculation also gives an upper bound without
+reflection assumptions. Denote Euclidean operator norms by
+$|\cdot|_{\rm op}$ and put $\mathrm{Sym}\,B=(B+B^\top)/2$.
+For a nonzero Schwartz field $g$, set
+$D=\sup g-\inf g$ and $\ell=\max(1,\log(\linf{\nabla g}/D))$,
+using the Euclidean length of the gradient.
+
+\begin{proposition}\label{prop:sharp}
+For $p>0$ and $u=V_mg$,
+\begin{equation}\label{eq:angular-upper}
+ \sup_x|\mathrm{Sym}\,Du(x)|_{\rm op}
+ \le\frac{D}{\pi}\int_0^\ell N(s)\dd s+C_m D N(\ell).
+\end{equation}
+In particular every smooth solution with finite $T_*$ satisfies,
+at all sufficiently late times,
+\begin{equation}\label{eq:sharp-life}
+ \int_{\ell(t)}^\infty\frac{\dd z}{A_D(z)}
+ \le T_*-t+\frac{C_m}{D\,\ell(t) N(\ell(t))},\qquad
+ A_D(z)=\frac D\pi\int_0^z N(s)\dd s .
+\end{equation}
+For $m=\mone_p$ this implies
+\begin{equation}\label{eq:single-limit}
+ \liminf_{t\uparrow T_*}(T_*-t)(\log M(t))^p
+       \ge\frac{\pi(1+p)}{2^p p D}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For a Euclidean unit vector $e$ use coordinates with axes $e,Je$
+centered at $x$. Bound $-e^\top Du(x)e$. In the disk of radius
+$\rho=\exp(-\ell)$ use the derivative of $g$, at cost
+$C\linf{\nabla g}\rho m(1/\rho)\le C D N(\ell)$, by
+\eqref{eq:globalK} and \eqref{eq:moderate}. Transfer the derivative
+to the kernel outside, paying at most $C D N(\ell)$ on the boundary,
+since $\linf g\le D$. At $r\ge1$ the derivative is integrable.
+At $\rho\le r\le1$ the kernel is given by \eqref{eq:h} in the chosen
+coordinates. On each circle subtract $(\sup g+\inf g)/2$, whose
+integral against $z_1z_2$ vanishes. The angular integral of
+$|\cos\phi\sin\phi|$ over a full turn is two. This gives the first
+term of \eqref{eq:angular-upper}. By \eqref{eq:hr} the error in the
+radial integral is bounded by $C D$ times
+\[
+ 1+\int_2^{\max(2,\ell)}
+ \begin{cases}
+  N(s)/s & (m=\mone_p),\\
+  N(s)/(s(1+\log s)) & (m=\mtwo_p)
+ \end{cases}
+ \dd s\ \le C_m N(\ell).
+\]
+The same bound applies to the opposite sign of the quadratic form,
+so the spectral characterization of the symmetric norm gives
+\eqref{eq:angular-upper}.
+
+In the Euclidean squared-gradient equation only $\mathrm{Sym}\,Du$
+contributes. Consequently
+$\ell'\le A_D(\ell)+C_m D N(\ell)$ almost everywhere.
+The oscillation $D$ is preserved by transport. Integrating to the
+maximal time and using $A_D(z)\asymp DzN(z)$ for $z\ge1$ bounds the
+difference between the two tail integrals by
+$C_m\int_\ell^\infty (Dz^2N(z))^{-1}\dd z$. This proves
+\eqref{eq:sharp-life}. Since
+$A_D(z)\sim D2^p z^{1+p}/(\pi(1+p))$ for the single powers, and
+$\ell(t)=\log M(t)+O_f(1)$ at large gradients,
+\eqref{eq:single-limit} follows.
+\end{proof}
+
+The leading coefficient in \eqref{eq:angular-upper} can be reached
+as a spatial estimate. Let $b_0$ be a fixed smooth transition from
+zero on $(-\infty,0]$ to one on $[1,\infty)$ with $0\le b_0\le1$,
+and set
+\begin{equation}\label{eq:profiles}
+ h_M(y)=b_0(My)b_0(2-y),\quad
+ a_M(y)=h_M(y)-h_M(-y),\quad
+ f_M(x)=a_M(x_1)a_M(x_2),\qquad M\ge2 .
+\end{equation}
+The subscript $M$ in this display denotes inverse width.
+The actual slope lies between $M$ and $C M$. Indeed $a_M(1/M)=1$,
+$a_M(0)=0$, and the differentiated profile is bounded by $C M$.
+The oscillation is two. On a circle of radius $r\in[1/M,1]$ the
+only loss from the signed constant pattern occurs where
+$|\sin\phi|$ or $|\cos\phi|$ is smaller than $1/(Mr)$.
+The lost weighted angular integral is $O((Mr)^{-2})$. Its radial
+cost is $O(m(M))$. Below $1/M$ use the slope bound, and beyond one use
+absolute convergence. Formula \eqref{eq:mixed} yields
+\begin{equation}\label{eq:instant}
+ -\partial_1(V_m f_M)_1(0)=\DQ(\log M)+O_m(m(M)).
+\end{equation}
+Attainment at a single time does not give a persistent estimate.

@@ -1,0 +1,550 @@
+% Copyright 2026 Jianuo Xu. Licensed under CC BY 4.0.
+\section{Which particles can supply the strain?}\label{sec:renewal}
+
+Here $m(r)=\log(1+r^2)$. Let $\theta$ be a smooth solution on
+$[0,T)$, $0<T<\infty$, from an odd-odd Schwartz datum $f$.
+In this section the signs in the open first quadrant $Q$ are arbitrary.
+Fix $A\ge\max(1,\linf f)$. All the trajectories, scalar values and
+velocities in the results below refer to this one solution. We use
+$T$ as a comparison endpoint. The conclusions apply also on a
+regular interval, in which case some of the selected sets can be empty.
+
+\subsection{A material estimate for the product of the coordinates}
+
+For $x\in Q$ put
+\begin{equation}\label{renew:height}
+ d=\min(x_1,x_2),\quad R=|x|_\square,\quad
+ H(x)=1+\sum_{i=1}^2\big(2\log(1+x_i)-\log x_i\big).
+\end{equation}
+Thus $H\ge 1+\sum_i|\log x_i|$ and $H$ differs from
+$1+\log(1/(x_1x_2))$ by a bounded amount in the unit square. In
+particular $H\ge 1+\log(R/d)$. The common diagonal strain
+$(-\sigma x_1,\sigma x_2)$ cancels from the derivative of
+$\log(x_1x_2)$. We will measure the error in this cancellation.
+
+For a field $g$ and $K\ge1$ consider the following test at $x$.
+Write $i$ for the long coordinate and $j$ for the short one, with
+either choice at a tie. If $R\le Kd$ the test passes automatically.
+Otherwise require
+\begin{equation}\label{renew:probe}
+ R\,|g(w+z)-g(w+z_j e_j)|\le K|z|_\square
+ \quad( w=R e_i+b e_j,\ 0\le b\le d,\ |z|_\square\le R).
+\end{equation}
+Only a difference in the long direction occurs. The whole test follows
+from the two inequalities
+\begin{equation}\label{renew:tangent}
+ |y_i|\,|g(y+r e_i)-g(y)|\le K |r|
+ \qquad (y\in\R^2,\ |y_j|\le 2|y_i|,\ r\in\R,\ i\ne j).
+\end{equation}
+We call the version with the cone restrictions dropped the
+\emph{relative increment bound}.
+
+\begin{theorem}\label{renew:travel}
+Set $C_*=16384\e+16\sqrt\pi$. For a first-quadrant characteristic
+$X$, write $H_s=H(X(s))$. Whenever the test \eqref{renew:probe}
+passes at $X(s)$ for $g=\theta(s)$ and $K=\e^G$, $G\ge1$, one has
+\begin{equation}\label{renew:rate}
+ H_s'\le C_* A G H_s.
+\end{equation}
+In particular $H_s'\le C_* A H_s^2$ always. There is a constant
+$B_0\ge A$ depending on $f,A$ such that for every continuous
+$G\ge1$ passing this test along $X$ on $[0,t]$,
+\begin{equation}\label{renew:travelbound}
+ |\theta(t,X(t))|\le B_0
+    \exp\left(-H_t\exp\left[-C_*A\int_0^t G(s)\dd s\right]\right).
+\end{equation}
+If \eqref{renew:tangent} holds throughout $[0,T)$ with
+$K(s)=\e^{G(s)}$ and $\int_0^T G<\infty$, the scalar retains
+positive power decay at both axes, uniformly in time.
+If the relative increment bound holds on $[0,t]$, then
+\begin{equation}\label{renew:expense}
+ 1+\log^+ M(t)\le C_f\exp\left(C_f\int_0^t G(s)\dd s\right)
+\end{equation}
+with $C_f$ independent of the interval and of the budget. Thus the
+relative increment bound with an integrable $G$ on $[0,T)$ assures
+smooth continuation across $T$.
+\end{theorem}
+
+\begin{proof}
+Use heat time $h$ and write $\ell=\sqrt h$. By
+Proposition~\ref{prop:heat} the velocity is the integral of
+\[
+ V_h g(x)=\int_{\R^2} g(x-z)\frac{(z_2,-z_1)}{8\pi h^2}
+                      \e^{-|z|^2/(4h)}\dd z
+\]
+against $\rho(h)\dd h$, where
+$\rho(h)=\int_h^\infty\e^{-v}\dd v/v$.
+An equivalent integral is over $(\alpha,v)\in(0,1)\times(0,\infty)$
+with $h=\alpha v$ and weight $\e^{-v}$. We will use
+\begin{align}
+ B_h(z)&=\frac{z_1z_2}{16\pi h^3}\e^{-|z|^2/(4h)},&
+ D_h g(w)&=\int_{\R^2}g(w+z)B_h(z)\dd z.\label{renew:mixed}
+\end{align}
+For $\linf g\le A$ the following generous bounds follow by scaling,
+separating Gaussian moments and using $q\e^{-q}\le1$ for $q\ge0$.
+\[
+ \linf{V_h g}\le 2A/\ell,\quad
+ h\|B_h\|_1\le100,\quad
+ h\int|z|_\square|B_h(z)|\dd z\le100\ell,\quad
+ |B_h|\le h^{-2}.
+\]
+The same calculation on one more derivative gives
+$\sum_i\|\partial_iB_h\|_1\le 256h^{-3/2}$. The mixed derivatives
+have opposite signs in the two diagonal entries. By oddness and the
+mean value theorem there are $a\in[0,x_1]$, $b\in[0,x_2]$ with
+\[
+ (V_hg)_1(x)/x_1=-D_hg(a,x_2),\qquad
+ (V_hg)_2(x)/x_2= D_hg(x_1,b).
+\]
+Write $J_h=-h\sum_i(V_hg)_i(x)/x_i$. The two test points are at
+distance at most $R$ in the maximum norm. Translating the kernel
+and using the last derivative estimate shows that
+$|J_h|\le256A\min(1,R/\ell)$. The speed bound gives
+$|J_h|\le4A\ell/d$. If $R>Kd$, estimate the short-coordinate term
+by subtracting $g(w+z_j e_j)$ in \eqref{renew:mixed}. Its integral
+against $B_h$ vanishes. The resulting difference is bounded by
+$2AK|z|_\square/R$, including $|z|_\square>R$. Estimate the long
+term by speed. If $R\le Kd$, use the bound with $d$ directly. Thus
+\begin{equation}\label{renew:pointwise}
+ |J_h|\le 256A\min(F\ell,1,R/\ell),\qquad
+ F=F(G)=\max(1,\min(\e^G/R,d^{-1})).
+\end{equation}
+For $F\ge1$, $FR\ge1$ the resulting heat integral satisfies
+\begin{equation}\label{renew:window}
+ W(F,R)=\int_0^\infty\min(F\sqrt h,1,R/\sqrt h)
+                   \rho(h)\frac{\dd h}h
+ \le 32\e(1+\log F)(1+\log(FR)).
+\end{equation}
+Indeed on $h<1$ use $\rho(h)\le 1+\log(1/h)$. Up to $F^{-2}$
+the first factor in the minimum gives at most $6+4\log F$.
+From $F^{-2}$ to one use $\rho\le1+2\log F$ and integrate the last
+two factors to obtain at most $2(1+2\log F)(1+\log(FR))$. Above one
+use $\rho(h)\le\e^{-h}$. For $F(G)$ the product of logarithmic
+factors is at most $2GH$. This follows from $F\le d^{-1}$ and
+$FR\le\e^G$ when $F>1$, and from $1+\log R\le H$ when $F=1$.
+In all cases $FR\ge1$.
+
+Consequently the absolute value of the sum of the two velocity
+ratios is at most $16384\e A G H$. In differentiating
+\eqref{renew:height} the additional terms cost at most
+$4\linf{u}\le16\sqrt\pi A$, by the velocity moment. This proves
+\eqref{renew:rate}. The automatic choice $G=H$ follows from
+$\log(R/d)\le H$. Initially
+\begin{equation}\label{renew:initial}
+ |f(x)|\le B_0\e^{-H(x)}.
+\end{equation}
+To see this, multiply $f$ by $\prod_i(1+x_i^2)$ and integrate the
+bounded mixed derivative over $[0,x_1]\times[0,x_2]$. Both axis
+traces vanish and $(1+x_i)^2\le2(1+x_i^2)$.
+Transport, invariance of $Q$ and integration of the logarithmic
+derivative in \eqref{renew:rate} give \eqref{renew:travelbound}.
+For the uniform assertion we can therefore use
+$|\theta(s,x)|\le B_0\e^{-bH(x)}$, $0\le s\le t$, with
+$b=\exp(-C_* A\int_0^t G)>0$.
+
+Here is the additional argument needed for continuation. Write
+$L(s)=1+\log^+ M(s)+b^{-4}$, with $\log^+ 0=0$.
+A smooth component of amplitude bounded by $D>0$ and gradient
+bounded by $D\e^q$, $q\ge0$, has velocity derivative bounded by
+$C D(1+q)^2$. Indeed move the derivative to the scalar or the
+kernel according to whether $\ell$ is less or greater than
+$\e^{-q}$, and integrate as in \eqref{renew:window}, using the
+integrable tail. Thus when $G(s)\ge L(s)$, the full derivative is
+bounded by $C A G(s)L(s)$.
+Otherwise let $w=b^{-1}L(s)^{1/4}\le\sqrt{L(s)}$. Multiply
+$\theta(s)$ by smooth cutoffs removing the strips
+$|x_i|\le \e^{-w}/2$, equal to one in each coordinate above
+$\e^{-w}$, with derivatives $O(\e^w)$. The retained scalar has
+gradient at most $C A\e^{G(s)+w}$ by the relative increment bound.
+Its velocity derivative costs at most $C A G(s)L(s)$.
+The remainder has amplitude at most
+$B_0\e^{-L(s)^{1/4}}$ by the uniform decay just proved, including
+both strips by reflection. Its gradient costs at most
+$C A \e^{2L(s)}$. Taking $D=C B_0\e^{-L(s)^{1/4}}$ and $q=3L(s)$
+bounds its velocity derivative by $C B_0$.
+The gradient equation along the flow now yields $L'\le C_f G L$
+almost everywhere, in the Lipschitz sense on compact time intervals.
+Here and below one can fix $A=\max(1,\linf f)$ for this estimate.
+Since $b^{-4}$ already has the required exponential bound, Gronwall
+gives \eqref{renew:expense}. Apply the continuation criterion of
+Section~\ref{sec:local}.
+\end{proof}
+
+\subsection{First crossings and signed material}
+
+Set $c=(5C_* A)^{-1}$. For a positive amplitude $w\le A$ and a
+cutoff parameter $B\ge A$ let $k_B(w)=(1+\log(B/w))^2$.
+For a field $g$ use two selections in $Q$,
+\begin{align*}
+ \mathcal I_B(g)&=\{x:g(x)\ne0,\quad -\log d> k_B(|g(x)|)\},\\
+ \mathcal R_B(g)&=\{x:g(x)\ne0,\quad -\log R> k_B(|g(x)|)\}.
+\end{align*}
+The radial selection $\mathcal R_B$ is contained in the
+short-coordinate selection $\mathcal I_B$. Denote by $g_B$ the
+restriction to the radial selection extended by zero in the rest
+of $Q$ and then by odd reflections. For integrable contributions set
+\[
+ \mathcal C(g)=\int_0^\infty D_hg(0)\,\rho(h)\dd h,\qquad
+ \mathcal C_{\rm abs}(g)=\int_0^\infty\int_{\R^2}
+          |g(z)B_h(z)|\dd z\,\rho(h)\dd h .
+\]
+In particular $\mathcal C(\theta(t))=-\partial_1u_1(t,0)$.
+The radial selection tests supply to the origin. The
+points of $\mathcal I_B$ can supply compression to other particles
+at a distance from the origin.
+
+\begin{theorem}[Successive supplies on one history]\label{renew:main}
+Given $0\le t_0<T$ and an integer $n\ge0$, there exist
+$t_0<a<T$ and $A\le B_0<B_1<\cdots$, $B_{j+1}\ge B_j+1$,
+with the following properties. Here $B_0$ may be enlarged for the
+snapshot at $a$. Put $G_s=c/(8(T-s))$. Then $G_s\ge n+1$ on
+$(a,T)$. For each $j\ge0$ there is a finite $C_j$ such that on
+this whole interval
+\begin{equation}\label{renew:rep}
+ |-\partial_1u_1(t,0)-\mathcal C(\theta(t)_{B_j})|
+ \le \mathcal C_{\rm abs}(\theta(t)-\theta(t)_{B_j})\le C_j.
+\end{equation}
+In particular $|\partial_1u_1(t,0)|>C_j$ forces
+$\mathcal I_{B_j}(\theta(t))\ne\varnothing$.
+
+Let $a<t<T$ and $x\in\mathcal I_{B_{j+1}}(\theta(t))$. Follow
+the characteristic ending at $X(t)=x$, and write $w=|\theta(t,x)|$.
+For every
+\begin{equation}\label{renew:range}
+ c k_{B_{j+1}}(w)<r<c(-\log d(x))
+\end{equation}
+there is a first $s\in(a,t)$ where
+\[
+ (T-s)H_s^2+c H_s=r .
+\]
+At that time set $H=H_s$, $G=G_s$, $\lambda=G/H$ and take $d,R,i,j'$
+at $X(s)$, with $j'$ the short index. Then
+\begin{equation}\label{renew:contact}
+ (T-s)H\ge 2c,\qquad (T-s)H_s'\ge 2H/5,\qquad H<(-\log d(x))/3.
+\end{equation}
+For $g=\theta(s)$ there are at least $\lfloor G\rfloor$ distinct heat
+times, each with the following properties. Their radii $\ell=\sqrt h$
+are separated by factors of at least two and
+\begin{equation}\label{renew:pulse}
+ d\le\ell\le\min(R\e^{-G},\e^{-\sqrt H}),\qquad
+ J_h(X(s))\ge A\lambda+1024A\ell/R.
+\end{equation}
+For each $h$ there is a point $w_h=R e_i+b_h e_{j'}$,
+$0\le b_h\le d$, and a measurable set of displacements of area
+at least $\lambda h/64$. On this set $|z|_\square\le
+\min(R/2,1024H\ell)$. Write $p=w_h+z$, $q=p-2z_i e_i$, put
+$\varepsilon=-1$ for $i=1$ and $\varepsilon=1$ for $i=2$, and
+let $\eta=A\lambda/1024$. Then
+\begin{equation}\label{renew:wing}
+ \varepsilon g(p)B_h(z)>\eta |B_h(z)|,\qquad
+ \varepsilon(g(p)-g(q))B_h(z)>\eta |B_h(z)|.
+\end{equation}
+Every $(|p_1|,|p_2|)$ belongs to $\mathcal I_{B_j}(g)$. Thus the
+test applies recursively to this positive-area supply.
+\end{theorem}
+
+Note that $J_h$ uses the signed product rate. Large derivatives at
+isolated points alone would give no such estimate. Also $s$ can
+depend on the chosen trajectory and the intermediate value.
+\begin{proof}
+\emph{The complementary charge.}
+On the complement of the radial selection, for $|z|_\square<1$,
+\[
+ |g(z)-g_B(z)|\le B\e^{1-\sqrt{-\log|z|_\square}}.
+\]
+Use the trivial bound $A$ elsewhere. For $0<\ell<1$, split
+\eqref{renew:mixed} at $|z|_\square=\sqrt\ell$. After multiplying
+by $h$, absolute integration costs at most
+\[
+ 100B\exp\big(1-\sqrt{\tfrac12\log(1/\ell)}\big)
+       +100A\sqrt\ell
+\]
+by the first moment bound. This is integrable against
+$\rho(h)\dd h/h$, with a bound independent of $s$. The tail
+$\ell\ge1$ is integrable by the zeroth moment. For smooth odd-odd
+$g$ the full charge is absolutely integrable, using the Lipschitz
+bound near zero and the first moment. This proves \eqref{renew:rep}
+including existence of all integrals. The independent formal proof
+uses instead a finite majorant with a summable estimate uniform in
+the number of terms, by grouping amplitudes of size $B\e^{-k}$.
+If the signed integral of $g_B$ is nonzero there must be a nonzero
+point in $Q$ by reflection.
+
+\emph{The time of contact.}
+Fix $a$ so close to $T$ that $T-a\le c/(8(n+1))$.
+Choose $B_0$ to give \eqref{renew:initial} at $a$. If
+$B\ge B_0$, the transported amplitude along the carrier satisfies
+$H_a\le\log(B/w)$. With $\mathcal E(v)=(T-v)H_v^2+cH_v$ this yields
+\[
+ \mathcal E(a)\le c k_B(w),\qquad
+ \mathcal E(t)\ge c H_t>c(-\log d(x)).
+\]
+At a first passage with $c k_B(w)<r<c(-\log d(x))$, write
+$\tau=T-s$. From $\mathcal E'(s)\ge0$ and
+$H_s'\le H^2/(5c)$ we obtain
+\[
+ H^2\le (2\tau H+c)H_s'\le 2\tau H H_s'+H^2/5.
+\]
+Hence $\tau H_s'\ge2H/5$ and $\tau H\ge2c$. In particular
+$r\ge3cH$ and \eqref{renew:contact} holds. We will use
+$G\ge1$, $G\le H/16$ and $H_s'>10C_* A G H$.
+The same computation with a higher-degree potential gives a
+useful pointwise version. For $k\in\N\cup\{0\}$, let
+$c_k=[(2k+3)C_* A]^{-1}$. An increase of
+$(T-s)H_s^{k+2}+c_k H_s^{k+1}$ on an interval with $T-s\le c_k$
+forces failure of \eqref{renew:probe} at some interior time with
+$K=\exp(c_k/(T-s))$. Otherwise apply \eqref{renew:rate} first with
+$G=c_k/(T-s)$ and then with $G=H_s$ to the two differentiated powers.
+Their sum costs at most $H_s^{k+2}$, canceled by the time derivative
+of the coefficient.
+
+\emph{Counting productive radii.}
+At the contact, suppose a family of fewer than $G$ previously selected
+radii satisfying \eqref{renew:pulse} covers every productive radius
+by the intervals $[\ell_j/2,2\ell_j]$. We bound the integrated
+$J_h$ from above. Outside the radius range in \eqref{renew:pulse}
+use \eqref{renew:pointwise} with $F(H)$.
+With $d_*=\min(1,d)$ the cost divided by $256A$ is bounded by
+\[
+ W(F(G),R)+ W(\e^{\sqrt H},1)+W(d_*^{-1},d_*)\le224\e G H .
+\]
+Indeed for $\ell\ge1$ the first window already controls
+$\min(1,R/\ell)$. For $\ell<d_*$ the third controls $F(H)\ell$.
+Of the remaining radii, those above $\e^{-\sqrt H}$ are covered by
+the second, and when $\ell>R\e^{-G}$ and $\ell\ge d$ we have
+$F(G)\ell\ge1$.
+
+Inside the range the right hand threshold for $J_h$ in
+\eqref{renew:pulse} costs at most
+\[
+ A\lambda W(F(H),R)+1024 A W(F(1),R)\le65600\e A G H,
+\]
+since $F(H)\ell\ge1$ and the second window weight dominates
+$\ell/R$. On every covering interval use $|J_h|\le256A$, paying
+at most $256A\cdot 2W(1/\ell_j,\ell_j)\le256A\cdot64\e H$
+by $1-\log\ell_j\le H$. Summing gives
+\[
+ \int J_h\,\rho(h)\frac{\dd h}h\le139328\e A G H.
+\]
+Adding $16\sqrt\pi A$ still gives less than $10C_* A G H$,
+a contradiction. Starting from the empty set, select another
+uncovered radius each time until the required cardinality is reached.
+
+\emph{Area with the correct sign.}
+At any selected $h$, the long velocity term in $J_h$ costs at most
+$2A\ell/R$. The short term, by the segment identity, is
+$h\varepsilon D_hg(w_h)$, so
+\begin{equation}\label{renew:short}
+ h\varepsilon D_hg(w_h)\ge A\lambda+1022 A\ell/R.
+\end{equation}
+Let $E$ consist of the displacements in the two stated boxes where
+both inequalities \eqref{renew:wing} hold. For the reflection
+$z^*=z-2z_i e_i$ write $L(z)=\varepsilon g(w_h+z)B_h(z)$.
+If both $z,z^*$ are outside $E$ but inside the boxes, their sum
+$L(z)+L(z^*)$ is at most $2\eta|B_h(z)|$. Otherwise a larger sum
+would give the second strict inequality for both points and the
+first for at least one. Outside either box use the first moment
+with the appropriate reciprocal radius. Integrating this paired
+estimate, and using reflection invariance of area, gives
+\[
+ h\varepsilon D_hg(w_h)\le100\eta+
+ 400A\ell/R+\frac{200A}{1024H}+2Ah\int_E |B_h(z)|\dd z .
+\]
+If $|E|\le h\lambda/64$, the last term is at most
+$A\lambda/32$, contradicting \eqref{renew:short}. The strict
+inequalities also exclude zero displacements along either coordinate.
+
+\emph{Recursion.}
+Every $p=w_h+z$ in this selection has $|g(p)|>\eta$ and
+$d(|p_1|,|p_2|)\le1025H\e^{-\sqrt H}$. Neither coordinate vanishes,
+and absolute values of scalar values are preserved by the two
+reflections. For every $B\ge B_0$ choose $L_B\ge1$ so large that
+for $H\ge L_B$
+\begin{equation}\label{renew:rec}
+ (1+\log(2048BH))^2<\sqrt H-\log(1025H).
+\end{equation}
+Since $G,A\ge1$, each of the folded points then lies in
+$\mathcal I_B(g)$. Take $B_{j+1}=B_j\exp(L_{B_j}+1)$.
+For \eqref{renew:range},
+$r>c(L_{B_j}^2+L_{B_j})$, whereas $r\le c(H^2+H)$. Thus the
+lower depth bound needed at the contact is automatic. This also
+shows why the reference time is independent of the number of
+iterations.
+\end{proof}
+
+\begin{corollary}\label{renew:nonempty}
+If $|\partial_1u_1(t,0)|$ is unbounded as $t\uparrow T$, every
+final time interval contains nonempty families as in
+Theorem~\ref{renew:main} of arbitrarily large finite depth and
+branching number. The sampled material labels can all be chosen
+distinct within any one finite family.
+\end{corollary}
+
+\begin{proof}
+First fix the branching number and $a$. For depth $m$, take
+$t>a$ with $|\partial_1u_1(t,0)|>C_m$. The test interval
+\eqref{renew:range} is nonempty at every selected point in
+$\mathcal I_{B_m}$ and likewise at the subsequent levels.
+At each step the folded source has positive area. Omit the images
+at this time of the finitely many labels chosen so far.
+This operation removes zero area.
+\end{proof}
+\subsection{Disjoint material retaining a signed contribution}\label{renew:disjoint}
+
+We next make a disjoint choice of positive-area sets at a single
+contact, preserving a lower bound on the integrated compression.
+This refinement uses the two physical endpoints of a pair, averaged
+over the full short-coordinate segment. Its proof is analytic.
+
+\begin{proposition}\label{renew:allocation}
+For each family \eqref{renew:pulse} at the same contact, write the
+coordinates in the order (long, short) and keep the sign
+$\varepsilon$ of Theorem~\ref{renew:main}. In the positive $(u,y)$
+quadrant put
+\begin{align*}
+ \Delta(u,y)&=\varepsilon\big(g(R+u,y)-g(R-u,y)\big),\\
+ K_h(u,y)&=\frac{u}{8\pi h d}
+ \exp\left(-\frac{u^2+(y-d)^2}{4h}\right)(1-\e^{-yd/h}).
+\end{align*}
+In the notation $g(\cdot,\cdot)$ the arguments here follow that
+coordinate order. There exist pairwise disjoint measurable sets
+$P_h$ on which $\Delta>2\eta$ and
+\begin{equation}\label{renew:box}
+ \frac{\lambda\ell}{65536H}\le\min(u,y)\le\max(u,y)
+      \le\min(R/2,1024H\ell),\qquad
+ \int_{P_h}\Delta K_h\dd u\dd y\ge A\lambda/512.
+\end{equation}
+One can select a single endpoint of each such pair giving at least
+half its signed contribution. The selected sets of endpoints are
+disjoint in $Q$, have area at least $\lambda h/2048$ for each $h$,
+and belong to $\mathcal I_{B_j}(g)$. Their initial material sets
+have these same areas and are pairwise disjoint.
+\end{proposition}
+
+\begin{proof}
+Folding the short coordinate using oddness and pairing the long
+displacements $\pm u$ in the velocity formula gives
+\[
+ -h(V_hg)_{j'}(X(s))/d
+       =\int_{(0,\infty)^2}\Delta(u,y)K_h(u,y)\dd u\dd y .
+\]
+Equivalently,
+$K_h=(h/d)\int_0^d [B_h(u,y-b)+B_h(u,y+b)]\dd b$,
+where either coordinate order gives the same $B_h$.
+In particular $K_h\ge0$, $\int K_h\le100$ and $K_h\le2/h$.
+The last estimate follows from $1-\e^{-yd/h}\le yd/h$,
+$u\e^{-u^2/(4h)}\le\ell$ and $y\e^{-(y-d)^2/(4h)}\le2\ell$.
+
+Keep only the box of \eqref{renew:box} and $\Delta>2\eta$.
+Denote the resulting nonnegative integrand by $F_h$. If the upper
+restriction fails, before folding the displacement must have maximum
+norm greater than $R/8$ or $1023H\ell$, respectively, since
+$d\le\ell\le R/\e$. Pull the discarded region back to the full
+mixed derivative integral before applying the first moment estimate.
+The loss is at most $800 A\ell/R+100A/(1023H)$.
+The two narrow strips violating the lower restriction in the box
+have area at most $\lambda h/32$, so cost at most $A\lambda/8$
+using $|\Delta K_h|\le4A/h$. The low or negative differences cost
+at most $200\eta$ as an upper bound. By \eqref{renew:short},
+$\int F_h\ge A\lambda/2$.
+
+Order the selected times increasingly as $h_k$. For arbitrary
+nonnegative weights $\alpha_k$ we claim
+\begin{equation}\label{renew:support}
+ \int\max_k\alpha_k F_{h_k}\ge (A\lambda/256)\sum_k\alpha_k .
+\end{equation}
+Retain the positive weights at indices $k$ with
+$\sum_l2^{-|k-l|}\alpha_l\le6\alpha_k$. Summing this convolution
+over all indices shows that at least half the total weight remains.
+For each retained $k$, $\alpha_l/\alpha_k\le6\cdot2^{|l-k|}$.
+Fix $(u,y)$ and keep among these indices only those for which
+$F_{h_k}>0$. The common positive factor $\Delta$ cancels from
+all ratios. Write $b=(u^2+(y-d)^2)/4$ and suppose $i<j$, so
+$r=h_j/h_i\ge4^{j-i}$. When $h_j\le b/8$, concavity of
+$1-\e^{-z}$ gives
+\[
+ K_{h_i}/K_{h_j}\le r^2\e^{-8(r-1)}\le1/r.
+\]
+When $h_i\ge b$, monotonicity gives $K_{h_j}/K_{h_i}\le\e/r$.
+At most two times lie in $(b/8,b)$. Compare the smaller times
+with their largest active member and the larger times with their
+smallest active member, ignoring empty groups. The sum of retained
+weighted values is at most $(12+12\e+2)\max_k\alpha_k F_{h_k}$.
+This coefficient is less than $64$, proving \eqref{renew:support}
+by integration.
+
+Approximate each $F_{h_k}$ in $L^1$ by a nonnegative simple
+function $S_k$ to error less than $A\lambda/1024$, on a common
+bounded domain. The vectors $(\int_{P_k}S_k)_k$ for disjoint
+measurable pieces form a compact convex set, by splitting the cells
+of the common finite partition in arbitrary proportions using
+nonatomicity of area. Its support function in any direction
+$\alpha\ge0$ is $\int\max_k\alpha_k S_k$, at least
+$(3A\lambda/1024)\sum_k\alpha_k$.
+Strict separation from the orthant with all coordinates at least
+$3A\lambda/1024$ would give a nonnegative separating vector,
+contradicting this inequality. Choose a vector in the intersection,
+pass back to $F_{h_k}$, and restrict the pieces to its positivity
+sets. This proves \eqref{renew:box}.
+
+Select the larger of $\varepsilon g(R+u,y)$ and
+$-\varepsilon g(R-u,y)$, breaking ties to the right. This gives
+an area-preserving injection on their union, since the two images
+lie on opposite sides of $R$. The amplitude exceeds $\eta$.
+Equations \eqref{renew:box} and \eqref{renew:rec} give the claimed
+membership. Area follows from $\Delta K_h\le4A/h$, and the
+pullback assertion follows from incompressibility.
+\end{proof}
+
+The selected labels also have a quantitative history. If $P(v)$
+is any such characteristic, $M_a=\max(1,M(a))$, then oddness at
+$a$ gives $P_{j'}(a)\ge A\lambda/(1024M_a)$. Hence
+\begin{equation}\label{renew:cost}
+ \int_a^s\frac{-u_{j'}(v,P(v))}{P_{j'}(v)}\dd v
+  =\log\frac{P_{j'}(a)}{P_{j'}(s)}
+ \ge \log(1/\ell)-\log(1024^2 M_a H^2/A).
+\end{equation}
+For sufficiently large $H$ this is at least $\frac12\log(1/\ell)$
+by \eqref{renew:pulse}. The lower bound holds label by label and
+persists on integration over each of the disjoint initial sets.
+\begin{corollary}[One cutoff for a long sequence of passages]\label{renew:one}
+Fix the tail and one $B\ge B_0$. For an incoming point of short
+depth $L=-\log d(x)$ sufficiently large, choose the midpoint
+$r=c(k_B(w)+L)/2$. At that contact every selected endpoint in
+Proposition~\ref{renew:allocation} is again incoming for this same
+$B$. Its short depth $L'$ satisfies
+\begin{equation}\label{renew:child}
+ L^{1/4}/4\le L'<L/2.
+\end{equation}
+The test at this one cutoff can thus be iterated for at least
+$\lfloor\log_4(\log L)\rfloor-O_B(1)$ generations from such a point.
+If the origin strain is unbounded, starting points with arbitrarily
+large $L$ exist even on an arbitrarily late tail.
+\end{corollary}
+
+\begin{proof}
+In the proof of Theorem~\ref{renew:main} the crossing argument
+already applies for $c k_B(w)<r<cL$. Here
+$cL/2<r<cL$, $3cH\le r\le c(H^2+H)$, so
+$\sqrt L/2<H<L/3$. This ensures \eqref{renew:rec} for $B$ when
+$L$ is large. In \eqref{renew:box} both long coordinates are at
+least $R/2>\ell$ and $-\log\ell\le H-1$. Hence
+\[
+ \sqrt H-\log(1024H)\le L'
+       \le H-1+\log(65536H^2),
+\]
+which implies \eqref{renew:child}. Iterate
+$\log L'\ge(\log L)/4-\log4$. Finally, use
+\eqref{renew:rep} with arbitrarily large cutoffs to find points
+with $L>k_{B_j}(A)\to\infty$, which pass the test for $B$ once
+$B_j\ge B$.
+\end{proof}
+
+These estimates separate the mechanism producing the product gain
+from the common strain already present at the origin. Even with
+disjoint sources inside each contact, the sum of the heat times is
+at most $\tfrac43\e^{-2\sqrt H}$. The guaranteed areas can therefore
+be very small. Their contraction costs in \eqref{renew:cost} do not
+yet force a contradiction with area preservation. Conversely, the
+argument starts at an observed high level. It gives no forward
+propagation of that level from one fixed smooth datum.

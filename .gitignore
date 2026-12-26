@@ -1,0 +1,11 @@
+.lake/
+private/
+.codebase-memory/
+.DS_Store
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk

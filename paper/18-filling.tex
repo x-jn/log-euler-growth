@@ -1,0 +1,202 @@
+% Copyright 2026 Jianuo Xu. Licensed under CC BY 4.0.
+\section{Filling a vacant strip and creating a sharper transition}\label{fill:sec}
+
+For this section take $m(r)=\log(1+r^2)$ and write $x,y$ for the
+two coordinates. Put
+\[
+ l_j=2^{-j-1},\qquad S_j=(l_j,2l_j)^2,\qquad
+ g_*=\frac{\e^{-3}}{1024\pi}.
+\]
+We will track separately the strain supplied by the particles inside
+these squares and the strain of the remaining particles. A high
+gradient near a square will be witnessed by two exact scalar values.
+
+\begin{theorem}\label{fill:thm}
+There are fixed integers $1\le K<D$ and constants $C,c>0$ with
+the following property for every integer $r\ge1$. Set
+\[
+             a=2^{-Kr},\qquad w=2^{-Dr},\qquad T=c/r .
+\]
+There is a datum $f\in\calA$ with
+\begin{align}
+ f(x,y)&=0\quad (|x|\le a),\qquad
+ f(x,y)=1\quad (a+w\le x\le1,\ w\le y\le1),\label{fill:input}\\
+ w^{-1}&\le M(0)\le C w^{-1},\qquad T<T_*(f).
+\end{align}
+For every $t\in[T/2,T]$ and every $Kr\le j<Kr+r$,
+$\theta(t)=1$ on $S_j$. For each such $t,j$ there exist
+$y\in(l_j,2l_j)$ and $0\le x<z\le l_j$ with
+\begin{equation}\label{fill:pair}
+  \theta(t,x,y)=0,\qquad \theta(t,z,y)=1,\qquad
+                         z-x\le 2^{-r}w.
+\end{equation}
+Consequently $M(t)\ge 2^r/w$. With $U=\bigcup_{Kr\le j<Kr+r} S_j$
+one also has
+\begin{equation}\label{fill:force}
+  g_* r^2\le\int_U H(X)\theta(t,X)\dd X
+     \le -\partial_1u_1(t,0),\qquad T/2\le t\le T .
+\end{equation}
+\end{theorem}
+
+Each square is inside the initially vacant strip. The vertical range
+of the initial plateau reaches below these squares. This last fact
+matters for iteration. The proof spends some of that range to create
+the new horizontal transitions.
+
+\subsection{A comparison of the material and its contribution}
+
+Here and in Section~\ref{transfer:sec}, counting material in a moving
+region requires the sign for \emph{entry} through its sides. We record
+the smooth statement in the form used for formal verification.
+For a finite list of continuous functions $F_i$ on $[b_0,b_1]\times\R^2$
+put
+\[
+  U_s=\{X=(x,y)\mid y>0,\ F_i(s,X)>0\ \forall i\},
+  \qquad V_s=\{X=(x,y)\mid y>0,\ F_i(s,X)\ge0\ \forall i\}.
+\]
+
+\begin{proposition}\label{fill:faces}
+Let a smooth solution from odd-odd data exist on $[0,b_1]$, with
+$0\le b_0\le b_1$. At $b_0<s<b_1$, $X\in V_s$ and $F_i(s,X)=0$
+assume $F_i$ is differentiable with
+\[
+                 D F_i(s,X)(1,u(s,X))<0.
+\]
+For every Borel set $B\subset\R$,
+\begin{equation}\label{fill:retained}
+ |U_{b_1}\cap\{\theta(b_1)\in B\}|
+        \le |V_{b_0}\cap\{\theta(b_0)\in B\}|.
+\end{equation}
+In particular, let $l,k$ be integers with $l\ge1$, $k\ge0$ and
+$V=\bigcup_{k\le j<k+l} S_j\subset U_{b_1}$. If $v>0$ and the
+right side for $B=(-\infty,v)$ is at most $l_{k+l-1}^2/2$, then for
+$g=\theta(b_1)\one_{V\cap\{\theta(b_1)\ge v\}}$ we have
+\[
+  l_j^{-2}\int_{S_j}g\ge v/2 \quad(k\le j<k+l),\qquad
+  \int_{\R^2}H g\ge g_*(v/2)(k+1)l .
+\]
+This is a summand in the actual horizontal compression. The other
+summand is $\int H(\theta(b_1)-g)$, possibly of either sign.
+\end{proposition}
+
+\begin{proof}
+A backward trajectory starting in $U_{b_1}$ stays above the axis
+by uniqueness. If a side inequality were violated strictly at $b_0$,
+there would be a last time in $(b_0,b_1)$ when some margin was
+nonpositive. At that time every margin is nonnegative and one is
+zero with nonnegative right derivative. This contradicts the sign,
+even at an intersection of sides. Scalar conservation and preservation
+of area give \eqref{fill:retained}. The hypothesis on the missing
+area now gives the first assertion for $g$.
+
+To see the constant, the formula
+$\log(1+q)/q=\int_0^1\int_0^\infty\e^{-s}\e^{-bsq}\dd s\dd b$
+gives $H(X)$ off zero by mixing
+\[
+       \frac{xy}{16\pi h^3}\exp\!\left(-\frac{|X|^2}{4h}\right),
+       \qquad h=bs ,
+\]
+with $\e^{-s}\dd s\dd b$. The same formula with absolute values is
+valid for $|H|$ by the pointwise sign. The integrals against both
+pieces are absolutely convergent by oddness and smoothness of the
+original scalar at zero and rapid decay at infinity. For $X\in S_j$
+use the $j+1$ disjoint rectangles
+\[
+    l_i<b<2l_i,\qquad l_j^2/l_i<s<2l_j^2/l_i,\qquad 0\le i\le j .
+\]
+Each has area $l_j^2$, $s\le1$, and $l_j^2<h<4l_j^2$.
+Hence $H(X)\ge g_*(j+1)l_j^{-2}$. Integration and \eqref{eq:mixed}
+give the assertion.
+\end{proof}
+
+\subsection{A signed rate throughout the occupied ball}
+
+\begin{proof}[Proof of Theorem~\ref{fill:thm}]
+We give the choices in binary scales. Take integers $A\ge6$, $P\ge1$
+and set
+\[
+      n=Pr,\quad m_0=An,\quad k=4m_0-4n,\quad
+      K=4(A-1)P,\quad D=4AP.
+\]
+Use the one-dimensional cutoff $b_0$ in \eqref{eq:profiles}. Multiply
+$f_{1/w}$ from that formula by
+$b_0((x-a)/w)+b_0((-x-a)/w)$. The two terms have disjoint positive
+sets and their sum is even in $x$. This gives \eqref{fill:input}
+with the stated support and upper gradient bound. The points $(1,0)$
+and $(1,w)$ give the lower gradient bound.
+
+Choose $P$ sufficiently large to have $C\le2^P$. There is an absolute
+$L_0>0$ such that with
+\[
+  L=L_0 m_0^2,\qquad T=n\log(2)/L,\qquad c=\log(2)/(L_0 A^2P)
+\]
+the solution lasts through $T$, obeys $M(t)\le 2^{4m_0+2n}$, and has
+velocity Lipschitz constant at most $L$ on this interval.
+Indeed the bound on $M$ gives the latter estimate by \eqref{eq:lip}
+for $L_0$ large. Up to a first exit, inverse transport gives
+$M(t)\le M(0)\exp(Lt)$. Take $P$ with $C<2^P$ to make the estimate
+strict, and apply Proposition~\ref{prop:local}.
+Distances to either axis thus change by factors in $[2^{-n},2^n]$
+between any two times, and the signs are preserved.
+
+At each time the squares $S_i$, $m_0\le i<2m_0$, have value one.
+Indeed both initial coordinates of every point there lie between
+$2^{-2m_0-n}\ge a+w$ and $2^{n-m_0}\le1$. Thus by the kernel lower
+bound in the preceding proof and the quadrant sign,
+$-\partial_1u_1(t,0)\ge g_*m_0^2$. Set
+\[
+                R=2^{2n}a,\qquad d=g_*m_0^2/2 .
+\]
+We claim
+\begin{equation}\label{fill:ball}
+       -\partial_1u_1(t,X)\ge d,\qquad |X|_\square\le R,\quad
+                         0\le t\le T .
+\end{equation}
+For clarity, the oscillation bound needed here is
+\begin{equation}\label{fill:window}
+ |\partial_1u_1(t,X)-\partial_1u_1(t,0)|
+ \le C_1(1+\log B)(1+\log(BR)),\qquad B=2^{4m_0+2n}.
+\end{equation}
+Use symmetric truncations of the mixed kernel against the difference
+$\theta(t,X-\cdot)-\theta(t,-\cdot)$. Below radius $B^{-1}$
+subtract its value at the origin by annular cancellation. The
+remaining factor is at most $C B|z|$, giving $O(1+\log B)$.
+Between $B^{-1}$ and $4R$ use boundedness and the size of $H$.
+Above $4R$ translate the kernel instead, at cost $O(1+\log(1/R))$
+by the derivative estimate \eqref{eq:hr} and the smooth tail.
+The mismatch of the two cutoff disks is contained in the annulus
+$2R<|z|<6R$, with the same cost. This proves \eqref{fill:window}.
+Here $BR=2^{8n}$, so the right hand side is at most $C_2m_0 n$.
+Take $A$ large, independently of $P$, to obtain \eqref{fill:ball}.
+
+Divergence freedom and the axes give $u_1(t,x,y)\le-dx$ and
+$u_2(t,x,y)\ge dy$ in the positive quadrant of this ball. For any
+point $(x,y)\in(0,a]^2$ at time $t$ the entire earlier trajectory
+stays in this ball by the two axis bounds. If $(x_0,y_0)$ denotes
+its initial position, we obtain
+\begin{equation}\label{fill:inverse}
+ \e^{dt}x\le x_0\le2^n x,\qquad
+                   2^{-n}y\le y_0\le \e^{-dt}y.
+\end{equation}
+Increase $P$ if necessary so that
+$\exp(dT/2)\ge 2^{r+2}$ for every $r\ge1$. This is possible since
+$dT/2=g_*Pr\log(2)/(4L_0)$.
+
+Fix any $T/2\le t\le T$ and $k\le j<k+r$, and write $Y=l_j$.
+We have $2Y\le a$, $2^{-n}Y\ge w$, and
+$\e^{dt}Y\ge a+w$. Hence \eqref{fill:inverse} gives unit value
+throughout $[Y,2Y]\times(Y,2Y)$. On $(0,Y)\times(Y,2Y)$ all points
+with values strictly between zero and one must have come from
+\[
+                    (a,a+w)\times (0,2Y\e^{-dt}).
+\]
+Their area is at most $2wY\e^{-dt}$ by incompressibility. On some
+horizontal section the set of intermediate values has length at most
+$4w\e^{-dt}$. Along this line take the first point of value one and
+the last point of value zero preceding it. Such points exist since
+the axis has value zero. All values strictly between these points
+are intermediate. This gives \eqref{fill:pair} since
+$4w\e^{-dt}\le2^{-r}w$. The gradient assertion follows from the
+mean value theorem. Summing $g_*(j+1)$ over the new squares and using
+the sign on their complement proves \eqref{fill:force}.
+\end{proof}
